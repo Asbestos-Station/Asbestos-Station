@@ -1,0 +1,82 @@
+{
+  "_comment": "Goobstation fork (Asbestos-Station). Install pulls the full build once from a private GitHub release; restart (bash update.sh) pulls only the content/client layers that changed. Engine is refreshed via Reinstall.",
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "exported_at": "2026-12-20T00:00:00+00:00",
+  "name": "Asbestos-Station",
+  "author": "meowlan.private@gmail.com",
+  "description": "Self-hosted Goobstation (SS14) fork. Pulls layered builds from a private GitHub release via API token.",
+  "features": null,
+  "docker_images": {
+    "Dotnet 10": "ghcr.io/pterodactyl/yolks:dotnet_10"
+  },
+  "file_denylist": [],
+  "startup": "bash update.sh",
+  "config": {
+    "files": "{\"server_config.toml\":{\"parser\":\"file\",\"find\":{\"port\":\"port = {{server.build.default.port}}\",\"hostname\":\"hostname = \\\"{{server.build.env.SERVER_NAME}}\\\"\",\"tickrate\":\"tickrate = {{server.build.env.SERVER_TICK}}\",\"max_connections\":\"max_connections = {{server.build.env.SERVER_MAX_PLAYERS}}\"}}}",
+    "startup": "{\"done\":\"Server Version\"}",
+    "logs": "{}",
+    "stop": "^C"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/bash\nset -euo pipefail\nmkdir -p /mnt/server\ncd /mnt/server\n\necho \"Fetching static jq...\"\ncurl -fsSL -o jq https://github.com/jqlang/jq/releases/download/jq-1.7.1/jq-linux-amd64\nchmod +x jq\n\n# Write the restart-time updater.\ncat > update.sh <<'UPDATE'\n#!/bin/bash\n# Pulls only the build layers that changed from the private GitHub release, then launches.\nset -uo pipefail\ncd \"$(dirname \"$0\")\"\nAPI=\"https://api.github.com/repos/${GH_REPO}/releases/tags/latest\"\nAUTH=\"Authorization: Bearer ${GH_TOKEN}\"\nJSON=$(curl -fsSL -H \"$AUTH\" -H \"Accept: application/vnd.github+json\" \"$API\" || true)\naid() { printf '%s' \"$JSON\" | ./jq -r --arg n \"$1\" '.assets[]|select(.name==$n)|.id'; }\namk() { printf '%s' \"$JSON\" | ./jq -r --arg n \"$1\" '.assets[]|select(.name==$n)|.updated_at'; }\ndl()  { curl -fsSL -H \"$AUTH\" -H \"Accept: application/octet-stream\" -o \"$2\" \"https://api.github.com/repos/${GH_REPO}/releases/assets/$1\"; }\nif [ -n \"$JSON\" ] && [ \"$JSON\" != \"null\" ]; then\n  CUR=$(amk content.tar.gz); PRV=$(cat .content_version 2>/dev/null || true)\n  if [ -n \"$CUR\" ] && [ \"$CUR\" != \"null\" ] && [ \"$CUR\" != \"$PRV\" ]; then\n    echo \"[updater] content layer changed -> pulling\"\n    dl \"$(aid content.tar.gz)\" content.tar.gz && rm -rf Resources && tar -xzf content.tar.gz && rm -f content.tar.gz && echo \"$CUR\" > .content_version\n  else\n    echo \"[updater] content layer up to date\"\n  fi\n  CUR=$(amk client.tar.gz); PRV=$(cat .client_version 2>/dev/null || true)\n  if [ -n \"$CUR\" ] && [ \"$CUR\" != \"null\" ] && [ \"$CUR\" != \"$PRV\" ]; then\n    echo \"[updater] client layer changed -> pulling\"\n    dl \"$(aid client.tar.gz)\" client.tar.gz && rm -f Content.Client.zip && tar -xzf client.tar.gz && rm -f client.tar.gz && echo \"$CUR\" > .client_version\n  else\n    echo \"[updater] client layer up to date\"\n  fi\nelse\n  echo \"[updater] GitHub unreachable or no release; booting existing build\"\nfi\nexec ./Robust.Server\nUPDATE\nchmod +x update.sh\n\nAPI=\"https://api.github.com/repos/${GH_REPO}/releases/tags/latest\"\nAUTH=\"Authorization: Bearer ${GH_TOKEN}\"\necho \"Querying latest release...\"\nJSON=$(curl -fsSL -H \"$AUTH\" -H \"Accept: application/vnd.github+json\" \"$API\")\naid() { printf '%s' \"$JSON\" | ./jq -r --arg n \"$1\" '.assets[]|select(.name==$n)|.id'; }\namk() { printf '%s' \"$JSON\" | ./jq -r --arg n \"$1\" '.assets[]|select(.name==$n)|.updated_at'; }\ndl()  { curl -fsSL -H \"$AUTH\" -H \"Accept: application/octet-stream\" -o \"$2\" \"https://api.github.com/repos/${GH_REPO}/releases/assets/$1\"; }\n\necho \"Downloading full server build (one time)...\"\ndl \"$(aid server-full.tar.gz)\" server-full.tar.gz\ntar -xzf server-full.tar.gz\nrm -f server-full.tar.gz\nchmod +x Robust.Server\n\n# Seed layer markers so the first boot doesn't needlessly re-pull.\namk content.tar.gz > .content_version || true\namk client.tar.gz  > .client_version  || true\n\necho \"-----------------------------------------\"\necho \"Installation completed...\"\necho \"-----------------------------------------\"",
+      "container": "ghcr.io/pterodactyl/installers:debian_bookworm",
+      "entrypoint": "bash"
+    }
+  },
+  "variables": [
+    {
+      "name": "GitHub repo",
+      "description": "owner/repo of your private build repo",
+      "env_variable": "GH_REPO",
+      "default_value": "Meowlan/Asbestos-Station",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string",
+      "field_type": "text"
+    },
+    {
+      "name": "GitHub token",
+      "description": "Fine-grained PAT with Contents: Read-only on the build repo. Used to download private release assets.",
+      "env_variable": "GH_TOKEN",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Server name",
+      "description": "The server hostname",
+      "env_variable": "SERVER_NAME",
+      "default_value": "MyServer",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string|max:48",
+      "field_type": "text"
+    },
+    {
+      "name": "Server tickrate",
+      "description": "The tickrate of the server. Default is 60",
+      "env_variable": "SERVER_TICK",
+      "default_value": "60",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|numeric|between:1,80",
+      "field_type": "text"
+    },
+    {
+      "name": "Max players",
+      "description": "",
+      "env_variable": "SERVER_MAX_PLAYERS",
+      "default_value": "256",
+      "user_viewable": true,
+      "user_editable": false,
+      "rules": "required|numeric|between:1,256",
+      "field_type": "text"
+    }
+  ]
+}

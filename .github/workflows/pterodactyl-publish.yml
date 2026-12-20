@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Builds a hybrid-ACZ Linux server and publishes layered artifacts to a rolling
+# "latest" release. The Pterodactyl box pulls each layer only when it changed:
+#   * server-full.tar.gz  -> whole build (engine + content). Pulled ONCE on install.
+#   * content.tar.gz      -> loose server Resources/ (prototypes, locale) and the
+#                            content assemblies (Resources/Assemblies/*.dll).
+#                            Small; changes on most server-side edits.
+#   * client.tar.gz       -> Content.Client.zip, the hybrid-ACZ client bundle served
+#                            to launchers. Big; changes when client/shared content changes.
+# The engine (the heavy "main binary") is never re-pulled on restart; bump it with a
+# Reinstall when RobustToolbox changes.
+name: Publish Fork Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ master ]
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4.2.2
+        with:
+          submodules: 'recursive'
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6.0.0
+        with:
+          dotnet-version: 10.0.403
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build packaging tool
+        run: dotnet build Content.Packaging --configuration Release --no-restore /m
+
+      - name: Package server (hybrid ACZ, linux-x64)
+        run: dotnet run --project Content.Packaging server --platform linux-x64 --hybrid-acz
+
+      - name: Split into layered artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p staging dist
+          unzip -q release/SS14.Server_linux-x64.zip -d staging
+          # Whole build for the one-time install.
+          tar -C staging -czf dist/server-full.tar.gz .
+          # Loose server resources + content assemblies (small, changes often).
+          tar -C staging -czf dist/content.tar.gz Resources
+          # Client bundle served to launchers (big, changes with client content).
+          tar -C staging -czf dist/client.tar.gz Content.Client.zip
+          ls -lh dist
+
+      - name: Publish rolling 'latest' release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release delete latest --cleanup-tag -y || true
+          gh release create latest \
+            --prerelease \
+            --target "$GITHUB_SHA" \
+            --title "Latest fork build" \
+            --notes "Automated build from $GITHUB_SHA" \
+            dist/server-full.tar.gz dist/content.tar.gz dist/client.tar.gz
