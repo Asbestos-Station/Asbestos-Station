@@ -24,6 +24,10 @@ using Robust.Shared.Timing;
 using Content.Shared.DeviceNetwork.Components;
 using Content.Shared.Station.Components;
 using Timer = Robust.Shared.Timing.Timer;
+// Asbestos
+using Content.Server.Voting;
+using Content.Server.Voting.Managers;
+using Content.Shared._Asbestos.CCVar;
 
 namespace Content.Server.RoundEnd
 {
@@ -44,6 +48,7 @@ namespace Content.Server.RoundEnd
         [Dependency] private readonly EmergencyShuttleSystem _shuttle = default!;
         [Dependency] private readonly SharedAudioSystem _audio = default!;
         [Dependency] private readonly StationSystem _stationSystem = default!;
+        [Dependency] private readonly IVoteManager _voteManager = default!; // Asbestos
 
         public TimeSpan DefaultCooldownDuration { get; set; } = TimeSpan.FromSeconds(30);
 
@@ -393,14 +398,57 @@ namespace Content.Server.RoundEnd
             {
                 if (!_shuttle.EmergencyShuttleArrived && ExpectedCountdownEnd is null)
                 {
-                    RequestRoundEnd(null, false, "round-end-system-shuttle-auto-called-announcement");
+                    var countdown = TimeSpan.FromMinutes(_cfg.GetCVar(AsbestosCCVars.EvacAutoCallCountdownMinutes)); // Asbestos
+                    RequestRoundEnd(countdown, null, false, "round-end-system-shuttle-auto-called-announcement"); // Asbestos: added countdown
                     _autoCalledBefore = true;
+                    StartAutoEvacRecallVote(); // asbestos
                 }
 
                 // Always reset auto-call in case of a recall.
                 SetAutoCallTime();
             }
         }
+
+        // Asbestos start
+        private void StartAutoEvacRecallVote()
+        {
+            if (!_cfg.GetCVar(AsbestosCCVars.EvacAutoVoteEnabled))
+                return;
+
+            var options = new VoteOptions
+            {
+                Title = Loc.GetString("ui-vote-evac-recall-title"),
+                Duration = TimeSpan.FromSeconds(_cfg.GetCVar(CCVars.VoteTimerRestart)),
+                Options =
+                {
+                    (Loc.GetString("ui-vote-evac-recall-yes"), "yes"),
+                    (Loc.GetString("ui-vote-evac-recall-no"), "no")
+                }
+            };
+
+            options.SetInitiatorOrServer(null);
+
+            var vote = _voteManager.CreateVote(options);
+            vote.OnFinished += (_, args) =>
+            {
+                if (!IsRoundEndRequested() || _shuttle.EmergencyShuttleArrived)
+                return;
+
+                var votesYes = args.Votes[0];
+                var votesNo = args.Votes[1];
+
+                if (votesYes > votesNo)
+                {
+                    CancelRoundEndCountdown(forceRecall: true);
+                    _chatManager.DispatchServerAnnouncement(Loc.GetString("ui-vote-evac-recall-succeeded"));
+
+                    return;
+                }
+
+                _chatManager.DispatchServerAnnouncement(Loc.GetString("ui-vote-evac-recall-failed"));
+            };
+        }
+        // Asbestos end
     }
 
     public sealed class RoundEndSystemChangedEvent : EntityEventArgs

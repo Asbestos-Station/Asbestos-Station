@@ -1,0 +1,20 @@
+using Robust.Shared.Configuration;
+
+namespace Content.Shared._Asbestos.CCVar;
+
+[CVarDefs]
+public sealed partial class AsbestosCCVars
+{
+    /// <summary>
+    /// Automatically starts a recall vote when the emergency shuttle is auto-called.
+    /// Requires auto voting to be enabled.
+    /// </summary>
+    public static readonly CVarDef<bool> EvacAutoVoteEnabled =
+        CVarDef.Create("asbestos.vote.evac_autovote_enabled", true, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Countdown duration in minutes for automatically called emergency evac.
+    /// </summary>
+    public static readonly CVarDef<int> EvacAutoCallCountdownMinutes =
+        CVarDef.Create("asbestos.shuttle.evac_auto_call_countdown_minutes", 15, CVar.SERVERONLY);
+}
