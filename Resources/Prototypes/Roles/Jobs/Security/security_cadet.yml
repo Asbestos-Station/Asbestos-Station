@@ -7,7 +7,7 @@
   playTimeTracker: JobSecurityCadet
   requirements:
     - !type:OverallPlaytimeRequirement
-      time: 10h
+      time: 7h
     - !type:DepartmentTimeRequirement
       department: Security
       time: 10h # Goobstation

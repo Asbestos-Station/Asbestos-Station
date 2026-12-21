@@ -8,3 +8,6 @@
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 50h
+  - !type:DepartmentTimeRequirement
+    department: Security
+    time: 7h # 7h
