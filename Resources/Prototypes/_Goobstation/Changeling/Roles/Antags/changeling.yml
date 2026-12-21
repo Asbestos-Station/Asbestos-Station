@@ -7,8 +7,9 @@
   setPreference: true
   objective: roles-antag-changeling-description
   requirements:
-  - !type:OverallPlaytimeRequirement
-      time: 10h #10 hrs
+  - !type:DepartmentTimeRequirement
+    department: Security
+    time: 7h #7 hours
   - !type:SpeciesRequirement
     inverted: true
     species:

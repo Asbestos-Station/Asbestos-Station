@@ -8,5 +8,6 @@
   objective: roles-antag-blob-objective
   guides: [ Blob ]
   requirements:
-  - !type:OverallPlaytimeRequirement
-    time: 5h # 5h # Goobstation-RoleTime
+  - !type:DepartmentTimeRequirement
+    department: Security
+    time: 7h # 7h

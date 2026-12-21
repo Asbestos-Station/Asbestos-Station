@@ -6,14 +6,12 @@
   antagonist: true
   objective: roles-antag-abductor-objective
   requirements:
-  - !type:OverallPlaytimeRequirement
-    time: 5h #5 hours
   - !type:DepartmentTimeRequirement
     department: Medical
     time: 2h #2 hours
   - !type:DepartmentTimeRequirement
     department: Security
-    time: 2h #2 hours
+    time: 7h #7 hours
 
 - type: antag
   id: AbductorScientistAntag
@@ -21,11 +19,12 @@
   antagonist: true
   objective: roles-antag-abductor-objective
   requirements:
-  - !type:OverallPlaytimeRequirement
-    time: 5h #5 hours
   - !type:DepartmentTimeRequirement
     department: Medical
     time: 3h #3 hours
+  - !type:DepartmentTimeRequirement
+    department: Security
+    time: 7h #7 hours
 
 - type: antag
   id: AbductorAgentAntag
@@ -33,11 +32,9 @@
   antagonist: true
   objective: roles-antag-abductor-objective
   requirements:
-  - !type:OverallPlaytimeRequirement
-    time: 5h #5 hours
   - !type:DepartmentTimeRequirement
     department: Security
-    time: 3h #3 hours
+    time: 5h #5 hours
 
 - type: antag
   id: AbductorVictimAntag

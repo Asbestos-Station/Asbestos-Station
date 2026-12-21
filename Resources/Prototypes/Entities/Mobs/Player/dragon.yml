@@ -35,6 +35,9 @@
     requirements: # Goobstation - ghost roles requirements
     - !type:OverallPlaytimeRequirement
       time: 5h #5 hours
+    - !type:DepartmentTimeRequirement
+      department: Security
+      time: 5h # 5h
   - type: GhostTakeoverAvailable
   - type: HTN
     rootTask:

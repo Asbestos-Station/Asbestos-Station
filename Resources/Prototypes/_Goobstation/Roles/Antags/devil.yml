@@ -9,7 +9,10 @@
   guides: [ Devil ]
   requirements:
   - !type:OverallPlaytimeRequirement
-    time: 30h # 30h
+    time: 25h # 25h
+  - !type:DepartmentTimeRequirement
+    department: Security
+    time: 7h # 7h
   - !type:DepartmentTimeRequirement
     department: Command
     time: 5h # 5 hours

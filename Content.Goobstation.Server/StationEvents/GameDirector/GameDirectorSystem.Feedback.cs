@@ -58,8 +58,8 @@ public sealed partial class GameDirectorSystem
 
         var log = $"director sent {(director.Count == 0 ? "none" : string.Join(", ", director.Select(d => $"{d.Rule} {d.Count}")))}; all antags {AntagSummary(scheduler)}";
 
-        StartFeedbackVote(scheduler, "pacing", PacingOptions, context, null, Loc.GetString("director-feedback-pacing-title"));
-        StartFeedbackVote(scheduler, "antags", AntagOptions, context, log, antagTitle);
+        // StartFeedbackVote(scheduler, "pacing", PacingOptions, context, null, Loc.GetString("director-feedback-pacing-title")); // Asbestos - disabled this, since currently we trust goob to fine tune that
+        // StartFeedbackVote(scheduler, "antags", AntagOptions, context, log, antagTitle);
     }
 
     private void StartFeedbackVote(GameDirectorComponent scheduler, string vote, string[] keys, string context, string? extra, string title)

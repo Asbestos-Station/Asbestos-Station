@@ -31,6 +31,9 @@
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 35h # 35h
+  - !type:DepartmentTimeRequirement
+    department: Security
+    time: 7h # 7h
   - !type:SpeciesRequirement
     inverted: true
     species:

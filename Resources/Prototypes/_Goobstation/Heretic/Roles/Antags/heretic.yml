@@ -7,8 +7,9 @@
   setPreference: true
   objective: roles-antag-heretic-description
   requirements:
-  - !type:OverallPlaytimeRequirement
-    time: 54000 # 15h
+  - !type:DepartmentTimeRequirement
+    department: Security
+    time: 25200 #7 hours
   guides: [ Heretics ]
 
 - type: antag

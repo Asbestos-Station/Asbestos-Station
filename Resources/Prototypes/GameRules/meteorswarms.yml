@@ -109,7 +109,7 @@
   - type: StationEvent
     weight: 44
     earliestStart: 2
-    minimumPlayers: 0
+    minimumPlayers: 3
     chaos: # Goobstation
       Atmos: 25
   - type: MeteorSwarm
@@ -131,7 +131,7 @@
   components:
   - type: StationEvent
     weight: 22
-    minimumPlayers: 0
+    minimumPlayers: 3
     chaos: # Goobstation
       Power: 5
       Atmos: 25
