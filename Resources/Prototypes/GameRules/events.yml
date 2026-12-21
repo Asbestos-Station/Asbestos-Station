@@ -136,6 +136,7 @@
       path: /Audio/Announcements/announce.ogg
     weight: 8
     duration: 35
+    minimumPlayers: 3 # Asbestos
     chaos: # Goobstation
       Anomaly: 15
     eventType: Chaotic # Goobstation
