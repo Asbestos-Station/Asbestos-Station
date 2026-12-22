@@ -1,0 +1,204 @@
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+  # Roleplay Rule 6 - Antagonism and Roleplaying as an Antagonist
+
+  The goal of antagonists is to create engaging stories and drive interesting roleplay for both themselves and the crew. Antagonists are expected to put effort into playing their designated role, though they may deviate from it with sufficient in-character reasoning. To preserve the round for everyone, most antagonists are restricted in how they cause mass destruction and permanently remove players from the round.
+
+  ## Core Principles
+- Objectives as guidelines: [color=#c0c0c6]Objectives are suggestions, not strict checklists. You are free to ignore them if you have a more interesting idea, provided you still meaningfully impact the shift.[/color]
+- Stay antagonistic: [color=#c0c0c6]Your actions do not have to be purely evil, but explicitly friendly antagonistic play or siding outright with the crew is restricted unless you have strong in-character reasoning or an ulterior antagonistic goal.[/color]
+- Avoid repetition: [color=#c0c0c6]Under Roleplay Rule 11, constantly repeating the exact same antagonistic gimmicks or strategies may result in an administrative request to switch things up and keep rounds fresh.[/color]
+
+  ## Restricted Antagonists (Violence, Mass Destruction & Round Removal)
+  Unless marked as exempt in the table below, antagonists must follow these restrictions:
+- Proportionality & IC reasoning: [color=#c0c0c6]Direct actions to complete an objective are permitted, though you should still aim to create roleplay rather than silently killing targets. Causing death or destruction outside of your objectives requires a clear, believable in-character reason rooted in the current shift- no random murderboning over minor or trivial interactions.[/color]
+- No unwarranted mass destruction: [color=#c0c0c6]Large-scale station sabotage (such as plasma flooding, causing a supermatter delamination, or spacing major parts of the station) is strictly prohibited unless explicitly required by your objective (e.g., "die a glorious death").[/color]
+- Round removal restrictions: [color=#c0c0c6]Permanently removing players from the round (gibbing, spacing bodies, or deliberately hiding bodies to prevent revival) is prohibited unless explicitly required by your objective, core role mechanics (e.g., Changeling absorption), or being an antagonist with the goal of destroying the station.[/color]
+
+  ## Role-Specific Guidelines
+- Traitors & Changelings: [color=#c0c0c6]May team up despite being solo antagonists, at the risk of being double-crossed for their gear, TC, or biomass.[/color]
+- Heretics: [color=#c0c0c6]Strictly solo antagonists with conflicting ideologies. Do not team up with other heretics.[/color]
+- Thieves: [color=#c0c0c6]Should only deliberately kill in self-defense, while protecting their stash, or after proper escalation.[/color]
+- Abductors: [color=#c0c0c6]Focus primarily on research and abduction rather than pointless theft or killing.[/color]
+- Bingles: [color=#c0c0c6]Only interested in feeding the hole. You must feed the hole.[/color]
+- Cosmic Cult / Revolutionaries: [color=#c0c0c6]Conversion should take priority over killing, though lethal force is allowed if the situation is dire.[/color]
+
+  ## Antagonist Restriction Table
+  This table lists which antagonist roles are exempt from the mass destruction and round removal restrictions above.
+
+  <Table Columns="2">
+    <ColorBox>
+      <Box>
+        Antagonist
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box>
+        Restriction exempt?
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        Traitor
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        [color=#ff8282]No [color=#edc96d](unless if objective is die a glorius death)[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        Changeling
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        [color=#ff8282]No
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        Malfunctioning AI
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        [color=#82e37b]Yes[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        Nuclear Operative
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        [color=#82e37b]Yes[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        Wizard
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        [color=#82e37b]Yes[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        Cosmic Cult / Revolutionary
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        [color=#ff8282]No
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        Revenant
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        [color=#82e37b]Yes[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        Blob
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        [color=#82e37b]Yes[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        Abductor
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        [color=#ff8282]No[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        Space Ninja
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        [color=#ff8282]No[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        Pirate
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        [color=#ff8282]No[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        Heretic
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        [color=#edc96d]Only after ascension[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        Bingle
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        [color=#82e37b]Yes[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        Devil
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        [color=#ff8282]No[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        Paradox Clone
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        [color=#ff8282]No[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        Thief
+      </Box>
+    </ColorBox>
+    <ColorBox>
+      <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
+        [color=#ff8282]No[/color]
+      </Box>
+    </ColorBox>
+  </Table>
+</Document>
