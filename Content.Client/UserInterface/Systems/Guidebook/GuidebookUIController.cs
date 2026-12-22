@@ -210,9 +210,9 @@ public sealed class GuidebookUIController : UIController, IOnStateEntered<LobbyS
         }
         _guideWindow.UpdateGuides(guides, rootEntries, forceRoot, selected);
 
-        // Expand up to depth-2.
+        // Expand up to depth-2.                        Asbestos: WHY?!!?
         _guideWindow.Tree.SetAllExpanded(false);
-        _guideWindow.Tree.SetAllExpanded(true, 1);
+        //_guideWindow.Tree.SetAllExpanded(true, 1); // Asbestos: NO, this is so annoying with larger guidebooks.
 
         _guideWindow.OpenCenteredRight();
     }

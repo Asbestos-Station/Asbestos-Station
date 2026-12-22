@@ -227,7 +227,7 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
             AddEntry(entry.Id, parent, addedEntries);
         }
 
-        Tree.SetAllExpanded(true);
+        Tree.SetAllExpanded(false); // Asbestos: My god, this might be one of the most annyoing things ever.
     }
 
     private TreeItem? AddEntry(ProtoId<GuideEntryPrototype> id,
