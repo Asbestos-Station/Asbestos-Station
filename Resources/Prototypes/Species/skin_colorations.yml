@@ -29,3 +29,10 @@
     hue: [ 0.056, 0.125 ]
     saturation: [ 0, 1.0 ]
     value: [ 0, 1 ]
+
+# Asbestosstart
+- type: skinColoration
+  id: TintedHuesPlus
+  strategy: !type:ClampedHslColoration
+    saturation: [0, 0.45]
+    lightness: [0.65, 1]

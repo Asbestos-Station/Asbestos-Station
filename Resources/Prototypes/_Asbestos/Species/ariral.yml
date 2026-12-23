@@ -1,0 +1,174 @@
+# SPDX-FileCopyrightText: 2025 AstroDogeDX <48888500+AstroDogeDX@users.noreply.github.com>
+# SPDX-FileCopyrightText: 2025 ShibbyBot <shibby@inucast.com>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: species
+  id: Ariral
+  name: species-name-ariral
+  roundStart: true
+  prototype: MobAriral
+  sprites: MobAriralSprites
+  defaultSkinTone: "#fff9e2"
+  markingLimits: MobAriralMarkingLimits
+  dollPrototype: MobAriralDummy
+  skinColoration: TintedHuesPlus
+  maleFirstNames: AriralNamesMale
+  femaleFirstNames: AriralNamesFemale
+  lastNames: AriralNamesLast
+  # begin Goobstation: port EE height/width sliders
+  minHeight: 1.10
+  defaultHeight: 1.20
+  maxHeight: 1.30
+  minWidth: 0.90
+  defaultWidth: 1.00
+  maxWidth: 1.10
+  sizeRatio: 1.35
+  # end Goobstation: port EE height/width sliders
+
+- type: speciesBaseSprites
+  id: MobAriralSprites
+  sprites:
+    Head: MobAriralHead
+    Hair: MobHumanoidAnyMarking
+    FacialHair: MobHumanoidAnyMarking
+    Chest: MobAriralTorso
+    Groin: MobAriralGroin
+    HeadTop: MobHumanoidAnyMarking
+    HeadSide: MobHumanoidAnyMarking
+    Tail: MobHumanoidAnyMarking
+    Eyes: MobHumanoidEyes
+    LArm: MobAriralLArm
+    RArm: MobAriralRArm
+    LHand: MobAriralLHand
+    RHand: MobAriralRHand
+    LLeg: MobAriralLLeg
+    RLeg: MobAriralRLeg
+    LFoot: MobAriralLFoot
+    RFoot: MobAriralRFoot
+
+- type: markingPoints
+  id: MobAriralMarkingLimits
+  points:
+    Hair:
+      points: 1
+      required: false
+    FacialHair:
+      points: 1
+      required: false
+    Tail:
+      points: 1
+      required: true
+      defaultMarkings: [ AriralTail ]
+    Head:
+      points: 1
+      required: false
+    HeadTop:
+      points: 1
+      required: true
+      defaultMarkings: [ AriralEars ]
+    Overlay:
+      points: 2
+      required: false
+
+- type: humanoidBaseSprite
+  id: MobAriralHead
+  baseSprite:
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: head_f
+
+- type: humanoidBaseSprite
+  id: MobAriralHeadMale
+  baseSprite:
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: head_m
+
+- type: humanoidBaseSprite
+  id: MobAriralHeadFemale
+  baseSprite:
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: head_f
+
+- type: humanoidBaseSprite
+  id: MobAriralTorso
+  baseSprite:
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: chest_m
+
+- type: humanoidBaseSprite
+  id: MobAriralTorsoMale
+  baseSprite:
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: chest_m
+
+- type: humanoidBaseSprite
+  id: MobAriralTorsoFemale
+  baseSprite:
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: chest_f
+
+- type: humanoidBaseSprite
+  id: MobAriralGroin
+  baseSprite:
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: groin_m
+
+- type: humanoidBaseSprite
+  id: MobAriralGroinMale
+  baseSprite:
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: groin_m
+
+- type: humanoidBaseSprite
+  id: MobAriralGroinFemale
+  baseSprite:
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: groin_f
+
+- type: humanoidBaseSprite
+  id: MobAriralLLeg
+  baseSprite:
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: MobAriralLHand
+  baseSprite:
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: MobAriralLArm
+  baseSprite:
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: MobAriralLFoot
+  baseSprite:
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: MobAriralRLeg
+  baseSprite:
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: MobAriralRHand
+  baseSprite:
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: MobAriralRArm
+  baseSprite:
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: MobAriralRFoot
+  baseSprite:
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: r_foot
