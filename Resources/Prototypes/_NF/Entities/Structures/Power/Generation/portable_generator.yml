@@ -20,6 +20,7 @@
   - type: MaterialStorage
     storage:
       FuelGradePlasma: 1000
+    storageLimit: 12000 # Asbestos: Frontier raises the stock limit, a full stack has to fit on top of this
 
 - type: entity
   parent:
@@ -31,6 +32,7 @@
   - type: MaterialStorage
     storage:
       FuelGradeUranium: 1000
+    storageLimit: 12000 # Asbestos: Frontier raises the stock limit, a full stack has to fit on top of this
 
 - type: entity
   parent:
@@ -130,6 +132,7 @@
     - type: MaterialStorage
       storage:
         FuelGradeBananium: 1000
+      storageLimit: 12000 # Asbestos: Frontier raises the stock limit, a full stack has to fit on top of this
 
 - type: entity
   name: D-K Jr. portable generator
@@ -182,3 +185,4 @@
     - type: MaterialStorage
       storage:
         FuelGradeBananium: 1000
+      storageLimit: 12000 # Asbestos: Frontier raises the stock limit, a full stack has to fit on top of this
