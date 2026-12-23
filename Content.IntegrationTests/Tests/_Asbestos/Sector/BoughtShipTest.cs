@@ -3,19 +3,25 @@ using Content.Server._Asbestos.Economy;
 using Content.Server._Asbestos.Sector;
 using Content.Server._NF.Shipyard.Systems;
 using Content.Server.GameTicking;
+using Content.Server.Shuttles.Components;
+using Content.Server.Shuttles.Systems;
 using Content.Shared._Asbestos.CCVar;
 using Content.Shared._NF.Shipyard;
 using Content.Shared._NF.Shipyard.Components;
 using Content.Shared._NF.Shipyard.Events;
 using Content.Shared.Containers.ItemSlots;
+using Content.Shared.Shuttles.Components;
+using Content.Shared.Shuttles.Systems;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Map;
+using Robust.Shared.Maths;
 
 namespace Content.IntegrationTests.Tests._Asbestos.Sector;
 
 [TestFixture]
 /// <summary>
-/// buys a ship at the outpost like a player: its stock lockers open for anyone (as on Frontier) and it can be stored
+/// buys a ship at the outpost like a player: its stock lockers open for anyone (as on Frontier), and after a trip to another map it can be stored
 /// </summary>
 public sealed class BoughtShipTest
 {
@@ -76,6 +82,43 @@ public sealed class BoughtShipTest
                 "the wooden locker opens for anyone");
             entMan.DeleteEntity(stranger);
         });
+
+        // fly off to another map and come back, then store right away while the drive is still cooling down
+        var shuttles = entMan.System<ShuttleSystem>();
+        var docking = entMan.System<DockingSystem>();
+        EntityUid ship = default;
+        await server.WaitPost(() =>
+        {
+            ship = entMan.GetComponent<ShuttleDeedComponent>(card).ShuttleUid!.Value;
+            var away = entMan.System<SharedMapSystem>().CreateMap(out _);
+            shuttles.FTLToCoordinates(ship, entMan.GetComponent<ShuttleComponent>(ship), new EntityCoordinates(away, 500, 500), Angle.Zero, 1f, 1f);
+        });
+        await WaitLanded();
+        await server.WaitPost(() =>
+        {
+            Assert.That(entMan.GetComponent<TransformComponent>(ship).MapID, Is.Not.EqualTo(sector.SectorMap), "the ship left the sector");
+            entMan.RemoveComponent<FTLComponent>(ship); // skip the wait between jumps
+            shuttles.FTLToDock(ship, entMan.GetComponent<ShuttleComponent>(ship), entMan.GetComponent<TransformComponent>(console).GridUid!.Value, 1f, 1f);
+        });
+        await WaitLanded();
+        await server.WaitAssertion(() =>
+        {
+            var outpost = entMan.GetComponent<TransformComponent>(console).GridUid;
+            Assert.That(docking.GetDocks(ship).Any(d => d.Comp.DockedWith is { } o && entMan.GetComponent<TransformComponent>(o).GridUid == outpost),
+                "the ship docked at the outpost again");
+        });
+
+        async Task WaitLanded()
+        {
+            for (var i = 0; i < 300; i++)
+            {
+                await pair.RunTicksSync(5);
+                var flying = true;
+                await server.WaitPost(() => flying = entMan.TryGetComponent<FTLComponent>(ship, out var ftl) && ftl.State != FTLState.Cooldown);
+                if (!flying)
+                    return;
+            }
+        }
 
         Task<(bool Success, string Message)> task = default!;
         await server.WaitPost(() => task = shipyard.StoreShip(console, player));
