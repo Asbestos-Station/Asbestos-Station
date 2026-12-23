@@ -21,7 +21,7 @@ namespace Content.Client.Changelog
         [Dependency] private readonly IConfigurationManager _configManager = default!;
 
         private const string SawmillName = "changelog";
-        public const string MainChangelogName = "Gooblog";
+        public const string MainChangelogName = "Asbestos"; // Asbestos: our changelog, Goob's is its own tab
 
         private ISawmill _sawmill = default!;
 
