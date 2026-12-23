@@ -36,10 +36,12 @@ public sealed partial class ToolComponent : Component
 /// Attempt event called *before* any do afters to see if the tool usage should succeed or not.
 /// Raised on both the tool and then target.
 /// </summary>
-public sealed class ToolUseAttemptEvent(EntityUid user, float fuel) : CancellableEntityEventArgs
+public sealed class ToolUseAttemptEvent(EntityUid user, float fuel, EntityUid tool = default, IEnumerable<ProtoId<ToolQualityPrototype>>? qualities = null) : CancellableEntityEventArgs // Asbestos: Frontier port, added tool + qualities
 {
     public EntityUid User { get; } = user;
     public float Fuel = fuel;
+    public EntityUid Tool { get; } = tool; // Asbestos: Frontier port - the tool being used
+    public IEnumerable<ProtoId<ToolQualityPrototype>> Qualities { get; } = qualities ?? []; // Asbestos: Frontier port - the tool qualities being used here
 }
 
 /// <summary>

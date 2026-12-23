@@ -137,6 +137,11 @@ namespace Content.Client.Entry
             _prototypeManager.RegisterIgnore("antagPool"); // Goobstation
             _prototypeManager.RegisterIgnore("antagThreat"); // Goobstation
             _prototypeManager.RegisterIgnore("directorEventGroup"); // Goobstation
+            _prototypeManager.RegisterIgnore("pointOfInterest"); // Frontier
+            _prototypeManager.RegisterIgnore("publicTransitRoute"); // Frontier
+            _prototypeManager.RegisterIgnore("gcQueue"); // Frontier
+            _prototypeManager.RegisterIgnore("shipSaveFilter"); // Frontier
+            _prototypeManager.RegisterIgnore("sectorComponents"); // Frontier
 
             _componentFactory.GenerateNetIds();
             _adminManager.Initialize();

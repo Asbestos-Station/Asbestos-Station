@@ -26,6 +26,7 @@ namespace Content.Shared.Atmos.Piping
     public enum PumpVisuals : byte
     {
         Enabled,
+    PumpingInwards, // Frontier
     }
 
     [Serializable, NetSerializable]

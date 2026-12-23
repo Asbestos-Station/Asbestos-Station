@@ -110,6 +110,14 @@ namespace Content.IntegrationTests.Tests
     sprite: error.rsi
 ";
 
+        /// <summary>Asbestos: sold in the mercenary sector or loot there; the station can't order them.</summary>
+        private static readonly string[] SectorRestocks =
+        [
+            "VendingMachineRestockCuddlyCritterVend", "VendingMachineRestockAutoTuneVend", "VendingMachineRestockNonLethalVend",
+            "VendingMachineRestockPottedPlantVend", "VendingMachineRestockLessLethalVend", "VendingMachineRestockPride",
+            "VendingMachineRestockAmmo", "VendingMachineRestockAstroVend",
+        ];
+
         [Test]
         public async Task TestAllRestocksAreAvailableToBuy()
         {
@@ -131,6 +139,7 @@ namespace Content.IntegrationTests.Tests
                 {
                     if (proto.Abstract
                         || pair.IsTestPrototype(proto)
+                        || SectorRestocks.Contains(proto.ID) // Asbestos
                         || !proto.HasComponent<VendingMachineRestockComponent>())
                     {
                         continue;

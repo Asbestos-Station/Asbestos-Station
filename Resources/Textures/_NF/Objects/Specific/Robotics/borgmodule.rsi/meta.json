@@ -1,14 +1,41 @@
 {
-    "version": 1,
-    "license": "CC-BY-NC-SA-4.0",
-    "copyright": "Made by GhostPrince for Frontier Station 14",
-    "size": {
-        "x": 32,
-        "y": 32
+  "version": 1,
+  "license": "CC-BY-NC-SA-4.0",
+  "copyright": "Made by GhostPrince for Frontier Station 14",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon-advanced-mining"
     },
-    "states": [
-        {
-            "name": "icon-advanced-mining"
-        }
-    ]
+    {
+      "name": "icon-burger"
+    },
+    {
+      "name": "icon-jetpack"
+    },
+    {
+      "name": "icon-martini"
+    },
+    {
+      "name": "icon-musique-adv"
+    },
+    {
+      "name": "icon-mutation"
+    },
+    {
+      "name": "icon-paramedic"
+    },
+    {
+      "name": "icon-pill"
+    },
+    {
+      "name": "icon-rcd-shipyard"
+    },
+    {
+      "name": "icon-spraynozzle-adv"
+    }
+  ]
 }

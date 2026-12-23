@@ -14,13 +14,12 @@ SPDX-License-Identifier: MIT
                                  HorizontalExpand="True"
                                  Margin="5 4 10 5"/>
                 <!-- Nav controls -->
+                <!-- Frontier: scrollable nav panel -->
+                <controls:ScrollContainer HScrollEnabled="False" VerticalExpand="True" MinWidth="256" MaxWidth="256" Margin="5 0 5 5">
                 <controls:BoxContainer Name="RightDisplayNav"
                       VerticalAlignment="Top"
-                      HorizontalAlignment="Right"
+                      HorizontalExpand="True"
                       VerticalExpand="True"
-                      MinWidth="256"
-                      MaxWidth="256"
-                      Margin="5 0 5 5"
                       Orientation="Vertical">
                     <controls1:StripeBack
                         MinSize="48 48">
@@ -34,6 +33,13 @@ SPDX-License-Identifier: MIT
                                    HorizontalExpand="True"
                                    Margin="3"
                                    Name="ReadonlyDisplay">
+                        <!-- Frontier: shuttle designation -->
+                        <controls:Label Text="{controls:Loc 'shuttle-console-designation'}"/>
+                        <controls:Label Name="ShuttleDesignation"
+                               Text="{controls:Loc 'shuttle-console-designation-unknown'}"
+                               HorizontalExpand="True"
+                               Align="Right"/>
+                        <!-- End Frontier -->
                         <controls:Label Text="{controls:Loc 'shuttle-console-position'}"/>
                         <controls:Label Name="GridPosition"
                                Text="0.0, 0.0"
@@ -124,6 +130,69 @@ SPDX-License-Identifier: MIT
                     </controls:BoxContainer>
                     <!-- End Frontier - Maximum IFF Distance -->
 
+                    <!-- Frontier - settable target -->
+                    <controls:BoxContainer Orientation="Vertical" HorizontalExpand="True" Name="TargetCoordsBox">
+                        <controls:Label Text="{controls:Loc 'shuttle-console-target'}"/>
+                        <controls:BoxContainer Orientation="Horizontal"
+                                               HorizontalExpand="True"
+                                               Align="Center"
+                                               Margin="0 0 0 3">
+                            <controls:LineEdit Name="TargetX" Access="Public" HorizontalExpand="True"/>
+                            <controls:LineEdit Name="TargetY" Access="Public" HorizontalExpand="True"/>
+                            <controls:Button Name="TargetSet"
+                                             Text="{controls:Loc 'shuttle-console-set-target'}"
+                                             TextAlign="Center"
+                                             MinWidth="20"
+                                             ToolTip="{controls:Loc 'shuttle-console-set-target-description'}"
+                                             StyleClasses="OpenRight"
+                                             Margin="0"/>
+                            <controls:Button Name="TargetShow"
+                                             Text="{controls:Loc 'shuttle-console-hide-target'}"
+                                             TextAlign="Center"
+                                             ToggleMode="True"
+                                             MinWidth="20"
+                                             ToolTip="{controls:Loc 'shuttle-console-hide-target-description'}"
+                                             StyleClasses="OpenLeft"
+                                             Margin="0"/>
+                        </controls:BoxContainer>
+                    </controls:BoxContainer>
+                    <!-- End Frontier - settable target -->
+
+                    <!-- Frontier - Service Flags -->
+                    <controls:BoxContainer Orientation="Vertical" HorizontalExpand="True" Name="ServiceFlagsBox">
+                        <controls:Label Text="{controls:Loc 'shuttle-console-service-flags'}"/>
+                        <controls:BoxContainer Orientation="Horizontal"
+                                               HorizontalExpand="True"
+                                               Align="Center"
+                                               Margin="0 0 0 3">
+                            <controls:Button Name="ServiceFlagServices"
+                                             Text="{controls:Loc 'shuttle-console-service-flag-Services-label'}"
+                                             TextAlign="Center"
+                                             ToggleMode="True"
+                                             HorizontalExpand="True"
+                                             ToolTip="{controls:Loc 'shuttle-console-service-flag-Services-description'}"
+                                             StyleClasses="OpenRight"
+                                             Margin="0"/>
+                            <controls:Button Name="ServiceFlagTrade"
+                                             Text="{controls:Loc 'shuttle-console-service-flag-Trade-label'}"
+                                             TextAlign="Center"
+                                             ToggleMode="True"
+                                             HorizontalExpand="True"
+                                             ToolTip="{controls:Loc 'shuttle-console-service-flag-Trade-description'}"
+                                             StyleClasses="OpenBoth"
+                                             Margin="0"/>
+                            <controls:Button Name="ServiceFlagSocial"
+                                             Text="{controls:Loc 'shuttle-console-service-flag-Social-label'}"
+                                             TextAlign="Center"
+                                             ToggleMode="True"
+                                             HorizontalExpand="True"
+                                             ToolTip="{controls:Loc 'shuttle-console-service-flag-Social-description'}"
+                                             StyleClasses="OpenLeft"
+                                             Margin="0"/>
+                        </controls:BoxContainer>
+                    </controls:BoxContainer>
+                    <!-- End Frontier - Service Flags -->
+
                     <!-- Network Port Buttons -->
                     <controls:BoxContainer Orientation="Vertical" HorizontalExpand="True">
                         <controls1:StripeBack
@@ -165,4 +234,5 @@ SPDX-License-Identifier: MIT
                     </controls:BoxContainer>
                     <!-- End Network Port Buttons -->
                     </controls:BoxContainer>
+                </controls:ScrollContainer>
                 </controls:BoxContainer>

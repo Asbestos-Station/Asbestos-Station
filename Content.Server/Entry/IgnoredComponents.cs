@@ -28,6 +28,8 @@ namespace Content.Server.Entry
             "ToggleableLightWieldable", // Goobstation
             "HideClothingLayerClothing", // Goobstation
             "ItemSlotRenderer", // WWDP EDIT
+            "BlueprintLatheClientState", // Frontier
+            "MarkerLayers", // Frontier
         };
     }
 }

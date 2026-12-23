@@ -68,6 +68,7 @@ namespace Content.Client.IoC
             collection.Register<LinkAccountManager>(); // RMC14
             collection.Register<ClientsidePlaytimeTrackingManager>();
             collection.Register<RunechatFontCache>(); // Goob
+            collection.Register<Content.Shared._NF.Whitelist.IGlobalWhitelistCheck, Content.Client._NF.Whitelist.GlobalWhitelistCheck>(); // Frontier
         }
     }
 }

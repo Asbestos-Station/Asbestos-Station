@@ -58,6 +58,17 @@ public sealed partial class HolopadComponent : Component
     /// </summary>
     [DataField]
     public float ControlLockoutCoolDown { get; private set; } = 180f;
+
+    // Frontier: station-name syncing (StationRenameFaxes/HolopadsSystem)
+    [ViewVariables, DataField]
+    public bool UseStationName { get; set; }
+
+    [ViewVariables, DataField]
+    public string? StationNamePrefix { get; set; } = null;
+
+    [ViewVariables, DataField]
+    public string? StationNameSuffix { get; set; } = null;
+    // End Frontier
 }
 
 #region: Event messages

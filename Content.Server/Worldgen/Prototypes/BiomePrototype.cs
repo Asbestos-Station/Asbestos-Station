@@ -28,6 +28,14 @@ public sealed partial class BiomePrototype : IPrototype, IInheritingPrototype
     public string ID { get; private set; } = default!;
 
     /// <summary>
+    ///     Frontier: min and max distance from the map origin (in tiles) at which chunks may use this biome.
+    /// </summary>
+    [DataField]
+    public Vector2? DistanceRange { get; private set; }
+
+    public Vector2? DistanceRangeSquared => DistanceRange * DistanceRange; // Frontier
+
+    /// <summary>
     ///     The valid ranges of noise values under which this biome can be picked.
     /// </summary>
     [DataField("noiseRanges", required: true)]

@@ -514,4 +514,59 @@ public enum LogType
     SiliconLaws = 10005, // Goobstation
 
     Paint = 10006, // Goobstation
+
+    // Asbestos: Frontier values, copied verbatim from Frontier's LogType so ported code compiles unchanged.
+    #region Frontier Values
+    ATMUsage = 200,
+    ShipYardUsage = 201,
+    ShuttleRecordsUsage = 202,
+
+    /// <summary>
+    /// An admin spawns a refund for a player.
+    /// </summary>
+    AdminRefund = 203,
+
+    /// <summary>
+    /// An atmos device's direction was changed.
+    /// </summary>
+    AtmosDirectionChanged = 204,
+
+    /// <summary>
+    /// A player has posted a bounty contract.
+    /// </summary>
+    BountyContractCreated = 205,
+
+    /// <summary>
+    /// A player has deleted a bounty contract.
+    /// </summary>
+    BountyContractRemoved = 206,
+
+    /// <summary>
+    /// A medical bounty was redeemed.
+    /// </summary>
+    MedicalBountyRedeemed = 207,
+
+    /// <summary>
+    /// Shuttle info was changed.
+    /// </summary>
+    ShuttleInfoChanged = 208,
+    #endregion Frontier Values
+
+    // Asbestos-Station values (20000+)
+
+    /// <summary>
+    /// Admin changes to merc currency balances.
+    /// </summary>
+    MercCurrency = 20000,
+
+    /// <summary>
+    /// Spesos to/from merc credit exchanges.
+    /// </summary>
+    MercExchange = 20001,
+
+    /// <summary>
+    /// Ship saves and loads.
+    /// </summary>
+    ShipSave = 20002,
+    // End Asbestos
 }

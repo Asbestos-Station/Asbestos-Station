@@ -6,6 +6,7 @@
   name: warp point
   components:
   - type: WarpPoint
+    useStationName: true # Frontier: sector stations name their warp points (StationRenameWarpsSystem)
   - type: WizardTeleportWarpPoint # Goobstation
   - type: Sprite
     state: pink

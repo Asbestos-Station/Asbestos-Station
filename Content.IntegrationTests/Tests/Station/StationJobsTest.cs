@@ -233,6 +233,9 @@ public sealed class StationJobsTest
             {
                 foreach (var gameMap in prototypeManager.EnumeratePrototypes<GameMapPrototype>())
                 {
+                    if (gameMap.MapPath.ToString().StartsWith("/Maps/_NF/") || gameMap.MapPath.ToString().StartsWith("/Maps/_Asbestos/Sector/")) // Asbestos: sector jobs are never round-start
+                        continue;
+
                     foreach (var (stationId, station) in gameMap.Stations)
                     {
                         if (!station.StationComponentOverrides.TryGetComponent(name, out var comp))

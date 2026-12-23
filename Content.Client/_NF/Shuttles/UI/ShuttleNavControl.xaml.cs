@@ -17,6 +17,14 @@ namespace Content.Client.Shuttles.UI;
 public sealed partial class ShuttleNavControl
 {
     public InertiaDampeningMode DampeningMode { get; set; }
+    public ServiceFlags ServiceFlags { get; set; } = ServiceFlags.None; // Frontier
+
+    // Frontier: settable radar target
+    private static readonly Color TargetColor = Color.FromHex("#99ff66");
+    public bool HideTarget { get; set; } = false;
+    public Vector2? Target { get; set; } = null;
+    public NetEntity? TargetEntity { get; set; } = null;
+    // End Frontier
 
     /// <summary>
     /// Whether the shuttle is currently in FTL. This is used to disable the Park button
@@ -26,11 +34,18 @@ public sealed partial class ShuttleNavControl
 
     private void NfUpdateState(NavInterfaceState state)
     {
+        // Frontier: radar target
+        Target = state.Target;
+        TargetEntity = state.TargetEntity;
+        HideTarget = state.HideTarget;
+        // End Frontier
+
         if (!EntManager.GetCoordinates(state.Coordinates).HasValue ||
             !EntManager.TryGetComponent(EntManager.GetCoordinates(state.Coordinates).GetValueOrDefault().EntityId, out TransformComponent? transform))
             return;
 
         DampeningMode = state.DampeningMode;
+        ServiceFlags = state.ServiceFlags; // Frontier
 
         // Check if the entity has an FTLComponent which indicates it's in FTL
         InFtl = transform.GridUid != null && EntManager.HasComponent<FTLComponent>(transform.GridUid);

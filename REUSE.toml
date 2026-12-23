@@ -14,3 +14,19 @@ path = ["**.txt", "**.json"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "None"
 SPDX-License-Identifier = "MIT"
+
+# Asbestos: code ported verbatim from Frontier Station (https://github.com/new-frontiers-14/frontier-station-14).
+# Licensed here instead of per-file headers so ported files stay identical to Frontier's.
+# Assets keep their own meta.json / attributions licensing.
+[[annotations]]
+path = ["Content.*/_NF/**", "Resources/Prototypes/_NF/**", "Resources/Locale/*/_NF/**", "Resources/Maps/_NF/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "New Frontiers Contributors"
+SPDX-License-Identifier = "AGPL-3.0-only"
+
+# Asbestos-Station code.
+[[annotations]]
+path = ["Content.*/_Asbestos/**", "Content.*/**/*.Asbestos.cs", "Resources/Prototypes/_Asbestos/**", "Resources/Locale/*/_Asbestos/**", "Resources/Maps/_Asbestos/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Asbestos-Station Contributors"
+SPDX-License-Identifier = "AGPL-3.0-or-later"

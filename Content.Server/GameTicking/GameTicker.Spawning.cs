@@ -56,6 +56,8 @@ namespace Content.Server.GameTicking
             var query = EntityQueryEnumerator<StationJobsComponent, StationSpawningComponent>();
             while (query.MoveNext(out var uid, out _, out _))
             {
+                if (HasComp<Content.Shared._Asbestos.Sector.SectorStationComponent>(uid)) // Asbestos: sector jobs are late-join only
+                    continue;
                 spawnableStations.Add(uid);
             }
 

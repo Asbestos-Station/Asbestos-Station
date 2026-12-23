@@ -24,4 +24,23 @@ public sealed partial class WarpPointComponent : Component
     /// </summary>
     [DataField]
     public EntityWhitelist? Blacklist;
+
+    // Frontier: extra fields
+    /// <summary>If true, will sync warp point name with a station/grid name.</summary>
+    [DataField]
+    public bool UseStationName;
+
+    /// <summary>If true, warp point can only be used by admins</summary>
+    [DataField]
+    public bool AdminOnly;
+
+    /// <summary>If true, will set its own name to the station's on creation.</summary>
+    [DataField]
+    public bool QueryStationName;
+
+    /// <summary>If true, will set its own name to the grid's on creation.</summary>
+    [DataField]
+    public bool QueryGridName;
+    // End Frontier
 }
+

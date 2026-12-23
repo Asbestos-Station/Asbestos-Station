@@ -32,25 +32,25 @@ AirlockZookeeperLocked: AirlockServiceLocked
 AlwaysPoweredLightPostSmallRed: null
 AsteroidAltRock: AsteroidRock
 BenchParkBambooMiddle: null
-BenchParkLeft: null
-BenchParkMiddle: null
-BenchParkRight: null
-BenchPewLeft: null
-BenchPewMiddle: null
-BenchPewRight: null
+# Asbestos: ported again. BenchParkLeft: null
+# Asbestos: ported again. BenchParkMiddle: null
+# Asbestos: ported again. BenchParkRight: null
+# Asbestos: ported again. BenchPewLeft: null
+# Asbestos: ported again. BenchPewMiddle: null
+# Asbestos: ported again. BenchPewRight: null
 #BenchSofaCorpLeft: null # Goob edit
 #BenchSofaCorpMiddle: null # Goob edit
 #BenchSofaCorpRight: null # Goob edit
-BenchSofaLeft: null
-BenchSofaRight: null
-BenchSteelLeft: null
-BenchSteelMiddle: null
-BenchSteelRight: null
-BenchSteelWhiteLeft: null
-BenchSteelWhiteMiddle: null
-BenchSteelWhiteRight: null
+# Asbestos: ported again. BenchSofaLeft: null
+# Asbestos: ported again. BenchSofaRight: null
+# Asbestos: ported again. BenchSteelLeft: null
+# Asbestos: ported again. BenchSteelMiddle: null
+# Asbestos: ported again. BenchSteelRight: null
+# Asbestos: ported again. BenchSteelWhiteLeft: null
+# Asbestos: ported again. BenchSteelWhiteMiddle: null
+# Asbestos: ported again. BenchSteelWhiteRight: null
 BoardGameSpawner: null
-BoxColoredLighttube: BoxLighttube
+# Asbestos: ported again. BoxColoredLighttube: BoxLighttube
 BoxEncryptionKeyPrisoner: BoxEncryptionKeyPassenger
 BoxMaintenanceLightbulb: BoxLightMixed
 BoxPDAPrisoner: BoxPDA
@@ -63,7 +63,7 @@ ClothingHeadHatFezMantis: null
 ClothingHeadPrisonGuard: null
 ClothingUniformMartialGi: null
 ClothingUniformTShirtKhakiPants: null
-ComputerShipyard: null
+# Asbestos: ported again. ComputerShipyard: null
 CourierBag: null
 CryogenicSleepUnitSpawnerPrisoner: null
 DefaultStationBeaconBoxing: null
@@ -79,7 +79,7 @@ DefaultStationBeaconMetempsychosis: null
 DefaultStationBeaconPark: null
 DefaultStationBeaconPsychologist: null
 DefaultStationBeaconVirology: null
-DrinkBubbleTeaGlass: null
+# Asbestos: ported again. DrinkBubbleTeaGlass: null
 FishLabeler: null
 FoodLollipop: null
 FoodPSB: null
@@ -88,7 +88,7 @@ GunSafeAdjutantShotgun: null
 GunSafeEnergyGunMini: null
 GunSafeVulcanRifle: null
 HatSpawner: null
-KitchenDeepFryer: null
+# Asbestos: ported again. KitchenDeepFryer: null
 KvassTankFull: null
 LockerForensicMantisFilled: null
 LunchboxSecurityFilledRandom: null
@@ -99,28 +99,28 @@ PaintingMothBigCatch: null
 PaintingSpoon: null
 PlushieMothMusician: null
 PlushieMothRandom: null
-PosterContrabandBreadLies: null
+# Asbestos: ported again. PosterContrabandBreadLies: null
 PosterContrabandGotWood: null
-PosterContrabandSafetyMothSyndie: null
+# Asbestos: ported again. PosterContrabandSafetyMothSyndie: null
 PosterContrabandSaucerNumberOne: null
-PosterLegitBarDrinks: null
-PosterLegitBotanyFood: null
+# Asbestos: ported again. PosterLegitBarDrinks: null
+# Asbestos: ported again. PosterLegitBotanyFood: null
 PosterLegitChknDnnr: null
 PosterLegitCornzza: null
-PosterLegitDejaVu: null
-PosterLegitDontPanic: null
-PosterLegitEatMeat: null
+# Asbestos: ported again. PosterLegitDejaVu: null
+# Asbestos: ported again. PosterLegitDontPanic: null
+# Asbestos: ported again. PosterLegitEatMeat: null
 PosterLegitFuckAround: null
-PosterLegitHotDonkExplosion: null
-PosterLegitMedicate: null
-PosterLegitNoTouching: null
-PosterLegitPieSlice: null
-PosterLegitPizzaHope: null
-PosterLegitSafetyMothBoH: null
-PosterLegitSafetyMothFires: null
+# Asbestos: ported again. PosterLegitHotDonkExplosion: null
+# Asbestos: ported again. PosterLegitMedicate: null
+# Asbestos: ported again. PosterLegitNoTouching: null
+# Asbestos: ported again. PosterLegitPieSlice: null
+# Asbestos: ported again. PosterLegitPizzaHope: null
+# Asbestos: ported again. PosterLegitSafetyMothBoH: null
+# Asbestos: ported again. PosterLegitSafetyMothFires: null
 PosterLegitSafetyMothGlimmer: null
-PosterLegitSafetyMothPills: null
-PosterLegitSafetyMothPoisoning: null
+# Asbestos: ported again. PosterLegitSafetyMothPills: null
+# Asbestos: ported again. PosterLegitSafetyMothPoisoning: null
 PosterLegitShoukou: null
 PoweredLightBlueInterior: null
 PoweredLightColoredRed: null
@@ -139,11 +139,11 @@ SecBreachingHammer: null
 Shinai: null
 ShockCollar: null
 shuttle_manipulator: null
-SignConspiracyBoard: null
+# Asbestos: ported again. SignConspiracyBoard: null
 SignDirectionalLogistics: null
 SignDirectionalMail: null
 SignDojo: null
-SignLastIdiot: null
+# Asbestos: ported again. SignLastIdiot: null
 SignSec: null
 SophicScribe: null
 SpaceCashLuckyBill: null
@@ -156,20 +156,20 @@ SpawnPointForensicMantis: null
 SpawnPointLocationMidRoundAntag: null
 SpawnPointMartialArtist: null
 SpawnPointMedicalBorg: null
-SpawnPointPrisoner: null
-SpawnPointPrisonGuard: null
+# Asbestos: ported again. SpawnPointPrisoner: null
+# Asbestos: ported again. SpawnPointPrisonGuard: null
 SpeedLoaderSpecialPractice: null
 SuitStorageCorpsman: null
-SuitStorageParamedic: null
-TableWoodReinforced: TableWood
-tatamimat: null
+# Asbestos: ported again. SuitStorageParamedic: null
+# Asbestos: ported again. TableWoodReinforced: TableWood
+# Asbestos: ported again. tatamimat: null
 ToyRenault: null
 ToySiobhan: null
 VendingMachineBoozeUnlocked: null
-VendingMachineBoxingDrobe: null
+# Asbestos: ported again. VendingMachineBoxingDrobe: null
 VendingMachineCourierDrobe: null
 VendingMachineMNKDrobe: null
-VendingMachineRepDrobe: null
+# Asbestos: ported again. VendingMachineRepDrobe: null
 WallPaper: null
 WarpPointAI: null
 WarpPointArrivals: null
@@ -191,12 +191,12 @@ WashingMachine: null
 WashingMachineBroken: null
 WashingMachineFilledClothes: null
 WeaponShotgunKammererNonLethal: null
-WindoorSecureMailLocked: null
+# Asbestos: ported again. WindoorSecureMailLocked: null
 WindoorSecureParamedicLocked: null
-SpawnPointMailCarrier: null
+# Asbestos: ported again. SpawnPointMailCarrier: null
 HoloprojectorEngineering: null
 ClothingOuterWinterCoatPlaid: null
-ClothingOuterWinterCoatLong: null
+# Asbestos: ported again. ClothingOuterWinterCoatLong: null
 ClothingHandsGlovesColorYellowUnsulated: null
 AirlockMusicianLocked: null
 AirlockMimeLocked: null
@@ -331,10 +331,10 @@ DrinkGoldschlagerGlass: DrinkGildlagerGlass
 ClosetBase: ClosetSteelBase
 
 # 2024-01-08
-SalvagePartsT4Spawner: SalvageLootSpawner
-SalvagePartsT3Spawner: SalvageLootSpawner
-SalvagePartsT3T4Spawner: SalvageLootSpawner
-SalvagePartsT2Spawner: SalvageLootSpawner
+# Asbestos: ported again. SalvagePartsT4Spawner: SalvageLootSpawner
+# Asbestos: ported again. SalvagePartsT3Spawner: SalvageLootSpawner
+# Asbestos: ported again. SalvagePartsT3T4Spawner: SalvageLootSpawner
+# Asbestos: ported again. SalvagePartsT2Spawner: SalvageLootSpawner
 #SuperCapacitorStockPart: CapacitorStockPart
 #QuadraticCapacitorStockPart: CapacitorStockPart
 #NanoManipulatorStockPart: MicroManipulatorStockPart
@@ -587,8 +587,8 @@ SignHydro3: SignHydro1
 LogicGate: LogicGateOr
 
 # 2024-08-08
-MaterialReclaimer: null
-MaterialReclaimerMachineCircuitboard: null
+# Asbestos: ported again. MaterialReclaimer: null
+# Asbestos: ported again. MaterialReclaimerMachineCircuitboard: null
 
 # 2024-08-11
 FoodTacoBeef: FoodTacoShell
@@ -1042,3 +1042,15 @@ MailAllAccessSpam: MailSpamLetter
 MailCentcommRetributionSpam: MailSpamLetter
 MailEvilLizardSpam: MailSpamLetter
 MailParentsNeedMoneySpam: MailSpamLetter
+
+# Asbestos: from Frontier's migration.yml, for the ported Frontier maps
+SpawnDungeonLootCanister: SalvageCanisterSpawner
+PoweredlightColoredRed: PoweredlightRed
+PoweredlightColoredBlack: PoweredlightUltraviolet
+WarpPointShip: WarpPoint
+SpawnVehicleHoverbikeNF: NFSpawnVehicleHoverbike
+hydroponicsTrayAnchored: hydroponicsTray
+SpawnMobXenoT1: NFSpawnMobXenoT1
+SpawnMobXenoT2: NFSpawnMobXenoT2
+SpawnMobXenoT3: NFSpawnMobXenoT3
+PosterLegitSMFires: PosterLegitSafetyMothFires

@@ -32,6 +32,9 @@ namespace Content.Client.VendingMachines.UI
         /// </summary>
         private bool _enabled;
 
+        /// <summary>Asbestos: merc credit prices of sector machines.</summary>
+        public IReadOnlyDictionary<string, int>? Prices;
+
         public event Action<GUIBoundKeyEventArgs, ListData>? OnItemSelected;
 
         public VendingMachineMenu()
@@ -135,8 +138,7 @@ namespace Content.Client.VendingMachines.UI
                     _dummies.Add(entry.ID, dummy);
                 }
 
-                var itemName = Identity.Name(dummy, _entityManager);
-                var itemText = $"{itemName} [{entry.Amount}]";
+                var itemText = GetItemText(entry.ID, dummy, entry.Amount); // Asbestos: shared with UpdateAmounts
                 _amounts[entry.ID] = entry.Amount;
 
                 if (itemText.Length > longestEntry.Length)
@@ -170,16 +172,20 @@ namespace Content.Client.VendingMachines.UI
                     continue;
                 var amount = entry.Amount;
                 // Could be better? Problem is all inventory entries get squashed.
-                var text = GetItemText(dummy, amount);
+                var text = GetItemText(proto, dummy, amount);
 
                 button.Item.SetText(text);
                 button.Button.Disabled = !enabled || amount == 0;
             }
         }
 
-        private string GetItemText(EntityUid dummy, uint amount)
+        private string GetItemText(string proto, EntityUid dummy, uint amount)
         {
             var itemName = Identity.Name(dummy, _entityManager);
+            // Asbestos: prices
+            if (Prices != null && Prices.TryGetValue(proto, out var price))
+                return Loc.GetString("asbestos-vending-price", ("item", $"{itemName} [{amount}]"), ("price", price));
+
             return $"{itemName} [{amount}]";
         }
 

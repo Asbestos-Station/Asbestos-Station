@@ -30,6 +30,23 @@ namespace Content.Server.Shuttles.Components
         [DataField, ViewVariables(VVAccess.ReadWrite)]
         public InertiaDampeningMode DampeningMode = InertiaDampeningMode.Dampen;
 
+        // Frontier: EMP-related state
+        /// <summary>
+        /// For EMP to allow keeping the shuttle off
+        /// </summary>
+        [DataField("enabled")]
+        public bool MainBreakerEnabled = true;
+
+        /// <summary>
+        ///     While disabled by EMP
+        /// </summary>
+        [DataField(customTypeSerializer: typeof(Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.TimeOffsetSerializer))]
+        public TimeSpan TimeoutFromEmp = TimeSpan.Zero;
+
+        [DataField]
+        public float DisableDuration = 60f;
+        // End Frontier: EMP-related state
+
         [DataField]
         public List<ProtoId<SourcePortPrototype>> SourcePorts = new()
         {

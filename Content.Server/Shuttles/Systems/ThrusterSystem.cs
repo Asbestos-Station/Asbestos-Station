@@ -20,6 +20,8 @@ using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using Content.Shared.Localizations;
 using Content.Shared.Power;
+using Content.Server.Power.Components; // Frontier
+using Content.Shared.DeviceLinking.Events; // Frontier
 
 namespace Content.Server.Shuttles.Systems;
 
@@ -33,6 +35,7 @@ public sealed class ThrusterSystem : EntitySystem
     [Dependency] private readonly SharedPointLightSystem _light = default!;
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
     [Dependency] private readonly TurfSystem _turf = default!;
+    [Dependency] private readonly SharedTransformSystem _transform = default!; // Frontier
 
     // Essentially whenever thruster enables we update the shuttle's available impulses which are used for movement.
     // This is done for each direction available.
@@ -54,6 +57,7 @@ public sealed class ThrusterSystem : EntitySystem
         SubscribeLocalEvent<ThrusterComponent, EndCollideEvent>(OnEndCollide);
 
         SubscribeLocalEvent<ThrusterComponent, ExaminedEvent>(OnThrusterExamine);
+        SubscribeLocalEvent<ThrusterComponent, SignalReceivedEvent>(OnSignalReceived); // Frontier
 
         SubscribeLocalEvent<ShuttleComponent, TileChangedEvent>(OnShuttleTileChange);
     }
@@ -135,6 +139,33 @@ public sealed class ThrusterSystem : EntitySystem
 
     }
 
+    // Frontier: signal handler
+    private void OnSignalReceived(EntityUid uid, ThrusterComponent component, ref SignalReceivedEvent args)
+    {
+        if (args.Port == component.OffPort)
+            component.Enabled = false;
+        else if (args.Port == component.OnPort)
+            component.Enabled = true;
+        else if (args.Port == component.TogglePort)
+            component.Enabled ^= true;
+        else
+            return; // Invalid port, don't change the thruster.
+
+        if (!component.Enabled)
+        {
+            if (TryComp<ApcPowerReceiverComponent>(uid, out var apcPower) && component.OriginalLoad != 0 && apcPower.Load != 1)
+                apcPower.Load = 1;
+            DisableThruster(uid, component);
+        }
+        else if (CanEnable(uid, component))
+        {
+            if (TryComp<ApcPowerReceiverComponent>(uid, out var apcPower) && component.OriginalLoad != apcPower.Load)
+                apcPower.Load = component.OriginalLoad;
+            EnableThruster(uid, component);
+        }
+    }
+    // End Frontier: signal handler
+
     private void OnActivateThruster(EntityUid uid, ThrusterComponent component, ActivateInWorldEvent args)
     {
         if (args.Handled || !args.Complex || !component.CanToggle)
@@ -144,11 +175,15 @@ public sealed class ThrusterSystem : EntitySystem
 
         if (!component.Enabled)
         {
+            if (TryComp<ApcPowerReceiverComponent>(uid, out var apcPower) && component.OriginalLoad != 0 && apcPower.Load != 1) // Frontier
+                apcPower.Load = 1;  // Frontier
             DisableThruster(uid, component);
             args.Handled = true;
         }
         else if (CanEnable(uid, component))
         {
+            if (TryComp<ApcPowerReceiverComponent>(uid, out var apcPower) && component.OriginalLoad != apcPower.Load) // Frontier
+                apcPower.Load = component.OriginalLoad; // Frontier
             EnableThruster(uid, component);
             args.Handled = true;
         }
@@ -237,6 +272,13 @@ public sealed class ThrusterSystem : EntitySystem
 
     private void OnThrusterInit(EntityUid uid, ThrusterComponent component, ComponentInit args)
     {
+        // Frontier: togglable thrusters
+        if (TryComp<ApcPowerReceiverComponent>(uid, out var apcPower) && component.OriginalLoad == 0)
+        {
+            component.OriginalLoad = apcPower.Load;
+        }
+        // End Frontier: togglable thrusters
+
         _ambient.SetAmbience(uid, false);
 
         if (!component.Enabled)
@@ -253,6 +295,40 @@ public sealed class ThrusterSystem : EntitySystem
     private void OnMapInit(Entity<ThrusterComponent> ent, ref MapInitEvent args)
     {
         ent.Comp.NextFire = _timing.CurTime + ent.Comp.FireCooldown;
+        // Frontier: upgradeable parts
+        // Asbestos: Frontier's machine part system is not ported, so rate every thruster at tier 1.
+        ApplyThrustRating(ent.Owner, ent.Comp, 1f);
+        // End Frontier: upgradeable parts
+    }
+
+    /// <summary>
+    /// Frontier: sets thrust from a machine part rating (Frontier's OnRefreshParts).
+    /// Asbestos: only applies to thrusters that define <see cref="ThrusterComponent.ThrustPerPartLevel"/>,
+    /// so Goob thrusters keep their configured thrust.
+    /// </summary>
+    private void ApplyThrustRating(EntityUid uid, ThrusterComponent component, float thrustRating)
+    {
+        if (component.ThrustPerPartLevel.Length <= 0)
+            return;
+
+        if (component.IsOn) // safely disable thruster to prevent negative thrust
+            DisableThruster(uid, component);
+
+        if (thrustRating <= 1)
+            component.Thrust = component.ThrustPerPartLevel[0];
+        else if (thrustRating > component.ThrustPerPartLevel.Length)
+            component.Thrust = component.ThrustPerPartLevel[^1];
+        else
+        {
+            var idx = (int)thrustRating - 1;
+            component.Thrust = component.ThrustPerPartLevel[idx];
+            // Linearly interpolate if fractional
+            if (idx < component.ThrustPerPartLevel.Length - 1)
+                component.Thrust += (thrustRating - 1 - idx) * (component.ThrustPerPartLevel[idx + 1] - component.ThrustPerPartLevel[idx]);
+        }
+
+        if (component.Enabled && CanEnable(uid, component))
+            EnableThruster(uid, component);
     }
 
     private void OnThrusterShutdown(EntityUid uid, ThrusterComponent component, ref ComponentShutdown args)
@@ -469,7 +545,7 @@ public sealed class ThrusterSystem : EntitySystem
         var query = EntityQueryEnumerator<ThrusterComponent>();
         var curTime = _timing.CurTime;
 
-        while (query.MoveNext(out var comp))
+        while (query.MoveNext(out var ent, out var comp)) // Frontier: add out var ent
         {
             if (comp.NextFire > curTime)
                 continue;
@@ -481,6 +557,15 @@ public sealed class ThrusterSystem : EntitySystem
 
             foreach (var uid in comp.Colliding.ToArray())
             {
+                // Frontier: make sure they're still in danger
+                // Frontier TODO: Actually fix the cause of this bug (EndCollideEvent not firing on buckled entities)
+                if (!_transform.InRange(ent, uid, 2f))
+                {
+                    comp.Colliding.Remove(uid);
+                    continue;
+                }
+                // End Frontier
+
                 _damageable.TryChangeDamage(uid, comp.Damage);
             }
         }

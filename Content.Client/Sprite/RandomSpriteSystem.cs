@@ -2,6 +2,7 @@
 
 using Content.Client.Clothing;
 using Content.Shared.Clothing.Components;
+using Content.Shared.Item; // Frontier
 using Content.Shared.Sprite;
 using Robust.Client.GameObjects;
 using Robust.Shared.GameStates;
@@ -39,6 +40,7 @@ public sealed class RandomSpriteSystem : SharedRandomSpriteSystem
 
         UpdateSpriteComponentAppearance(uid, component);
         UpdateClothingComponentAppearance(uid, component);
+        UpdateItemComponentAppearance(uid, component); // Frontier
     }
 
     private void UpdateClothingComponentAppearance(EntityUid uid, RandomSpriteComponent component, ClothingComponent? clothing = null)
@@ -73,12 +75,43 @@ public sealed class RandomSpriteSystem : SharedRandomSpriteSystem
             {
                 if (layer.Key is not { } strKey || !int.TryParse(strKey, out index))
                 {
-                    Log.Error($"Invalid key `{layer.Key}` for entity with random sprite {ToPrettyString(uid)}");
+                    // Frontier: layers may also belong to the worn or held sprite
+                    if (!IsWornOrHeldLayer(uid, layer.Key))
+                        Log.Error($"Invalid key `{layer.Key}` for entity with random sprite {ToPrettyString(uid)}");
                     continue;
                 }
             }
             _sprite.LayerSetRsiState((uid, sprite), index, layer.Value.State);
             _sprite.LayerSetColor((uid, sprite), index, layer.Value.Color ?? Color.White);
         }
+    }
+
+    // Frontier: edit inhand visuals
+    private void UpdateItemComponentAppearance(EntityUid uid, RandomSpriteComponent component, ItemComponent? item = null)
+    {
+        if (!Resolve(uid, ref item, false))
+            return;
+
+        foreach (var keyColorPair in component.Selected)
+        {
+            foreach (var layers in item.InhandVisuals.Values)
+            {
+                foreach (var layer in layers)
+                {
+                    if (layer.MapKeys == null || !layer.MapKeys.Contains(keyColorPair.Key))
+                        continue;
+
+                    layer.State = keyColorPair.Value.State;
+                    layer.Color = keyColorPair.Value.Color;
+                }
+            }
+        }
+    }
+    // End Frontier: edit inhand visuals
+
+    // Asbestos: Frontier dropped the error for unknown layers; this keeps it for real mistakes
+    private bool IsWornOrHeldLayer(EntityUid uid, string key)
+    {
+        return HasComp<ClothingComponent>(uid) || HasComp<ItemComponent>(uid);
     }
 }

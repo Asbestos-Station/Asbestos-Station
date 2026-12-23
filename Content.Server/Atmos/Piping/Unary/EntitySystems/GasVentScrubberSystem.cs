@@ -247,5 +247,17 @@ namespace Content.Server.Atmos.Piping.Unary.EntitySystems
         {
             UpdateState(uid, component);
         }
+
+        // Frontier: Shipyard custom atmosphere initialization
+        public void SetFilterGases(EntityUid uid, IEnumerable<Gas> gases, GasVentScrubberComponent? component)
+        {
+            if (!Resolve(uid, ref component))
+                return;
+
+            component.FilterGases.Clear();
+            component.FilterGases.UnionWith(gases);
+            UpdateState(uid, component);
+        }
+        // End Frontier
     }
 }

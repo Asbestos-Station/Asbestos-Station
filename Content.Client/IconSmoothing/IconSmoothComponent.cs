@@ -79,6 +79,11 @@ namespace Content.Client.IconSmoothing
         Diagonal,
 
         /// <summary>
+        ///     Frontier: 5-state diagonals (none, one side, other side, both, both and the corner).
+        /// </summary>
+        DiagonalNF,
+
+        /// <summary>
         ///     Where this component contributes to our neighbors being calculated but we do not update our own sprite.
         /// </summary>
         NoSprite,

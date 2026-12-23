@@ -4,6 +4,8 @@ using System.Linq;
 using System.Numerics;
 using Content.Server.Worldgen.Components;
 using Content.Server.Worldgen.Components.Debris;
+using Content.Server.Worldgen.Components.GC; // Frontier
+using Content.Server.Worldgen.Systems.GC; // Frontier
 using Content.Server.Worldgen.Tools;
 using JetBrains.Annotations;
 using Robust.Server.GameObjects;
@@ -26,6 +28,8 @@ public sealed class DebrisFeaturePlacerSystem : BaseWorldSystem
     [Dependency] private readonly SharedMapSystem _mapSystem = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
 
+    [Dependency] private readonly GCQueueSystem _gc = default!; // Frontier
+
     private ISawmill _sawmill = default!;
 
     private List<Entity<MapGridComponent>> _mapGrids = new();
@@ -38,8 +42,17 @@ public sealed class DebrisFeaturePlacerSystem : BaseWorldSystem
         SubscribeLocalEvent<DebrisFeaturePlacerControllerComponent, WorldChunkUnloadedEvent>(OnChunkUnloaded);
         SubscribeLocalEvent<OwnedDebrisComponent, ComponentShutdown>(OnDebrisShutdown);
         SubscribeLocalEvent<OwnedDebrisComponent, MoveEvent>(OnDebrisMove);
+        SubscribeLocalEvent<OwnedDebrisComponent, TryCancelGC>(OnTryCancelGC); // Frontier
         SubscribeLocalEvent<SimpleDebrisSelectorComponent, TryGetPlaceableDebrisFeatureEvent>(
             OnTryGetPlacableDebrisEvent);
+    }
+
+    /// <summary>
+    ///     Frontier: don't delete queued debris whose chunk was loaded again.
+    /// </summary>
+    private void OnTryCancelGC(EntityUid uid, OwnedDebrisComponent component, ref TryCancelGC args)
+    {
+        args.Cancelled |= HasComp<LoadedChunkComponent>(component.OwningController);
     }
 
     /// <summary>
@@ -96,6 +109,14 @@ public sealed class DebrisFeaturePlacerSystem : BaseWorldSystem
     private void OnChunkUnloaded(EntityUid uid, DebrisFeaturePlacerControllerComponent component,
         ref WorldChunkUnloadedEvent args)
     {
+        // Frontier: clean up debris of unloaded chunks (only debris that opted in with GCAbleObject)
+        foreach (var (_, debris) in component.OwnedDebris)
+        {
+            if (HasComp<GCAbleObjectComponent>(debris))
+                _gc.TryGCEntity(debris.Value);
+        }
+        // End Frontier
+
         component.DoSpawns = true;
     }
 

@@ -125,6 +125,8 @@ public abstract partial class SharedStationSystem : EntitySystem
         var query = EntityQueryEnumerator<StationDataComponent>();
         while (query.MoveNext(out var uid, out _))
         {
+            if (HasComp<Content.Shared._Asbestos.Sector.SectorStationComponent>(uid)) // Asbestos: only the crew's stations
+                continue;
             stations.Add(uid);
         }
 
@@ -137,6 +139,8 @@ public abstract partial class SharedStationSystem : EntitySystem
         var query = EntityQueryEnumerator<StationDataComponent>();
         while (query.MoveNext(out var uid, out _))
         {
+            if (HasComp<Content.Shared._Asbestos.Sector.SectorStationComponent>(uid)) // Asbestos: only the crew's stations
+                continue;
             stations.Add(uid);
         }
 
