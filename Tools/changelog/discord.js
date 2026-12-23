@@ -3,12 +3,12 @@
 const fs = require("fs");
 const yaml = require("js-yaml");
 
-// custom server emojis per change type, override with CHANGELOG_EMOJI_ADD etc.
+// webhooks can't use the server's own emojis, so plain ones
 const EMOJI = {
-    Add: process.env.CHANGELOG_EMOJI_ADD || "<:as_plus:1585275496751562893>",
-    Remove: process.env.CHANGELOG_EMOJI_REMOVE || "➖",
-    Tweak: process.env.CHANGELOG_EMOJI_TWEAK || "🔧",
-    Fix: process.env.CHANGELOG_EMOJI_FIX || "🐛",
+    Add: "🆕",
+    Remove: "❌",
+    Tweak: "🔧",
+    Fix: "🐛",
 };
 
 async function main() {
