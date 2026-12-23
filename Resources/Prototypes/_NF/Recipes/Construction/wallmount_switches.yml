@@ -1,0 +1,77 @@
+- type: construction
+  id: ButtonFrameThrusterConstruction
+  name: recipes-buttonframe-thruster-name
+  graph: ButtonFrameGraph
+  startNode: start
+  targetNode: ButtonFrameThrusterNode
+  category: construction-category-machines
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+    - !type:WallmountCondition
+
+- type: construction
+  id: ButtonFrameShutterConstruction
+  name: recipes-buttonframe-shutter-name
+  graph: ButtonFrameGraph
+  startNode: start
+  targetNode: ButtonFrameShutterNode
+  category: construction-category-machines
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+    - !type:WallmountCondition
+
+- type: construction
+  id: ButtonFrameBoltsConstruction
+  name: recipes-buttonframe-bolts-name
+  graph: ButtonFrameGraph
+  startNode: start
+  targetNode: ButtonFrameBoltsNode
+  category: construction-category-machines
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+    - !type:WallmountCondition
+
+- type: construction
+  id: ButtonFrameBlastDoorConstruction
+  name: recipes-buttonframe-blastdoor-name
+  graph: ButtonFrameGraph
+  startNode: start
+  targetNode: ButtonFrameBlastDoorNode
+  category: construction-category-machines
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+    - !type:WallmountCondition
+
+- type: construction
+  id: ButtonFrameEmergencyVentConstruction
+  name: recipes-buttonframe-vent-name
+  graph: ButtonFrameGraph
+  startNode: start
+  targetNode: ButtonFrameEmergencyVentNode
+  category: construction-category-machines
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+    - !type:WallmountCondition
+
+- type: construction
+  id: ButtonFrameLightsConstruction
+  name: recipes-buttonframe-lights-name
+  graph: ButtonFrameGraph
+  startNode: start
+  targetNode: ButtonFrameLightsNode
+  category: construction-category-machines
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+    - !type:WallmountCondition

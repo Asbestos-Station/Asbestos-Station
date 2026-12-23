@@ -1,0 +1,44 @@
+<Document>
+  # CHARON CLASS RO-RO EQUIPMENT TRANSPORT
+  <Box>
+  <GuideEntityEmbed Entity="BannerCargo"/>
+  <GuideEntityEmbed Entity="CargoTechFabNF"/>
+  <GuideEntityEmbed Entity="ShipyardRCD"/>
+  <GuideEntityEmbed Entity="ClothingBeltUtilityEngineering"/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="ShuttleMapCharon" Caption=""/>
+  </Box>
+  [color=#a4885c]Ship Size:[/color] Medium
+
+  [color=#a4885c]Recommended Crew:[/color] 2-4
+
+  [color=#a4885c]Power Gen Type:[/color] AME
+
+  [color=#a4885c]Expeditions:[/color] Yes
+
+  # Shuttle Brief
+
+  Originally built as a roll-on, roll-off transport for heavy terraforming equipment. Since its obsolescence and appearance on the secondary market, the Charon has become a favorite of upfitters for the broad possibilities afforded by its open equipment bay. A product of Endurance Industrial Shipyards.
+
+  # Expeditions
+
+  [textlink="Expeditions" link="Expeditions"/]
+
+  # Piloting
+
+  [textlink="Piloting" link="Piloting"/]
+
+  [textlink="Sector Topology" link="SectorTopology"/]
+
+  # Hiring crew
+
+  [textlink="Hiring" link="Hiring"/]
+
+  As a Captain of a Nanotrasen vessel, you have the authority to hire, fire, demote, or promote crew members at will.
+
+  # PREFLIGHT CHECKLIST
+
+  [textlink="Preflight Checklist" link="PreflightChecklist"/]
+
+</Document>

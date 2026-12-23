@@ -73,6 +73,12 @@ namespace Content.Server.Shuttles.Components
         public float DampingModifier;
 
         /// <summary>
+        /// Frontier: the cached thrust available for each cardinal direction, if all thrusters are T1
+        /// </summary>
+        [ViewVariables]
+        public readonly float[] BaseLinearThrust = new float[4];
+
+        /// <summary>
         /// Optional override for the FTL cooldown for this shuttle.
         /// If not null, then the value will be used instead of the shuttle.cooldown CCVar.
         /// </summary>

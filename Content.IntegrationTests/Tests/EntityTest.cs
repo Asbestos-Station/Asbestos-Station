@@ -403,6 +403,10 @@ namespace Content.IntegrationTests.Tests
                 if (pair.IsTestPrototype(p) || excluded.Any(p.Components.ContainsKey) || p.Categories.Any(id => IgnoredCategories.Contains(id))) // goob
                     continue;
 
+                // Asbestos: contains a random corpse, which falls apart when deleted
+                if (p.ID == "MedicalPodFilled")
+                    continue;
+
                 protoIds.Add(p.ID);
             }
             // </Trauma>

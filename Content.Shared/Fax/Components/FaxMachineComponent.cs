@@ -136,6 +136,17 @@ public sealed partial class FaxMachineComponent : Component
     /// </summary>
     [DataField]
     public EntProtoId PrintOfficePaperId = "PaperOffice";
+
+    // Frontier: station-name syncing (StationRenameFaxes/HolopadsSystem)
+    [ViewVariables, DataField]
+    public bool UseStationName { get; set; }
+
+    [ViewVariables, DataField]
+    public string? StationNamePrefix { get; set; } = null;
+
+    [ViewVariables, DataField]
+    public string? StationNameSuffix { get; set; } = null;
+    // End Frontier
 }
 
 [DataDefinition]

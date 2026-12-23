@@ -18,6 +18,7 @@ public static partial class PoolManager
         (CCVars.DatabaseSqliteDelay.Name,     "0"),
         (CCVars.HolidaysEnabled.Name,         "false"),
         (CCVars.GameMap.Name,                 TestMap),
+        (Content.Shared._Asbestos.CCVar.AsbestosCVars.SectorEnabled.Name, "false"), // Asbestos: ~20 extra maps per round; SectorTest turns it on
         (CCVars.AdminLogsQueueSendDelay.Name, "0"),
         (CCVars.NPCMaxUpdates.Name,           "999999"),
         (CCVars.GameRoleTimers.Name,          "false"),

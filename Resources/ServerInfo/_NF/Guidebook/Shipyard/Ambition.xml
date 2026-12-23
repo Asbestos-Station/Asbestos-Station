@@ -1,0 +1,50 @@
+ <Document>
+# AMBITION-CLASS ATMOSPHERICS PLATFORM
+<Box>
+<GuideEntityEmbed Entity="GasMiningDrill" Caption="Mine"/>
+<GuideEntityEmbed Entity="SignAtmos" Caption="Refine"/>
+<GuideEntityEmbed Entity="EngineeringTechFab" Caption="Engineer"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="ShuttleMapAmbition" Caption=""/>
+</Box>
+[color=#a4885c]Ship Size:[/color] Large
+
+[color=#a4885c]Recommended Crew:[/color] 4-8
+
+[color=#a4885c]Power Gen Type:[/color] Bananium
+
+[color=#a4885c]Expeditions:[/color] No
+
+# Shuttle Brief
+
+"Declassified gas production and distribution platform seized in a hostile takeover of an Atmosian conglomerate. For the ultimate insurgent."
+
+# Ship Functions
+
+<Box>
+  <GuideEntityEmbed Entity="ButtonFrameCautionSecurity" Caption="Power Down Thrusters"/>
+  <GuideEntityEmbed Entity="ButtonFrameCaution" Caption="Bridge Shutters"/>
+</Box>
+
+# Gas Extraction
+
+[textlink="Asteroid Gas Extraction" link="OffshoreGasMining"/]
+
+# Piloting
+
+[textlink="Piloting" link="Piloting"/]
+
+[textlink="Sector Topology" link="SectorTopology"/]
+
+# Hiring crew
+
+[textlink="Hiring" link="Hiring"/]
+
+As a Captain of a Nanotrasen vessel, you have the authority to hire, fire, demote, or promote crew members at will.
+
+# PREFLIGHT CHECKLIST
+
+[textlink="Preflight Checklist" link="PreflightChecklist"/]
+
+</Document>

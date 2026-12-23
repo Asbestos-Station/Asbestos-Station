@@ -851,6 +851,9 @@
           Quantity: 3
   - type: Item
     heldPrefix: bones
+  - type: PhysicalComposition # Frontier
+    materialComposition: # Frontier
+      Bones: 100 # Frontier
 
 - type: entity
   parent: MaterialBones

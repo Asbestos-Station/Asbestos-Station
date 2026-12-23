@@ -39,6 +39,8 @@ namespace Content.Client.VendingMachines
             var system = EntMan.System<VendingMachineSystem>();
             _cachedInventory = system.GetAllInventory(Owner);
 
+            if (_menu != null) // Asbestos
+                _menu.Prices = EntMan.GetComponentOrNull<Content.Shared._Asbestos.Sector.SectorVendingComponent>(Owner)?.Prices;
             _menu?.Populate(_cachedInventory, enabled);
         }
 

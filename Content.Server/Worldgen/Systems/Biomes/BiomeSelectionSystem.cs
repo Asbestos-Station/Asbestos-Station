@@ -27,9 +27,15 @@ public sealed class BiomeSelectionSystem : BaseWorldSystem
     private void OnWorldChunkAdded(EntityUid uid, BiomeSelectionComponent component, ref WorldChunkAddedEvent args)
     {
         var coords = args.Coords;
+        var lengthSquared = WorldGen.ChunkToWorldCoordsCentered(coords).LengthSquared(); // Frontier
         foreach (var biomeId in component.Biomes)
         {
             var biome = _proto.Index<BiomePrototype>(biomeId);
+            // Frontier: check range
+            if (biome.DistanceRangeSquared is { } range && (lengthSquared < range.X || lengthSquared > range.Y))
+                continue;
+            // End Frontier
+
             if (!CheckBiomeValidity(args.Chunk, biome, coords))
                 continue;
 

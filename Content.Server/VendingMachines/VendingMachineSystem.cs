@@ -41,6 +41,11 @@ namespace Content.Server.VendingMachines
 
         private void OnVendingPrice(EntityUid uid, VendingMachineComponent component, ref PriceCalculationEvent args)
         {
+            // Asbestos: stock doesn't count towards a ship's resale value (same as Frontier)
+            if (HasComp<Content.Shared._Asbestos.Sector.SectorVendingComponent>(uid)
+                || HasComp<Content.Shared._NF.Shipyard.Components.ShuttleDeedComponent>(Transform(uid).GridUid))
+                return;
+
             var price = 0.0;
 
             foreach (var entry in component.Inventory.Values)

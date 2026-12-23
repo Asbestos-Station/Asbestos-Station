@@ -1,0 +1,53 @@
+<Document>
+    # EAGLE-CLASS MEDICAL SHUTTLE
+    <Box>
+      <GuideEntityEmbed Entity="ComputerCrewMonitoring" Caption="Crew Monitor"/>
+      <GuideEntityEmbed Entity="GasThermoMachineFreezer" Caption="Cryo Pods"/>
+      <GuideEntityEmbed Entity="EngineeringTechFab" Caption="EngineeringFab"/>
+      <GuideEntityEmbed Entity="MedicalTechFab" Caption="MedicalFab"/>
+      <GuideEntityEmbed Entity="ChemMaster" Caption="ChemMaster"/>
+    </Box>
+    <Box>
+      <GuideEntityEmbed Entity="ShuttleMapEagle" Caption=""/>
+    </Box>
+
+    [color=#a4885c]Ship Size:[/color] Medium
+
+    [color=#a4885c]Recommended Crew:[/color] 2-4
+
+    [color=#a4885c]Power Gen Type:[/color] Uranium
+
+  # Shuttle Brief
+
+  "A medium-sized engineering and medical vessel. Focused on responding to shuttle distress, the Eagle comes equipped to restore most crew and shuttles to good health."
+
+  # Ship Functions
+  ## Ship Buttons
+  <Box>
+  <GuideEntityEmbed Entity="ButtonFrameCaution" Caption="Toggle Thrusters and Searchlight"/>
+  </Box>
+
+  # Medical
+
+  [textlink="Medicine" link="Medical Doctor"/]
+
+  [textlink="Chemistry" link="Chemist"/]
+
+  [textlink="Chemicals" link="Chemicals"/]
+
+  # Piloting
+
+  [textlink="Piloting" link="Piloting"/]
+
+  [textlink="Sector Topology" link="SectorTopology"/]
+
+  # Hiring crew
+
+  [textlink="Hiring" link="Hiring"/]
+
+  As a Captain of a Nanotrasen vessel, you have the authority to hire, fire, demote, or promote crew members at will.
+
+  # PREFLIGHT CHECKLIST
+
+  [textlink="Preflight Checklist" link="PreflightChecklist"/]
+</Document>

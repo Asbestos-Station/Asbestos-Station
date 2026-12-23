@@ -1,0 +1,42 @@
+# A parent of every Frontier station entity.
+- type: entity
+  id: BaseSectorStation
+  abstract: true
+  components:
+  - type: SectorStation
+
+# Replaces Frontier's departments.yml: the late-join menu and character setup only list jobs that are in a department.
+- type: department
+  id: Sector
+  name: department-Sector
+  description: department-Sector-description
+  color: "#334E6D"
+  weight: -30 # after the station's departments
+  roles:
+  - StationRepresentative
+  - StationTrafficController
+  - SecurityGuard
+  - Mercenary
+  - Pilot
+  - Contractor
+  - Valet
+  - NFJanitor
+  - MailCarrier
+  - DirectorOfCare
+  - PlantManager
+  - PlantTechnician
+
+- type: department
+  id: SectorSecurity
+  name: department-SectorSecurity
+  description: department-SectorSecurity-description
+  color: "#7eac69"
+  weight: -31
+  roles:
+  - Sheriff
+  - Bailiff
+  - SeniorOfficer
+  - NFDetective
+  - Deputy
+  - Cadet
+  - PublicAffairsLiaison

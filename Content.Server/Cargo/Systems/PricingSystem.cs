@@ -29,6 +29,7 @@ namespace Content.Server.Cargo.Systems;
 public sealed class PricingSystem : EntitySystem
 {
     [Dependency] private readonly IConsoleHost _consoleHost = default!;
+    [Dependency] private readonly Content.Server._Asbestos.Sector.SectorPricingSystem _sectorPricing = default!; // Asbestos
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
     [Dependency] private readonly BodySystem _bodySystem = default!;
     [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
@@ -230,7 +231,7 @@ public sealed class PricingSystem : EntitySystem
         if (ev.Handled)
             return ev.Price;
 
-        var price = ev.Price;
+        var price = ev.Price - _sectorPricing.GetChargeValue(uid); // Asbestos: charge is free in the sector
         //TODO: Add an OpaqueToAppraisal component or similar for blocking the recursive descent into containers, or preventing material pricing.
         // DO NOT FORGET TO UPDATE ESTIMATED PRICING
         price += GetMaterialsPrice(uid);
@@ -354,6 +355,9 @@ public sealed class PricingSystem : EntitySystem
 
     private double GetStaticPrice(EntityUid uid)
     {
+        if (_sectorPricing.GetStaticPrice(uid) is { } sectorPrice) // Asbestos
+            return sectorPrice;
+
         var price = 0.0;
 
         if (TryComp<StaticPriceComponent>(uid, out var staticPrice))

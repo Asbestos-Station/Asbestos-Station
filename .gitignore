@@ -312,3 +312,6 @@ Resources/MapImages
 
 config.json
 .github/workflows/update-prs.yaml
+
+# Asbestos: local port tooling and notes, not part of the build
+Tools/_Asbestos/

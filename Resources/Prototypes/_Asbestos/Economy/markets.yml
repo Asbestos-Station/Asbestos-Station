@@ -1,0 +1,3 @@
+# Cargo products that only sector consoles sell. Station cargo doesn't list this market.
+- type: cargoMarket
+  id: sectormarket

@@ -1,0 +1,7 @@
+# Upstream prototypes that Frontier content depends on.
+# Prototypes Frontier defines in its upstream YAML that ported _NF content needs.
+
+- type: soundCollection
+  id: Blinks
+  files:
+    - /Audio/_Impstation/Effects/Emotes/blink.ogg

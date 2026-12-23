@@ -1,0 +1,14 @@
+- type: entity
+  id: ChemistryBottleStelloxadone
+  suffix: stelloxadone
+  parent: BaseChemistryBottleFilled
+  components:
+  - type: Label
+    currentLabel: reagent-name-stelloxadone
+  - type: SolutionContainerManager
+    solutions:
+      drink: # This solution name and target volume is hard-coded in ChemMasterComponent
+        maxVol: 30
+        reagents:
+        - ReagentId: Stelloxadone
+          Quantity: 30

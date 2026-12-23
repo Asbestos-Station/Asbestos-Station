@@ -1,0 +1,42 @@
+# Upstream prototypes that Frontier content depends on.
+# Prototypes Frontier defines in its upstream YAML that ported _NF content needs.
+
+- type: job
+  id: Boxer
+  canBeAntag: false
+  name: job-name-boxer
+  description: job-description-boxer
+  playTimeTracker: JobBoxer
+  setPreference: false # Frontier
+  requirements:
+    - !type:OverallPlaytimeRequirement
+      time: 10800
+  startingGear: BoxerGear
+  icon: "JobIconBoxer"
+  supervisors: job-supervisors-hire # Frontier
+  accessGroups: # Frontier
+  - GeneralAccess # Frontier
+  special:
+  - !type:GiveItemOnHolidaySpecial
+    holiday: BoxingDay
+    prototype: ClothingHandsGlovesBoxingRigged
+
+- type: job
+  id: Zookeeper
+  canBeAntag: false
+  name: job-name-zookeeper
+  description: job-description-zookeeper
+  playTimeTracker: JobZookeeper
+  setPreference: false # Frontier
+  requirements:
+    - !type:OverallPlaytimeRequirement
+      time: 10800
+  startingGear: ZookeeperGear
+  icon: "JobIconZookeeper"
+  supervisors: job-supervisors-hire # Frontier
+  accessGroups: # Frontier
+  - GeneralAccess # Frontier
+  special:
+  - !type:GiveItemOnHolidaySpecial
+    holiday: MonkeyDay
+    prototype: MonkeyCubeBox

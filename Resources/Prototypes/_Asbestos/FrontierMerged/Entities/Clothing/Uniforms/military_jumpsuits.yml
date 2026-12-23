@@ -1,0 +1,173 @@
+# Frontier's additions to Resources/Prototypes/_NF/Entities/Clothing/Uniforms/military_jumpsuits.yml
+
+- type: entity
+  parent: ClothingUniformJumpsuitHoP
+  id: ClothingUniformJumpsuitMilitarySr
+  name: station representative's jumpsuit
+  suffix: Military
+  components:
+  - type: Sprite
+    sprite: _NF/Clothing/Uniforms/Jumpsuit/military.rsi
+    layers:
+    - state: icon-base-bottom
+      color: "#3e3e48"
+    - state: icon-base-top-jumpsuit
+      color: "#3e3e48"
+    - state: icon-decor-department
+      color: "#09300b"
+    - state: icon-decor-department-head
+      color: "#fbe6b8"
+    - state: icon-decor-epaulets
+      color: "#eca615"
+    - state: icon-belt
+      color: "#fbe6b8"
+    - state: icon-belt-buckle
+      color: "#eca615"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-base-bottom
+        color: "#3e3e48"
+      - state: inhand-left-base-top-jumpsuit
+        color: "#3e3e48"
+      - state: inhand-left-decor-department
+        color: "#09300b"
+      - state: inhand-left-decor-department-head
+        color: "#fbe6b8"
+      - state: inhand-left-decor-epaulets
+        color: "#eca615"
+      - state: inhand-left-belt
+        color: "#fbe6b8"
+      - state: inhand-left-belt-buckle
+        color: "#eca615"
+      right:
+      - state: inhand-right-base-bottom
+        color: "#3e3e48"
+      - state: inhand-right-base-top-jumpsuit
+        color: "#3e3e48"
+      - state: inhand-right-decor-department
+        color: "#09300b"
+      - state: inhand-right-decor-department-head
+        color: "#fbe6b8"
+      - state: inhand-right-decor-epaulets
+        color: "#eca615"
+      - state: inhand-right-belt
+        color: "#fbe6b8"
+      - state: inhand-right-belt-buckle
+        color: "#eca615"
+  - type: Clothing
+    sprite: _NF/Clothing/Uniforms/Jumpsuit/military.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-base-bottom
+        color: "#3e3e48"
+      - state: equipped-base-top-jumpsuit
+        color: "#3e3e48"
+      - state: equipped-decor-department
+        color: "#2c6a30"
+      - state: equipped-decor-department-head
+        color: "#fbe6b8"
+      - state: equipped-decor-epaulets
+        color: "#eca615"
+      - state: equipped-belt
+        color: "#fbe6b8"
+      - state: equipped-belt-buckle
+        color: "#eca615"
+
+## ENGINEERING
+
+- type: entity
+  parent: ClothingUniformJumpsuitPilot
+  id: ClothingUniformJumpsuitMilitaryPilot
+  suffix: Military
+  components:
+  - type: Sprite
+    sprite: _NF/Clothing/Uniforms/Jumpsuit/military.rsi
+    layers:
+    - state: icon-base-bottom
+      color: "#496ea0"
+    - state: icon-base-top-jumpsuit
+      color: "#496ea0"
+    - state: icon-belt
+      color: "#784f1e"
+    - state: icon-belt-buckle
+    - state: icon-decor-shoulder-patch
+      color: "#784f1e"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-base-bottom
+        color: "#496ea0"
+      - state: inhand-left-base-top-jumpsuit
+        color: "#496ea0"
+      - state: inhand-left-belt
+        color: "#784f1e"
+      - state: inhand-left-belt-buckle
+      - state: inhand-left-decor-shoulder-patch
+        color: "#784f1e"
+      right:
+      - state: inhand-right-base-bottom
+        color: "#496ea0"
+      - state: inhand-right-base-top-jumpsuit
+        color: "#496ea0"
+      - state: inhand-right-belt
+        color: "#784f1e"
+      - state: inhand-right-belt-buckle
+      - state: inhand-right-decor-shoulder-patch
+        color: "#784f1e"
+  - type: Clothing
+    sprite: _NF/Clothing/Uniforms/Jumpsuit/military.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-base-bottom
+        color: "#496ea0"
+      - state: equipped-base-top-jumpsuit
+        color: "#496ea0"
+      - state: equipped-belt
+        color: "#784f1e"
+      - state: equipped-belt-buckle
+      - state: equipped-decor-shoulder-patch
+        color: "#784f1e"
+
+- type: entity
+  id: ClothingUniformJumpsuitMilitaryArcadiaTac
+  name: arcadia tactical jumpsuit
+  parent: [ ClothingUniformBase, BaseC3ContrabandNoValue, ContrabandClothing ]
+  description: A tactical jumpsuit produced by Arcadia Industries.
+  suffix: Military, Tac
+  components:
+  - type: Sprite
+    sprite: _NF/Clothing/Uniforms/Jumpsuit/military.rsi
+    layers:
+    - state: icon-base-bottom
+      color: "#ffffff"
+    - state: icon-base-top-jumpsuit
+      color: "#ffffff"
+    - state: icon-decor-contractor-tac
+      color: "#c12d30"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-base-bottom
+        color: "#ffffff"
+      - state: inhand-left-base-top-jumpsuit
+        color: "#ffffff"
+      - state: inhand-left-decor-contractor-tac
+        color: "#c12d30"
+      right:
+      - state: inhand-right-base-bottom
+        color: "#ffffff"
+      - state: inhand-right-base-top-jumpsuit
+        color: "#ffffff"
+      - state: inhand-right-decor-contractor-tac
+        color: "#c12d30"
+  - type: Clothing
+    sprite: _NF/Clothing/Uniforms/Jumpsuit/military.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-base-bottom
+        color: "#ffffff"
+      - state: equipped-base-top-jumpsuit-tac
+        color: "#ffffff"
+      - state: equipped-decor-contractor-tac
+        color: "#c12d30"

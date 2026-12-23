@@ -1,0 +1,50 @@
+asbestos-hangar-label = Hangar ({$used}/{$slots})
+asbestos-hangar-store = Store ship
+asbestos-hangar-retrieve = Retrieve
+asbestos-hangar-empty = No stored ships
+asbestos-hangar-entry = {$name} ({$value})
+asbestos-hangar-disabled = Ship storage is closed.
+asbestos-hangar-busy = The hangar is still working on your last request.
+asbestos-hangar-cooldown = The hangar needs another {$seconds} seconds.
+asbestos-hangar-no-account = The hangar can't find your account.
+asbestos-hangar-not-owner = Only the character who bought this ship can store it.
+asbestos-hangar-voucher = Ships from a voucher can't be stored.
+asbestos-hangar-full = Your hangar is full.
+asbestos-hangar-blocked = The hangar refuses this ship because of: {$items}
+asbestos-hangar-too-many-entities = Too much aboard: {$count} objects, the limit is {$max}.
+asbestos-hangar-too-many-tiles = This ship is too big: {$count} tiles, the limit is {$max}.
+asbestos-hangar-too-valuable = Ship and cargo are worth {$value}, the limit is {$max}. Unload something.
+asbestos-hangar-too-many-items = Too many items aboard (crates and lockers included): {$count}, the limit is {$max}. Unload some.
+asbestos-hangar-too-much-material = Too much building material aboard: {$count} sheets, the limit is {$max}. Unload some.
+asbestos-hangar-failed = The hangar couldn't store the ship.
+asbestos-hangar-stored = {$ship} is in the hangar.
+asbestos-hangar-stored-left = {$ship} is in the hangar. {$count} items that can't be stored were left at the console.
+asbestos-hangar-unavailable = That ship isn't in your hangar.
+asbestos-hangar-retrieve-failed = The hangar couldn't bring the ship out. It is still stored.
+asbestos-hangar-retrieved = {$ship} is docking.
+
+id-card-access-level-asbestos-ship-owner = Ship owner
+
+## Crew access screen (shuttle console of an owned ship)
+
+asbestos-crew-verb = Open crew access
+asbestos-crew-title = Crew Access
+asbestos-crew-owner = Owner:
+asbestos-crew-owner-unknown = unknown
+asbestos-crew-doors-locked = Doors open for the owner and crew only.
+asbestos-crew-doors-open = Doors open for everyone.
+asbestos-crew-lock = Lock to crew
+asbestos-crew-unlock = Open to everyone
+asbestos-crew-hint = Crew members open the doors with their ID card. Only the owner can change this.
+asbestos-crew-aboard = Aboard
+asbestos-crew-away = Crew not aboard
+asbestos-crew-nobody = Nobody.
+asbestos-crew-role-owner = owner
+asbestos-crew-role-crew = crew
+asbestos-crew-role-guest = guest
+asbestos-crew-grant = Give access
+asbestos-crew-revoke = Take access
+asbestos-crew-not-owner = Only the ship's owner can change crew access.
+asbestos-crew-no-id = {$name} has no ID card with a crew record to key the doors to.
+asbestos-crew-granted = {$name} can now open the doors.
+asbestos-crew-revoked = {$name} can no longer open the doors.

@@ -60,6 +60,8 @@ public sealed partial class NavScreen : BoxContainer
     public void SetShuttle(EntityUid? shuttle)
     {
         _shuttleEntity = shuttle;
+
+        NfAddShuttleDesignation(shuttle); // Frontier - PR #1284 Add Shuttle Designation
     }
 
     public void SetConsole(EntityUid? console)
@@ -93,7 +95,7 @@ public sealed partial class NavScreen : BoxContainer
     {
         NavRadar.UpdateState(scc);
         UpdateNetworkPortButtonNames(scc.NetworkPortNames); // Frontier
-        NfUpdateState(); // Frontier Update State
+        NfUpdateState(scc); // Frontier Update State
     }
 
     /// <summary>

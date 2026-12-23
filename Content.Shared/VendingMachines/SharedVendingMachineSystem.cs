@@ -317,6 +317,12 @@ public abstract partial class SharedVendingMachineSystem : EntitySystem
     {
         if (IsAuthorized(uid, sender, component))
         {
+            // Asbestos: sector machines charge merc credits
+            var attempt = new Content.Shared._Asbestos.Sector.VendingPurchaseAttemptEvent(sender, type, itemId);
+            RaiseLocalEvent(uid, ref attempt);
+            if (attempt.Cancelled)
+                return;
+
             TryEjectVendorItem(uid, type, itemId, component.CanShoot, sender, component);
         }
     }

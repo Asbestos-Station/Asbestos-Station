@@ -1,0 +1,118 @@
+- type: entity
+  parent: BoxSurvival
+  id: NFBoxSurvival
+  suffix: Oxygen
+  components:
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: EmergencyOxygenTankFilled
+        - id: SpaceMedipen
+        - id: EmergencyMedipen
+        - id: FoodPSB
+        - id: DrinkWaterBottleFull
+        - id: Flare
+  - type: Sprite
+    layers:
+      - state: internals
+      - state: emergencytank
+
+- type: entity
+  parent: BoxSurvival
+  id: NFBoxSurvivalNitrogen
+  suffix: Nitrogen
+  components:
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: EmergencyNitrogenTankFilled
+        - id: SpaceMedipen
+        - id: EmergencyMedipen
+        - id: FoodPSB
+        - id: DrinkWaterBottleFull
+        - id: Flare
+  - type: Sprite
+    layers:
+      - state: internals
+      - state: emergencytank
+
+- type: entity
+  parent: BoxSurvivalEngineering
+  id: NFBoxSurvivalExtended
+  suffix: Oxygen
+  components:
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: DoubleEmergencyOxygenTankFilled
+        - id: SpaceMedipen
+        - id: EmergencyMedipen
+        - id: FoodPSB
+        - id: DrinkWaterBottleFull
+        - id: CrowbarPocket
+  - type: Sprite
+    layers:
+      - state: internals
+      - state: extendedtank
+
+- type: entity
+  parent: BoxSurvivalEngineering
+  id: NFBoxSurvivalExtendedNitrogen
+  suffix: Nitrogen
+  components:
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: DoubleEmergencyNitrogenTankFilled
+        - id: SpaceMedipen
+        - id: EmergencyMedipen
+        - id: FoodPSB
+        - id: DrinkWaterBottleFull
+        - id: CrowbarPocket
+  - type: Sprite
+    layers:
+      - state: internals
+      - state: extendedtank
+
+# Sheleg
+- type: entity
+  parent: BoxSurvival
+  id: NFBoxSurvivalSheleg
+  suffix: Oxygen
+  components:
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: EmergencyOxygenTankFilled
+        - id: NFPillSheleg
+        - id: FoodPSB
+        - id: DrinkWaterBottleFull
+        - id: Flare
+  - type: Sprite
+    layers:
+      - state: internals
+      - state: emergencytank
+
+- type: entity
+  parent: BoxSurvivalEngineering
+  id: NFBoxSurvivalExtendedSheleg
+  suffix: Oxygen
+  components:
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: DoubleEmergencyOxygenTankFilled
+        - id: NFPillSheleg
+        - id: FoodPSB
+        - id: DrinkWaterBottleFull
+        - id: CrowbarPocket
+  - type: Sprite
+    layers:
+      - state: internals
+      - state: extendedtank

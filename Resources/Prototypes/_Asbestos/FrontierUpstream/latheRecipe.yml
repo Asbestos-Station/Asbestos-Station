@@ -1,0 +1,126 @@
+# Upstream prototypes that Frontier content depends on.
+# Prototypes Frontier defines in its upstream YAML that ported _NF content needs.
+
+- type: latheRecipe
+  id: BaseChemistryEmptyVial
+  result: BaseChemistryEmptyVial
+  completetime: 2
+  materials:
+    Glass: 50
+    # Wood: 20 # Frontier
+
+- type: latheRecipe
+  abstract: true
+  id: BaseCubeRecipe
+  completetime: 60 # Frontier: 30<60
+  categories: [ NFAnimalCubes ] # Frontier
+  applyMaterialDiscount: false
+  materials:
+    Biomass: 70 # Frontier: 16<70, same as BioGenMonkeyCube recipe
+
+# Recipes
+
+# recipes should generally cost 1.5x to 2x of the biomass output of their mob
+
+- type: latheRecipe
+  parent: BaseGoldBorgModuleRecipe
+  id: BorgModuleAdvancedChemical
+  result: BorgModuleAdvancedChemical
+
+# Science Modules
+
+# Service Modules
+
+- type: latheRecipe
+  parent: BaseCoatRecipe
+  id: ClothingLongcoatArashiLabs
+  result: ClothingLongcoatArashiLabs
+
+- type: latheRecipe
+  parent: BaseCoatRecipe
+  id: ClothingLongcoatBlack
+  result: ClothingLongcoatBlack
+
+- type: latheRecipe
+  parent: BaseCoatRecipe
+  id: ClothingLongcoatBrown
+  result: ClothingLongcoatBrown
+
+- type: latheRecipe
+  parent: BaseCommandCoatRecipe
+  id: ClothingLongcoatCE
+  result: ClothingLongcoatCE
+
+# Civilian Longcoats # Frontier
+
+- type: latheRecipe
+  parent: BaseCommandCoatRecipe
+  id: ClothingLongcoatCMO
+  result: ClothingLongcoatCMO
+
+- type: latheRecipe
+  parent: BaseCommandCoatRecipe
+  id: ClothingLongcoatCaptain
+  result: ClothingLongcoatCaptain
+
+- type: latheRecipe
+  parent: BaseCoatRecipe
+  id: ClothingLongcoatMedic
+  result: ClothingLongcoatMedic
+
+# Hats
+
+- type: latheRecipe
+  parent: BaseCoatRecipe
+  id: ClothingLongcoatNanoTrasen
+  result: ClothingLongcoatNanoTrasen
+
+- type: latheRecipe
+  parent: BaseCommandCoatRecipe
+  id: ClothingLongcoatQM
+  result: ClothingLongcoatQM
+
+- type: latheRecipe
+  parent: BaseCommandCoatRecipe
+  id: ClothingLongcoatRD
+  result: ClothingLongcoatRD
+
+- type: latheRecipe
+  id: ClothingShoesBootsSpeed
+  result: ClothingShoesBootsSpeed
+  completetime: 2
+  materials:
+    Steel: 1500
+    Plastic: 1000
+    Silver: 500
+    Bluespace: 200 #DeltaV
+
+- type: latheRecipe
+  id: LauncherSyringe
+  result: LauncherSyringe
+  completetime: 10
+  materials:
+    Silver: 200
+    Steel: 1000
+    Plastic: 200
+    Glass: 100
+
+- type: latheRecipe
+  id: MiniSyringe
+  result: MiniSyringe
+  completetime: 2
+  materials:
+    Steel: 200
+    Glass: 100
+    Plastic: 100
+
+- type: latheRecipe
+  id: NFWeaponPistolCHIMP # Frontier: NF prefix (consistency with result)
+  result: NFWeaponPistolCHIMP # Frontier: add NF prefix
+  categories:
+  - Tools
+  completetime: 5
+  materials:
+    Steel: 500
+    Glass: 400
+    Bananium: 1000

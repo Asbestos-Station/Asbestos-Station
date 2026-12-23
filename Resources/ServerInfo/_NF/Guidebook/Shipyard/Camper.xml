@@ -1,0 +1,41 @@
+<Document>
+  # CAMPER-CLASS PERSONAL SHUTTLE
+  <Box>
+  <GuideEntityEmbed Entity="NFPosterContrabandSsfLogo" Caption=""/>
+  <GuideEntityEmbed Entity="ChairPilotSeat" Caption="Travel"/>
+  <GuideEntityEmbed Entity="Bed" Caption="Habitation"/>
+  <GuideEntityEmbed Entity="PortableGeneratorPacmanShuttle" Caption="Maintenance"/>
+  <GuideEntityEmbed Entity="NFPosterContrabandSsfLogo" Caption=""/>
+  </Box>
+  <Box>
+  <GuideEntityEmbed Entity="ShuttleMapCamper" Caption=""/>
+  </Box>
+
+  [color=#a4885c]Ship Size:[/color] Small
+
+  [color=#a4885c]Recommended Crew:[/color] 1-2
+
+  [color=#a4885c]Power Gen Type:[/color] Plasma
+
+  # Shuttle Brief
+
+  "The SSF Camper is a mobile home designed for nomads. Equipped with a kitchen, toilet, and bedroom, this shuttle is more than enough to support one or two spacers for long-term habitation."
+
+  [italic]Brought to you by Settler's Shipbuilding Firm.[/italic]
+
+  # Piloting
+
+  [textlink="Piloting" link="Piloting"/]
+
+  [textlink="Sector Topology" link="SectorTopology"/]
+
+  # Hiring crew
+
+  [textlink="Hiring" link="Hiring"/]
+
+  As a Captain of a Nanotrasen vessel, you have the authority to hire, fire, demote, or promote crew members at will.
+
+  # PREFLIGHT CHECKLIST
+
+  [textlink="Preflight Checklist" link="PreflightChecklist"/]
+</Document>

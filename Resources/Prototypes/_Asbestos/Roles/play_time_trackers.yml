@@ -1,0 +1,25 @@
+# Trackers for sector jobs that shared a station job's.
+
+- type: playTimeTracker
+  id: JobSectorBailiff
+
+- type: playTimeTracker
+  id: JobSectorCadet
+
+- type: playTimeTracker
+  id: JobSectorContractor
+
+- type: playTimeTracker
+  id: JobSectorDeputy
+
+- type: playTimeTracker
+  id: JobSectorNFDetective
+
+- type: playTimeTracker
+  id: JobSectorNFJanitor
+
+- type: playTimeTracker
+  id: JobSectorSheriff
+
+- type: playTimeTracker
+  id: JobSectorStationRepresentative

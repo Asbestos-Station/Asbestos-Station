@@ -16,9 +16,9 @@ namespace Content.Client.UserInterface.Controls;
 /// <remarks>
 /// Colors for the different states need to be set in the stylesheet
 /// </remarks>
-public sealed class ConfirmButton : Button
+public sealed partial class ConfirmButton : Button
 {
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
 
     public const string ConfirmPrefix = "confirm-";
 
@@ -31,6 +31,13 @@ public sealed class ConfirmButton : Button
     /// Fired when the button was pressed and confirmed
     /// </summary>
     public new event Action<ButtonEventArgs>? OnPressed;
+
+    // Frontier: multiple confirm button handlers
+    /// <summary>
+    /// Fired when the button was pressed and starts confirming.
+    /// </summary>
+    public event Action<ButtonEventArgs>? OnConfirming;
+    // End Frontier: multiple confirm button handlers
 
     /// <inheritdoc cref="Button.Text"/>
     /// <remarks>
@@ -131,6 +138,7 @@ public sealed class ConfirmButton : Button
                 _nextCooldown  = _gameTiming.CurTime + CooldownTime;
                 _nextReset = _gameTiming.CurTime + ResetTime;
                 Disabled = true;
+                OnConfirming?.Invoke(buttonEvent); // Frontier
                 break;
             case true:
                 OnPressed?.Invoke(buttonEvent);
@@ -141,4 +149,13 @@ public sealed class ConfirmButton : Button
 
         IsConfirming = !IsConfirming;
     }
+
+    // Frontier: clear IsConfirming, respect other state
+    public void ClearIsConfirming()
+    {
+        IsConfirming = false;
+        base.Text = Text;
+        DrawModeChanged();
+    }
+    // End Frontier: clear IsConfirming, respect other state
 }

@@ -1,0 +1,55 @@
+﻿- type: body
+  id: Sheleg
+  name: "sheleg"
+  root: chest
+  slots:
+    head:
+      part: HeadSheleg
+      connections:
+      - chest
+      organs:
+        brain: OrganShelegBrain
+        eyes: OrganShelegEyes
+    chest: # Asbestos: chest and groin, as Shitmed expects
+      part: TorsoSheleg
+      connections:
+      - groin
+      - right arm
+      - left arm
+      - head
+      organs:
+        heart: OrganShelegHeart
+        lungs: OrganShelegLungs
+    groin:
+      part: GroinSheleg
+      connections:
+      - right leg
+      - left leg
+      organs:
+        stomach: OrganShelegStomach
+        liver: OrganShelegLiver
+        kidneys: OrganShelegKidneys
+    right arm:
+      part: RightArmSheleg
+      connections:
+      - right hand
+    left arm:
+      part: LeftArmSheleg
+      connections:
+      - left hand
+    right hand:
+      part: RightHandSheleg
+    left hand:
+      part: LeftHandSheleg
+    right leg:
+      part: RightLegSheleg
+      connections:
+      - right foot
+    left leg:
+      part: LeftLegSheleg
+      connections:
+      - left foot
+    right foot:
+      part: RightFootSheleg
+    left foot:
+      part: LeftFootSheleg

@@ -318,6 +318,9 @@ namespace Content.IntegrationTests.Tests
                     continue;
                 }
 
+                if (rootedPath.ToString().StartsWith("/Maps/_NF/", StringComparison.Ordinal)) // Asbestos: maps are Frontier's, see ShipyardVesselTest
+                    continue;
+
                 if (!resourceManager.TryContentFileRead(rootedPath, out var fileStream))
                 {
                     Assert.Fail($"Map not found: {rootedPath}");
@@ -626,6 +629,7 @@ namespace Content.IntegrationTests.Tests
 
             var gameMaps = protoMan.EnumeratePrototypes<GameMapPrototype>()
                 .Where(x => !pair.IsTestPrototype(x))
+                .Where(x => !x.MapPath.ToString().StartsWith("/Maps/_NF/") && !x.MapPath.ToString().StartsWith("/Maps/_Asbestos/Sector/")) // Asbestos: ships and outposts, see _Asbestos/Sector
                 .Select(x => x.ID)
                 .ToHashSet();
 

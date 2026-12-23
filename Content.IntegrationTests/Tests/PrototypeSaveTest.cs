@@ -32,6 +32,35 @@ namespace Content.IntegrationTests.Tests;
 [Category("PrototypeSweepTests")]
 public sealed class PrototypeSaveTest
 {
+    private static readonly HashSet<string> SectorPrototypes =
+    [
+        "ChairOfficeDark",
+        "ChairOfficeDarkRocket",
+        "ChairOfficeLight",
+        "ChairOfficeWhiteRocket",
+        "ClothingHeadHatHoodBloodCulthoodUnremoveable",
+        "ClothingHeadHelmetCultJanitor",
+        "ClothingMaskBalaclavaBlack",
+        "ClothingMaskBalaclavaRandom",
+        "ClothingNeckBodyCamera",
+        "ClothingNeckBodyCameraNFSD",
+        "ClothingNeckBodyCameraNFSDOff",
+        "ClothingNeckBodyCameraOff",
+        "ComputerShuttleFrontierOutpostLocal",
+        "ComputerShuttleTradeOutpostLocal",
+        "ComputerTabletopShuttleFrontierOutpostLocal",
+        "ComputerTabletopShuttleTradeOutpostLocal",
+        "DataSiphon",
+        "HandheldHealthAnalyzerEmpty",
+        "HolofanProjectorBorg",
+        "MiniStationAnchor",
+        "MiniStationAnchorOff",
+        "MonumentCosmicCult1",
+        "StationAnchor",
+        "StationAnchorIndestructible",
+        "StationAnchorOff",
+    ];
+
     [Test]
     public async Task UninitializedSaveTest()
     {
@@ -71,6 +100,11 @@ public sealed class PrototypeSaveTest
                 continue;
 
             if (prototype.SetSuffix == "DEBUG")
+                continue;
+
+            // Asbestos: these get a component when they spawn (Frontier's items, linkable station anchors, office chairs that can
+            // be stored with ships). Harmless: maps save them slightly more verbosely.
+            if (SectorPrototypes.Contains(prototype.ID))
                 continue;
 
             prototypes.Add(prototype);

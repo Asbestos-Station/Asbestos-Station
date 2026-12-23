@@ -1,0 +1,43 @@
+- type: entity
+  id: CratePirateChestCannonBall
+  name: cannonball chest
+  suffix: Filled
+  parent: CratePirateGrey
+  components:
+  - type: StorageFill
+    contents:
+      - id: NFCannonBall
+        amount: 6
+
+- type: entity
+  id: CratePirateChestNFCannonBallEmp
+  name: shockshot chest
+  suffix: Filled
+  parent: CratePirateGrey
+  components:
+  - type: StorageFill
+    contents:
+      - id: NFCannonBallEmp
+        amount: 6
+
+- type: entity
+  id: CratePirateChestGrapeShot
+  name: grapeshot chest
+  suffix: Filled
+  parent: CratePirateGrey
+  components:
+  - type: StorageFill
+    contents:
+      - id: NFCannonBallGrapeshot
+        amount: 6
+
+- type: entity
+  id: CratePirateChestGlassShot
+  name: glassshot chest
+  suffix: Filled
+  parent: CratePirateGrey
+  components:
+  - type: StorageFill
+    contents:
+      - id: NFCannonBallGlassshot
+        amount: 6

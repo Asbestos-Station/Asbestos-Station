@@ -1,0 +1,27 @@
+# Upstream prototypes that Frontier content depends on.
+# Prototypes Frontier defines in its upstream YAML that ported _NF content needs.
+
+- type: flavor
+  id: cotton
+  flavorType: Complex
+  description: flavor-complex-cotton
+
+- type: flavor
+  id: seeds
+  flavorType: Base
+  description: flavor-base-seeds
+
+- type: flavor
+  id: sublime
+  flavorType: Complex
+  description: flavor-complex-sublime
+
+# - type: flavor # Upstream
+  # id: holy
+  # flavorType: Complex
+  # description: flavor-complex-holy
+
+- type: flavor
+  id: vanilla
+  flavorType: Complex
+  description: flavor-complex-vanilla

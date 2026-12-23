@@ -1,0 +1,10 @@
+# Upstream prototypes that Frontier content depends on.
+# Prototypes Frontier defines in its upstream YAML that ported _NF content needs.
+
+- type: alert
+  id: Waddling
+  icons:
+  - sprite: Clothing/Shoes/Specific/clown.rsi
+    state: icon
+  name: alerts-waddling-name
+  description: alerts-waddling-desc

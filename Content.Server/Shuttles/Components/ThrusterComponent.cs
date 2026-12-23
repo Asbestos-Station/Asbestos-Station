@@ -3,6 +3,8 @@
 using System.Numerics;
 using Content.Server.Shuttles.Systems;
 using Content.Shared.Damage;
+using Content.Shared.DeviceLinking; // Frontier
+using Robust.Shared.Prototypes; // Frontier
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
@@ -32,6 +34,9 @@ namespace Content.Server.Shuttles.Components
         // Need to serialize this because RefreshParts isn't called on Init and this will break post-mapinit maps!
         [ViewVariables(VVAccess.ReadWrite), DataField("thrust")]
         public float Thrust = 100f;
+
+        [DataField("baseThrust"), ViewVariables(VVAccess.ReadWrite)] // Frontier
+        public float BaseThrust = 100f; // Frontier
 
         [DataField("thrusterType")]
         public ThrusterType Type = ThrusterType.Linear;
@@ -69,6 +74,36 @@ namespace Content.Server.Shuttles.Components
         /// </summary>
         [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
         public TimeSpan NextFire = TimeSpan.Zero;
+
+        // Frontier: upgradeable parts, togglable thrust
+        /// <summary>
+        /// Machine part type that rates this thruster's thrust.
+        /// Asbestos: a plain id until Frontier's machine part system is ported (then ProtoId&lt;MachinePartPrototype&gt;).
+        /// Without it, thrusters run at the first entry of <see cref="ThrustPerPartLevel"/>.
+        /// </summary>
+        [DataField]
+        public string MachinePartThrust = "Capacitor";
+
+        [DataField]
+        public float[] ThrustPerPartLevel = []; // Asbestos: Frontier defaults to [130, 170, 210, 250], which would override every Goob thruster's thrust
+
+        /// <summary>
+        /// Load on the power network, in watts.
+        /// </summary>
+        public float OriginalLoad { get; set; } = 0;
+
+        /// <summary>
+        /// Togglable thrusters
+        /// </summary>
+        [DataField]
+        public ProtoId<SinkPortPrototype> OnPort = "On";
+
+        [DataField]
+        public ProtoId<SinkPortPrototype> OffPort = "Off";
+
+        [DataField]
+        public ProtoId<SinkPortPrototype> TogglePort = "Toggle";
+        // End Frontier: upgradeable parts, togglable thrust
     }
 
     public enum ThrusterType

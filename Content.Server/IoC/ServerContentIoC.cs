@@ -86,5 +86,6 @@ internal static class ServerContentIoC
         deps.Register<DiscordChatLink>();
         deps.Register<LastRolledAntagManager>(); // Goobstation - antag pity
         deps.Register<LinkAccountManager>(); // RMC - Patreon
+        deps.Register<Content.Shared._NF.Whitelist.IGlobalWhitelistCheck, Content.Server._NF.Whitelist.GlobalWhitelistCheck>(); // Frontier
     }
 }

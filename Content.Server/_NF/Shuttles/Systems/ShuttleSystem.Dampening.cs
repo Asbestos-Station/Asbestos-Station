@@ -23,6 +23,10 @@ public sealed partial class ShuttleSystem
             return false;
         }
 
+        // Frontier: outposts and points of interest can't be unanchored from a console
+        if (HasComp<Content.Server._NF.Station.Components.StationDampeningComponent>(_station.GetOwningStation(uid)))
+            return false;
+
         comp.BodyModifier = comp.DampingModifiers[mode];
 
         if (comp.DampingModifier != 0)

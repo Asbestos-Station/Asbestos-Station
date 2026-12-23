@@ -1,0 +1,100 @@
+# Upstream prototypes that Frontier content depends on.
+# Prototypes Frontier defines in its upstream YAML that ported _NF content needs.
+
+- type: constructionGraph
+  id: WoodenBarrel
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: woodenbarrel
+          steps:
+            - material: WoodPlank
+              amount: 5
+              doAfter: 5
+
+    - node: woodenbarrel
+      entity: WoodenBarrel
+      edges:
+        - to: start
+          steps:
+            - tool: Prying
+              doAfter: 2
+          completed:
+            - !type:SpawnPrototype
+              prototype: MaterialWoodPlank1
+              amount: 5
+            - !type:EmptyAllContainers
+            - !type:DeleteEntity
+
+- type: constructionGraph
+  id: WoodenKeg
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: woodenkeg
+          steps:
+            - material: WoodPlank
+              amount: 5
+              doAfter: 5
+
+    - node: woodenkeg
+      entity: WoodenKeg
+      edges:
+        - to: start
+          steps:
+            - tool: Prying
+              doAfter: 2
+          conditions:
+            - !type:SolutionEmpty
+              solution: tank
+          completed:
+            - !type:SpawnPrototype
+              prototype: MaterialWoodPlank1
+              amount: 5
+            - !type:EmptyAllContainers
+            - !type:DeleteEntity
+
+- type: constructionGraph
+  id: tatami
+  start: start
+  graph:
+    - node: start
+      actions:
+        - !type:DestroyEntity {}
+      edges:
+        - to: tatamiSquare
+          steps:
+            - material: Paper
+              amount: 1
+              doAfter: 1
+        - to: tatamiPart
+          steps:
+            - material: Paper
+              amount: 1
+              doAfter: 1
+
+    - node: tatamiSquare
+      entity: tatamisingle
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetPaper1
+              amount: 1
+          steps:
+            - tool: Prying
+              doAfter: 1
+
+    - node: tatamiPart
+      entity: tatamimat
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetPaper1
+              amount: 1
+          steps:
+            - tool: Prying
+              doAfter: 1

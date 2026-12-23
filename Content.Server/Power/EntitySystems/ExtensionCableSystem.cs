@@ -66,7 +66,7 @@ namespace Content.Server.Power.EntitySystems
                 Disconnect(provider);
         }
 
-        private void Connect(Entity<ExtensionCableProviderComponent> provider)
+        public void Connect(Entity<ExtensionCableProviderComponent> provider) // Frontier: private<public
         {
             provider.Comp.Connectable = true;
 
@@ -80,7 +80,7 @@ namespace Content.Server.Power.EntitySystems
             }
         }
 
-        private void Disconnect(Entity<ExtensionCableProviderComponent> provider)
+        public void Disconnect(Entity<ExtensionCableProviderComponent> provider) // Frontier: private<public
         {
             // same as OnProviderShutdown
             provider.Comp.Connectable = false;
@@ -196,7 +196,7 @@ namespace Content.Server.Power.EntitySystems
             }
         }
 
-        private void Connect(Entity<ExtensionCableReceiverComponent> receiver)
+        public void Connect(Entity<ExtensionCableReceiverComponent> receiver) // Frontier: private<public
         {
             receiver.Comp.Connectable = true;
             if (receiver.Comp.Provider == null)
@@ -205,7 +205,7 @@ namespace Content.Server.Power.EntitySystems
             }
         }
 
-        private void Disconnect(Entity<ExtensionCableReceiverComponent> receiver)
+        public void Disconnect(Entity<ExtensionCableReceiverComponent> receiver) // Frontier: private<public
         {
             receiver.Comp.Connectable = false;
             RaiseLocalEvent(receiver, new ProviderDisconnectedEvent(receiver.Comp.Provider), broadcast: false);

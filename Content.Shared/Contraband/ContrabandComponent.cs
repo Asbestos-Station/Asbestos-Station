@@ -9,7 +9,7 @@ namespace Content.Shared.Contraband;
 /// <summary>
 /// This is used for marking entities that are considered 'contraband' IC and showing it clearly in examine.
 /// </summary>
-[RegisterComponent, NetworkedComponent, Access(typeof(ContrabandSystem)), AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent, Access(typeof(ContrabandSystem), typeof(Content.Shared._NF.Contraband.SharedContrabandTurnInSystem), Other = AccessPermissions.ReadExecute), AutoGenerateComponentState] // Frontier: turn-in system access
 public sealed partial class ContrabandComponent : Component
 {
     /// <summary>
@@ -35,4 +35,21 @@ public sealed partial class ContrabandComponent : Component
     [DataField]
     [AutoNetworkedField]
     public HashSet<ProtoId<JobPrototype>> AllowedJobs = new();
+
+    // Frontier: turn-in extensions
+    /// <summary>Currency values paid when turning this in (contraband pallets, security turn-in).</summary>
+    [DataField]
+    [AutoNetworkedField]
+    public Dictionary<ProtoId<Content.Shared.Store.CurrencyPrototype>, int> TurnInValues = new();
+
+    /// <summary>If true, will not show contraband status on examine.</summary>
+    [DataField]
+    [AutoNetworkedField]
+    public bool HideValues = false;
+
+    /// <summary>If true, will not show the carry status ("avoid carrying this around"/"in the clear").</summary>
+    [DataField]
+    [AutoNetworkedField]
+    public bool HideCarryStatus = false;
+    // End Frontier: turn-in extensions
 }

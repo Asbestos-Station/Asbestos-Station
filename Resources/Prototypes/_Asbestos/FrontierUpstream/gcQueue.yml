@@ -1,0 +1,8 @@
+# Upstream prototypes that Frontier content depends on.
+# Prototypes Frontier defines in its upstream YAML that ported _NF content needs.
+
+- type: gcQueue
+  id: SpaceDebris
+  depth: 256 # Frontier
+  minDepthToProcess: 128 # Frontier
+  trySkipQueue: true  # Frontier - Attempt immediate removal if possible
