@@ -1,0 +1,5 @@
+# Put on the doors of a bought ship together with its owner's ID key (ShipyardSystem.AsbestosLocks). Nobody is given
+# this level: a door that lists no access at all would let anyone through, so this makes the owner's key the only way in.
+- type: accessLevel
+  id: AsbestosShipOwner
+  name: id-card-access-level-asbestos-ship-owner

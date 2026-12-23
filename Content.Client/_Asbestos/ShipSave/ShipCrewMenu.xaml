@@ -1,0 +1,23 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+            xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+            Title="{Loc 'asbestos-crew-title'}"
+            MinSize="420 360">
+    <BoxContainer Margin="10 4 10 4" Orientation="Vertical" SeparationOverride="4">
+        <Label Name="ShipLabel" StyleClasses="LabelHeading" />
+        <BoxContainer Orientation="Horizontal">
+            <Label Text="{Loc 'asbestos-crew-owner'}" StyleClasses="LabelKeyText" />
+            <Label Name="OwnerLabel" Margin="6 0 0 0" />
+        </BoxContainer>
+        <BoxContainer Orientation="Horizontal">
+            <Label Name="DoorsLabel" HorizontalExpand="True" />
+            <Button Name="LockButton" />
+        </BoxContainer>
+        <Label Text="{Loc 'asbestos-crew-hint'}" StyleClasses="LabelSubText" />
+
+        <controls:HLine Color="#404040" Thickness="1" Margin="0 4" />
+
+        <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+            <BoxContainer Name="Entries" Orientation="Vertical" SeparationOverride="2" />
+        </ScrollContainer>
+    </BoxContainer>
+</controls:FancyWindow>

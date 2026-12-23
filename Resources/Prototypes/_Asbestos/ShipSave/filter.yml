@@ -1,0 +1,32 @@
+# What can't be stored with a ship. See ShipSaveFilterPrototype.
+- type: shipSaveFilter
+  id: Default
+  # Money, identities and round-specific items: storing them would duplicate them or carry them between rounds.
+  leaveBehind:
+    components:
+    - Cash
+    - MercCash
+    - Currency
+    - Store        # uplinks; includes PDAs
+    - IdCard
+    - ShuttleDeed
+    - ShipyardVoucher
+    - NukeDisk
+    - TradeCrate
+    - CargoBountyLabel
+    - MindContainer
+    - MobState
+  leaveBehindContraband:
+  - GrandTheft
+  - Syndicate
+  - Magical
+  - HighlyIllegal
+  block:
+    components:
+    - HumanoidAppearance
+    - Mind
+    - Nuke
+    - Singularity
+    - Supermatter
+    - Anomaly
+    - XenoArtifact
