@@ -107,22 +107,22 @@
   id: DEBUGVendingMachineInventoryMagazines
   startingInventory:
   # .35 Pistol
-    NFMagazinePistol35Empty: 4294967295
-    NFMagazinePistol35: 4294967295
+    MagazinePistolEmpty: 4294967295
+    MagazinePistol: 4294967295
     NFMagazinePistol35Overpressure: 4294967295
-    NFMagazinePistol35Incendiary: 4294967295
-    NFMagazinePistol35Uranium: 4294967295
-    NFMagazinePistol35Practice: 4294967295
+    MagazinePistolIncendiary: 4294967295
+    MagazinePistolUranium: 4294967295
+    MagazinePistolPractice: 4294967295
     NFMagazinePistol35Emp: 4294967295
     NFMagazinePistol35Rubber: 4294967295
-    NFMagazineHighCapacityPistol35Empty: 4294967295
-    NFMagazineHighCapacityPistol35: 4294967295
+    MagazinePistolHighCapacityEmpty: 4294967295
+    MagazinePistolHighCapacity: 4294967295
     NFMagazineHighCapacityPistol35Overpressure: 4294967295
     NFMagazineHighCapacityPistol35Incendiary: 4294967295
     NFMagazineHighCapacityPistol35Uranium: 4294967295
-    NFMagazineHighCapacityPistol35Practice: 4294967295
+    MagazinePistolHighCapacityPractice: 4294967295
     NFMagazineHighCapacityPistol35Emp: 4294967295
-    NFMagazineHighCapacityPistol35Rubber: 4294967295
+    MagazinePistolHighCapacityRubber: 4294967295
     NFMagazineSubMachineGun35Empty: 4294967295
     NFMagazineSubMachineGun35: 4294967295
     NFMagazineSubMachineGun35Overpressure: 4294967295
@@ -141,48 +141,48 @@
     NFMagazineSubMachineGunTopMounted35Rubber: 4294967295
   # .35 Pistol Speed loaders
     NFSpeedLoaderPistol35Empty: 4294967295
-    NFSpeedLoaderPistol35: 4294967295
-    NFSpeedLoaderPistol35Practice: 4294967295
+    SpeedLoaderPistol: 4294967295
+    SpeedLoaderPistolPractice: 4294967295
     NFSpeedLoaderPistol35Rubber: 4294967295
   # .45 Pistol
-    NFMagazinePistol45Empty: 4294967295
-    NFMagazinePistol45: 4294967295
+    MagazineMagnumEmpty: 4294967295
+    MagazineMagnum: 4294967295
     NFMagazinePistol45Overpressure: 4294967295
     NFMagazinePistol45Incendiary: 4294967295
-    NFMagazinePistol45Uranium: 4294967295
-    NFMagazinePistol45Practice: 4294967295
+    MagazineMagnumUranium: 4294967295
+    MagazineMagnumPractice: 4294967295
     NFMagazinePistol45Rubber: 4294967295
     NFMagazineSubMachineGun45Empty: 4294967295
     NFMagazineSubMachineGun45: 4294967295
     NFMagazineSubMachineGun45Overpressure: 4294967295
     NFMagazineSubMachineGun45Rubber: 4294967295
   # .45 Pistol Speed loaders
-    NFSpeedLoaderPistol45Empty: 4294967295
-    NFSpeedLoaderPistol45: 4294967295
-    NFSpeedLoaderPistol45Incendiary: 4294967295
-    NFSpeedLoaderPistol45Uranium: 4294967295
-    NFSpeedLoaderPistol45Practice: 4294967295
+    SpeedLoaderMagnumEmpty: 4294967295
+    SpeedLoaderMagnum: 4294967295
+    SpeedLoaderMagnumIncendiary: 4294967295
+    SpeedLoaderMagnumUranium: 4294967295
+    SpeedLoaderMagnumPractice: 4294967295
     NFSpeedLoaderPistol45Rubber: 4294967295
   # .20 Rifle
-    NFMagazineRifle20Empty: 4294967295
+    MagazineRifleEmpty: 4294967295
     NFMagazineDrumRifle20: 4294967295
-    NFMagazineRifle20: 4294967295
+    MagazineRifle: 4294967295
     NFMagazineRifle20Overpressure: 4294967295
-    NFMagazineRifle20Incendiary: 4294967295
-    NFMagazineRifle20Uranium: 4294967295
-    NFMagazineRifle20Practice: 4294967295
+    MagazineRifleIncendiary: 4294967295
+    MagazineRifleUranium: 4294967295
+    MagazineRiflePractice: 4294967295
     NFMagazineRifle20Rubber: 4294967295
     NFMagazineBoxRifle20: 4294967295
     NFMagazineClipRifle20Empty: 4294967295
     NFMagazineClipRifle20: 4294967295
     NFMagazineClipRifle20Rubber: 4294967295
   # .30 Rifle
-    NFMagazineRifle30Empty: 4294967295
-    NFMagazineRifle30: 4294967295
+    MagazineLightRifleEmpty: 4294967295
+    MagazineLightRifle: 4294967295
     NFMagazineRifle30Overpressure: 4294967295
-    NFMagazineRifle30Incendiary: 4294967295
-    NFMagazineRifle30Uranium: 4294967295
-    NFMagazineRifle30Practice: 4294967295
+    MagazineLightRifleIncendiary: 4294967295
+    MagazineLightRifleUranium: 4294967295
+    MagazineLightRiflePractice: 4294967295
     NFMagazineRifle30Rubber: 4294967295
     NFMagazineLowCapacityRifle30Empty: 4294967295
     NFMagazineLowCapacityRifle30: 4294967295
@@ -225,19 +225,19 @@
   id: DEBUGVendingMachineInventoryAmmoBoxes
   startingInventory:
   # .35 Pistol
-    NFAmmunitionBoxPistol35: 4294967295
+    MagazineBoxPistol: 4294967295
     NFAmmunitionBoxPistol35Overpressure: 4294967295
-    NFAmmunitionBoxPistol35Practice: 4294967295
-    NFAmmunitionBoxPistol35Incendiary: 4294967295
-    NFAmmunitionBoxPistol35Uranium: 4294967295
+    MagazineBoxPistolPractice: 4294967295
+    MagazineBoxPistolIncendiary: 4294967295
+    MagazineBoxPistolUranium: 4294967295
     NFAmmunitionBoxPistol35Rubber: 4294967295
     NFAmmunitionBoxPistol35Emp: 4294967295
   # .45 Pistol
-    NFAmmunitionBoxPistol45: 4294967295
+    MagazineBoxMagnum: 4294967295
     NFAmmunitionBoxPistol45Overpressure: 4294967295
-    NFAmmunitionBoxPistol45Practice: 4294967295
-    NFAmmunitionBoxPistol45Incendiary: 4294967295
-    NFAmmunitionBoxPistol45Uranium: 4294967295
+    MagazineBoxMagnumPractice: 4294967295
+    MagazineBoxMagnumIncendiary: 4294967295
+    MagazineBoxMagnumUranium: 4294967295
     NFAmmunitionBoxPistol45Rubber: 4294967295
     NFAmmunitionBoxPistol45Emp: 4294967295
   # .10 Rifle
@@ -248,57 +248,57 @@
     NFAmmunitionBoxRifle10Rubber: 4294967295
     NFAmmunitionBoxBigRifle10Rubber: 4294967295
   # .20 Rifle
-    NFAmmunitionBoxRifle20: 4294967295
-    NFAmmunitionBoxBigRifle20: 4294967295
+    MagazineBoxRifle: 4294967295
+    MagazineBoxRifleBig: 4294967295
     NFAmmunitionBoxRifle20Overpressure: 4294967295
     NFAmmunitionBoxBigRifle20Overpressure: 4294967295
-    NFAmmunitionBoxRifle20Incendiary: 4294967295
+    MagazineBoxRifleIncendiary: 4294967295
     NFAmmunitionBoxBigRifle20Incendiary: 4294967295
-    NFAmmunitionBoxRifle20Uranium: 4294967295
+    MagazineBoxRifleUranium: 4294967295
     NFAmmunitionBoxBigRifle20Uranium: 4294967295
-    NFAmmunitionBoxRifle20Practice: 4294967295
+    MagazineBoxRiflePractice: 4294967295
     NFAmmunitionBoxBigRifle20Practice: 4294967295
     NFAmmunitionBoxRifle20Rubber: 4294967295
     NFAmmunitionBoxBigRifle20Rubber: 4294967295
   # .25 Rifle
-    NFAmmunitionBoxRifle25: 4294967295
-    NFAmmunitionBoxBigRifle25: 4294967295
+    MagazineBoxCaselessRifle: 4294967295
+    MagazineBoxCaselessRifleBig: 4294967295
     NFAmmunitionBoxRifle25Overpressure: 4294967295
     NFAmmunitionBoxBigRifle25Overpressure: 4294967295
     NFAmmunitionBoxRifle25Incendiary: 4294967295
     NFAmmunitionBoxBigRifle25Incendiary: 4294967295
     NFAmmunitionBoxRifle25Uranium: 4294967295
     NFAmmunitionBoxBigRifle25Uranium: 4294967295
-    NFAmmunitionBoxRifle25Practice: 4294967295
+    MagazineBoxCaselessRiflePractice: 4294967295
     NFAmmunitionBoxBigRifle25Practice: 4294967295
     NFAmmunitionBoxRifle25Rubber: 4294967295
     NFAmmunitionBoxBigRifle25Rubber: 4294967295
   # .30 Rifle
-    NFAmmunitionBoxRifle30: 4294967295
-    NFAmmunitionBoxBigRifle30: 4294967295
+    MagazineBoxLightRifle: 4294967295
+    MagazineBoxLightRifleBig: 4294967295
     NFAmmunitionBoxRifle30Overpressure: 4294967295
     NFAmmunitionBoxBigRifle30Overpressure: 4294967295
-    NFAmmunitionBoxRifle30Incendiary: 4294967295
+    MagazineBoxLightRifleIncendiary: 4294967295
     NFAmmunitionBoxBigRifle30Incendiary: 4294967295
-    NFAmmunitionBoxRifle30Uranium: 4294967295
+    MagazineBoxLightRifleUranium: 4294967295
     NFAmmunitionBoxBigRifle30Uranium: 4294967295
-    NFAmmunitionBoxRifle30Practice: 4294967295
+    MagazineBoxLightRiflePractice: 4294967295
     NFAmmunitionBoxBigRifle30Practice: 4294967295
     NFAmmunitionBoxRifle30Rubber: 4294967295
     NFAmmunitionBoxBigRifle30Rubber: 4294967295
   # .60 Rifle
-    NFAmmunitionBoxRifle60: 4294967295
-    NFAmmunitionBoxBigRifle60: 4294967295
+    MagazineBoxAntiMateriel: 4294967295
+    MagazineBoxAntiMaterielBig: 4294967295
     NFAmmunitionBoxRifle60Rubber: 4294967295
     NFAmmunitionBoxBigRifle60Rubber: 4294967295
   # Mail Capsules
     BoxMailCapsulePrimed: 4294967295
   # .50 Shells
-    NFAmmunitionBoxShellShotgunBuckshot: 4294967295
-    NFAmmunitionBoxShellShotgunIncendiary: 4294967295
-    NFAmmunitionBoxShellShotgunPractice: 4294967295
-    NFAmmunitionBoxShellShotgunUranium: 4294967295
-    NFAmmunitionBoxShellShotgunSlug: 4294967295
-    NFAmmunitionBoxShellShotgunBeanbag: 4294967295
-    NFAmmunitionBoxShellShotgunFlare: 4294967295
-    NFAmmunitionBoxShellShotgunTranquilizer: 4294967295
+    BoxLethalshot: 4294967295
+    BoxShotgunIncendiary: 4294967295
+    BoxShotgunPractice: 4294967295
+    BoxShotgunUranium: 4294967295
+    BoxShotgunSlug: 4294967295
+    BoxBeanbag: 4294967295
+    BoxShotgunFlare: 4294967295
+    BoxShellTranquilizer: 4294967295

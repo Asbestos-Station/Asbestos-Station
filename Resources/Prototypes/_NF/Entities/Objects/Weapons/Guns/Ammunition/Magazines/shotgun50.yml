@@ -9,7 +9,7 @@
     tags:
     - MagazineShotgun
   - type: BallisticAmmoProvider
-    proto: NFShellShotgunBuckshot
+    proto: ShellShotgun
     mayTransfer: true
     whitelist:
       tags:
@@ -59,7 +59,7 @@
   parent: NFBaseMagazineShotgunDrum
   components:
   - type: BallisticAmmoProvider
-    proto: NFShellShotgunBuckshot
+    proto: ShellShotgun
   - type: Sprite
     layers:
     - state: base
@@ -85,7 +85,7 @@
   parent: NFBaseMagazineShotgunDrum
   components:
   - type: BallisticAmmoProvider
-    proto: NFShellShotgunBeanbag
+    proto: ShellShotgunBeanbag
   - type: Sprite
     layers:
     - state: base
@@ -111,7 +111,7 @@
   parent: NFBaseMagazineShotgunDrum
   components:
   - type: BallisticAmmoProvider
-    proto: NFShellShotgunSlug
+    proto: ShellShotgunSlug
   - type: Sprite
     layers:
     - state: base
@@ -137,7 +137,7 @@
   parent: NFBaseMagazineShotgunDrum
   components:
   - type: BallisticAmmoProvider
-    proto: NFShellShotgunIncendiary
+    proto: ShellShotgunIncendiary
   - type: Sprite
     layers:
     - state: base

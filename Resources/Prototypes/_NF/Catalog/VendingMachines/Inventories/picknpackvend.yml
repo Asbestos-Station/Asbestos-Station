@@ -8,15 +8,15 @@
     NFWeaponRifleAssaultNovaliteC1: 6
     NFWeaponShotgunKammerer: 6
   # Magazines
-    NFMagazinePistol35Empty: 6
+    MagazinePistolEmpty: 6
     NFMagazineLowCapacityRifle30Empty: 6
     NFMagazineClipRifle20Empty: 6
   # Ammo boxes
-    NFAmmunitionBoxPistol35: 6
-    NFAmmunitionBoxRifle20: 6
-    NFAmmunitionBoxRifle30: 6
-    NFAmmunitionBoxShellShotgunBuckshot: 6
-    NFAmmunitionBoxShellShotgunBeanbag: 6
+    MagazineBoxPistol: 6
+    MagazineBoxRifle: 6
+    MagazineBoxLightRifle: 6
+    BoxLethalshot: 6
+    BoxBeanbag: 6
 
 - type: vendingMachineInventory
   id: PickNPackPOIInventory
@@ -29,12 +29,12 @@
     NFWeaponEnergyRifleAssaultLaserRepeater: 4294967295
     NFWeaponShotgunKammerer: 4294967295
   # Magazines
-    NFMagazinePistol35Empty: 4294967295
+    MagazinePistolEmpty: 4294967295
     NFMagazineClipRifle20Empty: 4294967295
     NFMagazineLowCapacityRifle30Empty: 4294967295
   # Ammo boxes
-    NFAmmunitionBoxPistol35: 4294967295
-    NFAmmunitionBoxRifle20: 4294967295
-    NFAmmunitionBoxRifle30: 4294967295
-    NFAmmunitionBoxShellShotgunBuckshot: 4294967295
-    NFAmmunitionBoxShellShotgunBeanbag: 4294967295
+    MagazineBoxPistol: 4294967295
+    MagazineBoxRifle: 4294967295
+    MagazineBoxLightRifle: 4294967295
+    BoxLethalshot: 4294967295
+    BoxBeanbag: 4294967295

@@ -98,7 +98,7 @@
       tags:
         - Grenade
     capacity: 3
-    proto: NFGrenadeFrag
+    proto: GrenadeFrag
 
 - type: entity
   abstract: true

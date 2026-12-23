@@ -14,7 +14,7 @@
   - type: Clothing
     sprite: Objects/Weapons/Guns/Pistols/viper.rsi
   - type: BatteryAmmoProvider
-    proto: NFBulletPistol35
+    proto: BulletPistol
     fireCost: 100
   - type: Battery
     maxCharge: 1000

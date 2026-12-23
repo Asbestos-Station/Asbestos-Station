@@ -197,7 +197,7 @@
   suffix: Mine, Stinger
   components:
   - type: ProjectileGrenade
-    fillPrototype: NFPelletClusterRubber
+    fillPrototype: PelletClusterRubber
     capacity: 30
 
 - type: entity
@@ -207,7 +207,7 @@
   suffix: Mine, Shrapnel
   components:
   - type: ProjectileGrenade
-    fillPrototype: NFPelletClusterLethal
+    fillPrototype: PelletClusterLethal
     capacity: 15
 
 - type: entity
@@ -217,7 +217,7 @@
   suffix: Mine, Shrapnel (Incendiary)
   components:
   - type: ProjectileGrenade
-    fillPrototype: NFPelletClusterIncendiary
+    fillPrototype: PelletClusterIncendiary
     capacity: 15
 
 # region base visuals

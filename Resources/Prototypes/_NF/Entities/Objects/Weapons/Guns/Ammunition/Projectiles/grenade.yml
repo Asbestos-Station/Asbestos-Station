@@ -1,28 +1,8 @@
 - type: entity
-  parent: PelletClusterRubber
-  id: NFPelletClusterRubber
-  categories: [ HideSpawnMenu ]
-
-- type: entity
-  parent: PelletClusterLethal
-  id: NFPelletClusterLethal
-  categories: [ HideSpawnMenu ]
-
-- type: entity
-  parent: PelletClusterIncendiary
-  id: NFPelletClusterIncendiary
-  categories: [ HideSpawnMenu ]
-
-- type: entity
-  parent: PelletClusterLessLethal
-  id: NFPelletClusterLessLethal
-  categories: [ HideSpawnMenu ]
-
-- type: entity
   id: SeedsGranatapfel
   name: seed (shard, chemical)
   categories: [ HideSpawnMenu ]
-  parent: NFPelletClusterLessLethal
+  parent: PelletClusterLessLethal
   components:
   - type: Sprite
     sprite: _NF/Objects/Weapons/Guns/Projectiles/organic.rsi

@@ -126,9 +126,9 @@
   - type: RevolverAmmoProvider
     whitelist:
       tags:
-        - NFCartridgePistol45
-        - NFSpeedLoaderPistol45
-    proto: NFCartridgePistol45
+        - CartridgeMagnum
+        - SpeedLoaderMagnum
+    proto: CartridgeMagnum
 
 - type: entity
   abstract: true
@@ -142,10 +142,10 @@
   - type: RevolverAmmoProvider
     whitelist:
       tags:
-        - NFCartridgePistol35
-        - NFSpeedLoaderPistol35
+        - CartridgePistol
+        - SpeedLoaderPistol
     capacity: 8
-    proto: NFCartridgePistol35
+    proto: CartridgePistol
     chambers: [ True, True, True, True, True, True, True, True ]
     ammoSlots: [ null, null, null, null, null, null, null, null ]
 
@@ -161,9 +161,9 @@
   - type: RevolverAmmoProvider
     whitelist:
       tags:
-        - NFCartridgeRifle60
+        - CartridgeAntiMateriel
     capacity: 1
-    proto: NFCartridgeRifle60
+    proto: CartridgeAntiMateriel
     chambers: [ True ]
     ammoSlots: [ null ]
 
@@ -180,7 +180,7 @@
       tags:
         - CartridgeCap
         - SpeedLoaderCap
-    proto: NFCartridgeCap
+    proto: CartridgeCap
 
 - type: entity
   abstract: true
@@ -190,8 +190,8 @@
   - type: RevolverAmmoProvider
     whitelist:
       tags:
-        - NFCartridgePistol45
-        - NFSpeedLoaderPistol45
+        - CartridgeMagnum
+        - SpeedLoaderMagnum
         - CartridgeCap
         - SpeedLoaderCap
-    proto: NFCartridgePistol45
+    proto: CartridgeMagnum

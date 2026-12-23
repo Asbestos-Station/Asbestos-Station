@@ -30,8 +30,8 @@
   storage:
     back:
     - Flash
-    - NFMagazineHighCapacityPistol35
-    - NFMagazineHighCapacityPistol35Rubber
+    - MagazinePistolHighCapacity
+    - MagazinePistolHighCapacityRubber
     - FrontierUplinkCoin10
 
 - type: chameleonOutfit

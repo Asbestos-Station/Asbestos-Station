@@ -759,7 +759,7 @@
   id: UplinkSecurityAmmunitionBoxRifle60
   name:  uplink-security-60sniperbox-name
   description: uplink-security-60sniperbox-desc
-  productEntity: NFAmmunitionBoxRifle60
+  productEntity: MagazineBoxAntiMateriel
   icon: { sprite: _NF/Objects/Weapons/Guns/Ammunition/Boxes/rifle.rsi, state: icon-60 }
   cost:
     FrontierUplinkCoin: 1
@@ -1178,7 +1178,7 @@
   id: UplinkSecurityShotLethal
   name:  uplink-security-shotlethal-name
   description: uplink-security-shotlethal-desc
-  productEntity: NFAmmunitionBoxShellShotgunBuckshot
+  productEntity: BoxLethalshot
   icon: { sprite: _NF/Objects/Weapons/Guns/Ammunition/Boxes/shotgun.rsi, state: icon-buckshot }
   cost:
     FrontierUplinkCoin: 1
@@ -1194,7 +1194,7 @@
   id: UplinkSecurityShotBeanbag
   name:  uplink-security-shotbeanbag-name
   description: uplink-security-shotbeanbag-desc
-  productEntity: NFAmmunitionBoxShellShotgunBeanbag
+  productEntity: BoxBeanbag
   icon: { sprite: _NF/Objects/Weapons/Guns/Ammunition/Boxes/shotgun.rsi, state: icon-beanbag }
   cost:
     FrontierUplinkCoin: 1
@@ -1210,7 +1210,7 @@
   id: UplinkSecurityShotSlug
   name:  uplink-security-shotslug-name
   description: uplink-security-shotslug-desc
-  productEntity: NFAmmunitionBoxShellShotgunSlug
+  productEntity: BoxShotgunSlug
   icon: { sprite: _NF/Objects/Weapons/Guns/Ammunition/Boxes/shotgun.rsi, state: icon-slug }
   cost:
     FrontierUplinkCoin: 1

@@ -1,8 +1,13 @@
+using System.Linq;
+using Content.Server._NF.Power.Generator;
+using Content.Server.Materials;
+using Content.Server.Power.Generator;
 using Content.Shared._NF.Shipyard.Components;
 using Content.Shared.Access;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Cargo.Components;
+using Content.Shared.Materials;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._Asbestos.Sector;
@@ -33,6 +38,7 @@ public sealed partial class SectorComponentsSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private AccessReaderSystem _access = default!;
+    [Dependency] private MaterialStorageSystem _materialStorage = default!;
 
     private static readonly ProtoId<SectorComponentsPrototype> Table = "Frontier";
 
@@ -40,6 +46,23 @@ public sealed partial class SectorComponentsSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<ShuttleDeedComponent, ComponentStartup>(OnDeedStartup);
+        SubscribeLocalEvent<FuelGradeAdapterComponent, GetMaterialWhitelistEvent>(OnFuelWhitelist);
+    }
+
+    // the adapter swaps what goes in for fuel grade material, so the generator has to take both
+    private void OnFuelWhitelist(Entity<FuelGradeAdapterComponent> ent, ref GetMaterialWhitelistEvent args)
+    {
+        if (TryComp<MaterialStorageComponent>(ent, out var storage) && storage.MaterialWhiteList != null)
+            args.Whitelist.AddRange(storage.MaterialWhiteList);
+        foreach (var conversion in ent.Comp.Conversions)
+        {
+            args.Whitelist.Add(conversion.Input);
+            args.Whitelist.Add(conversion.Output);
+        }
+
+        var distinct = args.Whitelist.Distinct().ToList();
+        args.Whitelist.Clear();
+        args.Whitelist.AddRange(distinct);
     }
 
     private void OnDeedStartup(Entity<ShuttleDeedComponent> ent, ref ComponentStartup args)
@@ -66,7 +89,8 @@ public sealed partial class SectorComponentsSystem : EntitySystem
                 stack.Push(child);
                 if (MetaData(child).EntityPrototype is not { } proto)
                     continue;
-                if (table.TryGetValue(proto.ID, out var components))
+                // variants like the anchored ship generators get what their stock parent gets
+                if (_proto.EnumerateParents(proto, includeSelf: true).Select(p => table.GetValueOrDefault(p.ID)).FirstOrDefault(c => c != null) is { } components)
                     matches.Add((child, components));
                 if (prototype.OpenAccess.Contains(proto.ID))
                     open.Add(child);
@@ -86,6 +110,14 @@ public sealed partial class SectorComponentsSystem : EntitySystem
             EntityManager.AddComponents(uid, components, removeExisting: false);
             if (components.ContainsKey("NFCargoTelepad"))
                 RemComp<CargoTelepadComponent>(uid); // would serve the station's orders
+
+            // it should burn what the adapter makes, not the raw sheets
+            if (TryComp<FuelGradeAdapterComponent>(uid, out var fuel) && fuel.Conversions.Count > 0
+                && TryComp<SolidFuelGeneratorAdapterComponent>(uid, out var generator))
+            {
+                generator.FuelMaterial = fuel.Conversions[0].Output;
+                _materialStorage.UpdateMaterialWhitelist(uid);
+            }
         }
     }
 }

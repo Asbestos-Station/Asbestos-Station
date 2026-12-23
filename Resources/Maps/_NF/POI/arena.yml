@@ -15641,14 +15641,14 @@ entities:
     - type: Transform
       pos: 4.433182,-7.4173126
       parent: 2
-- proto: NFBoxCartridgeCap
+- proto: BoxCartridgeCap
   entities:
   - uid: 2538
     components:
     - type: Transform
       pos: 12.466988,1.5918111
       parent: 2
-- proto: NFBoxDonkSoftBox
+- proto: BoxDonkSoftBox
   entities:
   - uid: 2547
     components:

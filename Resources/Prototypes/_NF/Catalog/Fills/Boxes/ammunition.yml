@@ -29,7 +29,7 @@
   components:
   - type: StorageFill
     contents:
-      - id: NFMagazineRifle20
+      - id: MagazineRifle
         amount: 4
 
 #region .30 rifle
@@ -64,7 +64,7 @@
   components:
   - type: StorageFill
     contents:
-      - id: NFMagazineHighCapacityPistol35Rubber
+      - id: MagazinePistolHighCapacityRubber
         amount: 4
 
 - type: entity
@@ -75,7 +75,7 @@
   components:
   - type: StorageFill
     contents:
-      - id: NFMagazineHighCapacityPistol35Practice
+      - id: MagazinePistolHighCapacityPractice
         amount: 4
 
 - type: entity

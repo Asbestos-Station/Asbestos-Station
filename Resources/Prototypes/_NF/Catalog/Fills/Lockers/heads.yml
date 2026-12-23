@@ -71,7 +71,7 @@
     - id: WeaponCaseHeavyCdet
     - id: NFWeaponPistolMk58
       amount: 1
-    - id: NFMagazinePistol35
+    - id: MagazinePistol
       amount: 2
 
 - type: entity

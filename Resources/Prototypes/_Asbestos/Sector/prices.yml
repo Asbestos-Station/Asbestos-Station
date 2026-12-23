@@ -2018,10 +2018,8 @@
     NFCartridgeRifle10: 1
     NFCartridgeRifle10Practice: 1
     NFCartridgeRifle10Rubber: 1
-    NFCartridgeRifle25: 1
     NFCartridgeRifle25Incendiary: 1
     NFCartridgeRifle25Overpressure: 1
-    NFCartridgeRifle25Practice: 1
     NFCartridgeRifle25Rubber: 1
     NFCartridgeRifle25Uranium: 1
     NFClosetBombFilled: 50
@@ -2045,12 +2043,6 @@
     NFLockerScienceFilled: 50
     NFLockerScientist: 50
     NFLockerSecurityFilled: 50
-    NFMagazineGrenadeBaton: 1
-    NFMagazineGrenadeBlast: 1
-    NFMagazineGrenadeEMP: 1
-    NFMagazineGrenadeEmpty: 1
-    NFMagazineGrenadeFlash: 1
-    NFMagazineGrenadeFrag: 1
     NFPirateCaptainIDCard: 5
     NFPirateCaptainPDA: 20
     NFPirateFirstMateIDCard: 5

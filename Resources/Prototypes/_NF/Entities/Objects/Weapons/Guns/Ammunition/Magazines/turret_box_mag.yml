@@ -22,10 +22,10 @@
     mayTransfer: true
     whitelist:
       tags:
-        - NFCartridgePistol35
-        - NFCartridgeRifle20
-        - NFCartridgeRifle30
-        - NFCartridgeRifle25
+        - CartridgePistol
+        - CartridgeRifle
+        - CartridgeLightRifle
+        - CartridgeCaselessRifle
     capacity: 50
   - type: ContainerContainer
     containers:
@@ -50,4 +50,4 @@
   suffix: loaded .35 pistol
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35
+    proto: CartridgePistol

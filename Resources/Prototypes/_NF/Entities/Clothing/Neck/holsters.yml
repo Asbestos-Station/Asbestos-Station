@@ -21,11 +21,11 @@
         name: clothing-neck-magazine
         whitelist:
           tags:
-          - NFMagazinePistol35
-          - NFMagazinePistol45
-          - NFMagazineHighCapacityPistol35
-          - NFSpeedLoaderPistol35
-          - NFSpeedLoaderPistol45
+          - MagazinePistol
+          - MagazineMagnum
+          - MagazinePistolHighCapacity
+          - SpeedLoaderPistol
+          - SpeedLoaderMagnum
           - SpeedLoaderRifleHeavy
   - type: Appearance
   - type: ItemMapper
@@ -37,11 +37,11 @@
       icon-magazine:
         whitelist:
           tags:
-          - NFMagazinePistol35
-          - NFMagazinePistol45
-          - NFMagazineHighCapacityPistol35
-          - NFSpeedLoaderPistol35
-          - NFSpeedLoaderPistol45
+          - MagazinePistol
+          - MagazineMagnum
+          - MagazinePistolHighCapacity
+          - SpeedLoaderPistol
+          - SpeedLoaderMagnum
           - SpeedLoaderRifleHeavy
   - type: ContainerContainer
     containers:

@@ -6,7 +6,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxRifle20
+    - id: MagazineBoxRifle
       amount: 4
 
 - type: entity # Lethal
@@ -16,7 +16,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxBigRifle20
+    - id: MagazineBoxRifleBig
       amount: 2
 
 - type: entity # Rubber
@@ -46,7 +46,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxRifle20Practice
+    - id: MagazineBoxRiflePractice
       amount: 4
 
 - type: entity # Incendiary
@@ -77,7 +77,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxRifle30
+    - id: MagazineBoxLightRifle
       amount: 4
 
 - type: entity # Lethal
@@ -87,7 +87,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxBigRifle30
+    - id: MagazineBoxLightRifleBig
       amount: 2
 
 - type: entity # Rubber
@@ -107,7 +107,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxRifle30Practice
+    - id: MagazineBoxLightRiflePractice
       amount: 4
 
 - type: entity # Incendiary
@@ -117,7 +117,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxRifle30Incendiary
+    - id: MagazineBoxLightRifleIncendiary
       amount: 4
 
 - type: entity # Uranium
@@ -127,7 +127,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxRifle30Uranium
+    - id: MagazineBoxLightRifleUranium
       amount: 4
 
 #region .35 pistol ammo
@@ -138,7 +138,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxPistol35
+    - id: MagazineBoxPistol
       amount: 4
 
 - type: entity # Lethal
@@ -168,7 +168,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxPistol35Practice
+    - id: MagazineBoxPistolPractice
       amount: 4
 
 - type: entity # Incendiary
@@ -178,7 +178,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxPistol35Incendiary
+    - id: MagazineBoxPistolIncendiary
       amount: 4
 
 - type: entity # Uranium
@@ -188,7 +188,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxPistol35Uranium
+    - id: MagazineBoxPistolUranium
       amount: 4
 
 - type: entity # EMP
@@ -209,7 +209,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxRifle25
+    - id: MagazineBoxCaselessRifle
       amount: 4
 
 - type: entity # Lethal
@@ -219,7 +219,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxBigRifle25
+    - id: MagazineBoxCaselessRifleBig
       amount: 2
 
 - type: entity # Rubber
@@ -249,7 +249,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxRifle25Practice
+    - id: MagazineBoxCaselessRiflePractice
       amount: 4
 
 #region Shotgun ammo
@@ -260,7 +260,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxShellShotgunBuckshot
+    - id: BoxLethalshot
       amount: 2
 
 - type: entity # Lethal
@@ -280,7 +280,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxShellShotgunBeanbag
+    - id: BoxBeanbag
       amount: 2
 
 - type: entity # Practice
@@ -290,7 +290,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxShellShotgunPractice
+    - id: BoxShotgunPractice
       amount: 2
 
 - type: entity # Incendiary
@@ -300,7 +300,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxShellShotgunIncendiary
+    - id: BoxShotgunIncendiary
       amount: 2
 
 - type: entity # Uranium
@@ -310,7 +310,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxShellShotgunUranium
+    - id: BoxShotgunUranium
       amount: 2
 
 - type: entity # Slugs
@@ -320,7 +320,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxShellShotgunSlug
+    - id: BoxShotgunSlug
       amount: 2
 
 - type: entity # Flare
@@ -330,7 +330,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxShellShotgunFlare
+    - id: BoxShotgunFlare
       amount: 2
 
 #region .45 pistol ammo
@@ -341,7 +341,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxPistol45
+    - id: MagazineBoxMagnum
       amount: 4
 
 - type: entity # Lethal
@@ -371,7 +371,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxPistol45Practice
+    - id: MagazineBoxMagnumPractice
       amount: 4
 
 - type: entity # Incendiary
@@ -381,7 +381,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxPistol45Incendiary
+    - id: MagazineBoxMagnumIncendiary
       amount: 4
 
 - type: entity # Uranium
@@ -391,5 +391,5 @@
   components:
   - type: StorageFill
     contents:
-    - id: NFAmmunitionBoxPistol45Uranium
+    - id: MagazineBoxMagnumUranium
       amount: 4

@@ -76,22 +76,22 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: NFMagazinePistol35
+        startingItem: MagazinePistol
         insertSound: /Audio/Weapons/Guns/MagIn/pistol_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/pistol_magout.ogg
         priority: 2
         whitelist: &whitelist35
           tags:
-            - NFMagazinePistol35
-            - NFMagazineHighCapacityPistol35
+            - MagazinePistol
+            - MagazinePistolHighCapacity
         whitelistFailPopup: gun-magazine-whitelist-fail
       gun_chamber: &chamber35Standard
         name: Chamber
-        startingItem: NFCartridgePistol35
+        startingItem: CartridgePistol
         priority: 1
         whitelist:
           tags:
-            - NFCartridgePistol35
+            - CartridgePistol
 
 - type: entity
   abstract: true
@@ -102,7 +102,7 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: NFMagazineHighCapacityPistol35
+        startingItem: MagazinePistolHighCapacity
         insertSound: /Audio/Weapons/Guns/MagIn/pistol_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/pistol_magout.ogg
         priority: 2
@@ -131,7 +131,7 @@
         priority: 1
         whitelist:
           tags:
-            - NFCartridgePistol35
+            - CartridgePistol
 
 - type: entity
   abstract: true
@@ -142,7 +142,7 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: NFMagazineHighCapacityPistol35Rubber
+        startingItem: MagazinePistolHighCapacityRubber
         insertSound: /Audio/Weapons/Guns/MagIn/pistol_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/pistol_magout.ogg
         priority: 2
@@ -154,7 +154,7 @@
         priority: 1
         whitelist:
           tags:
-            - NFCartridgePistol35
+            - CartridgePistol
 
 - type: entity
   abstract: true
@@ -169,18 +169,18 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: NFMagazinePistol45
+        startingItem: MagazineMagnum
         insertSound: /Audio/Weapons/Guns/MagIn/pistol_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/pistol_magout.ogg
         priority: 2
         whitelist:
           tags:
-            - NFMagazinePistol45
+            - MagazineMagnum
         whitelistFailPopup: gun-magazine-whitelist-fail
       gun_chamber:
         name: Chamber
-        startingItem: NFCartridgePistol45
+        startingItem: CartridgeMagnum
         priority: 1
         whitelist:
           tags:
-            - NFCartridgePistol45
+            - CartridgeMagnum

@@ -65,10 +65,10 @@
       path: /Audio/Weapons/Guns/Gunshots/sniper.ogg
   - type: BallisticAmmoProvider
     capacity: 5
-    proto: NFCartridgeRifle60
+    proto: CartridgeAntiMateriel
     whitelist:
       tags:
-      - NFCartridgeRifle60
+      - CartridgeAntiMateriel
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
@@ -84,4 +84,4 @@
     proto: NFCartridgeRifle60Rubber
     whitelist:
       tags:
-      - NFCartridgeRifle60
+      - CartridgeAntiMateriel

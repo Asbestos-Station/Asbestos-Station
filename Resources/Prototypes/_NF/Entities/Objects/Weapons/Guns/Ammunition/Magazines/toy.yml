@@ -10,5 +10,5 @@
     whitelist:
       tags:
         - BulletFoam
-    proto: NFBulletFoam
+    proto: BulletFoam
     capacity: 100

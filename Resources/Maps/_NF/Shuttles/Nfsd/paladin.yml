@@ -1251,7 +1251,7 @@ entities:
     - type: Transform
       pos: 1.5,-0.5
       parent: 1
-- proto: NFMagazineGrenadeEMP
+- proto: MagazineGrenadeEMP
   entities:
   - uid: 15
     components:

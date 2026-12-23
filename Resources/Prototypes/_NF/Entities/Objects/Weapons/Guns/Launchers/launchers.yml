@@ -16,7 +16,7 @@
     - Back
     - suitStorage
   - type: BallisticAmmoProvider
-    proto: NFGrenadeFrag
+    proto: GrenadeFrag
   - type: NFWeaponDetails
     manufacturer: weapon-details-manufacturer-gorlex-steel-works
 
@@ -59,7 +59,7 @@
     - type: Clothing
       sprite: Objects/Weapons/Guns/Launchers/pirate_cannon.rsi
     - type: BallisticAmmoProvider
-      proto: NFCannonBall
+      proto: CannonBall
 
 #region Frontier
 - type: entity
@@ -68,7 +68,7 @@
   id: NFWeaponLauncherChinaLakeEmp
   components:
   - type: BallisticAmmoProvider
-    proto: NFGrenadeEMP
+    proto: GrenadeEMP
 
 - type: entity
   suffix: EMP

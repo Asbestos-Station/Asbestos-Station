@@ -11,7 +11,7 @@
   # Ammo boxes
     NFAmmunitionBoxPistol35Rubber: 10
     NFAmmunitionBoxPistol45Rubber: 10
-    NFAmmunitionBoxShellShotgunBeanbag: 8
+    BoxBeanbag: 8
     NFAmmunitionBoxRifle20Rubber: 8
     NFAmmunitionBoxRifle30Rubber: 5
   contrabandInventory:
@@ -36,7 +36,7 @@
     NFAmmunitionBoxPistol45Rubber: 4294967295
     NFAmmunitionBoxRifle20Rubber: 4294967295
     NFAmmunitionBoxRifle30Rubber: 4294967295
-    NFAmmunitionBoxShellShotgunBeanbag: 4294967295
+    BoxBeanbag: 4294967295
   contrabandInventory:
     WeaponRifleBBEmpty: 2
     BoxCartridgeBB: 10

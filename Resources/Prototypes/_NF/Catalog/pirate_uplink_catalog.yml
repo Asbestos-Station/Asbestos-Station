@@ -360,7 +360,7 @@
   id: UplinkPirateShotgunAmmo
   name:  uplink-pirate-shotgunammo-name
   description: uplink-pirate-shotgunammo-desc
-  productEntity: NFAmmunitionBoxShellShotgunBuckshot
+  productEntity: BoxLethalshot
   icon: { sprite: _NF/Objects/Weapons/Guns/Ammunition/Boxes/shotgun.rsi, state: icon-buckshot }
   cost:
     Doubloon: 2
@@ -376,7 +376,7 @@
   id: UplinkPirateShotgunAmmoBeanbag
   name:  uplink-pirate-shotgunammobeanbag-name
   description: uplink-pirate-shotgunammobeanbag-desc
-  productEntity: NFAmmunitionBoxShellShotgunBeanbag
+  productEntity: BoxBeanbag
   icon: { sprite: _NF/Objects/Weapons/Guns/Ammunition/Boxes/shotgun.rsi, state: icon-beanbag }
   cost:
     Doubloon: 2
@@ -424,7 +424,7 @@
   id: UplinkPirateRevolverAmmo
   name:  uplink-pirate-revolverammo-name
   description: uplink-pirate-revolverammo-desc
-  productEntity: NFAmmunitionBoxPistol45
+  productEntity: MagazineBoxMagnum
   icon: { sprite: _NF/Objects/Weapons/Guns/Ammunition/Boxes/pistol.rsi, state: icon-45 }
   cost:
     Doubloon: 2
@@ -488,7 +488,7 @@
   id: UplinkPirateRevolverSpeedLoader
   name:  uplink-pirate-revolverspeedloader-name
   description: uplink-pirate-revolverspeedloader-desc
-  productEntity: NFSpeedLoaderPistol45Empty
+  productEntity: SpeedLoaderMagnumEmpty
   icon: { sprite: _NF/Objects/Weapons/Guns/Ammunition/SpeedLoaders/Pistol45/speed_loader.rsi, state: base }
   cost:
     Doubloon: 1
@@ -504,7 +504,7 @@
   id: UplinkPirateFlintlockAmmo
   name:  uplink-pirate-flintlockammo-name
   description: uplink-pirate-flintlockammo-desc
-  productEntity: NFAmmunitionBoxRifle60
+  productEntity: MagazineBoxAntiMateriel
   icon: { sprite: _NF/Objects/Weapons/Guns/Ammunition/Boxes/rifle.rsi, state: icon-60 }
   cost:
     Doubloon: 2
@@ -536,7 +536,7 @@
   id: UplinkPirateFlintlockAmmoBulk
   name:  uplink-pirate-flintlockammobulk-name
   description: uplink-pirate-flintlockammobulk-desc
-  productEntity: NFAmmunitionBoxBigRifle60
+  productEntity: MagazineBoxAntiMaterielBig
   icon: { sprite: _NF/Objects/Weapons/Guns/Ammunition/Boxes/rifle_big.rsi, state: icon-60 }
   cost:
     Doubloon: 6
@@ -568,7 +568,7 @@
   id: UplinkPirateRifleAmmo
   name:  uplink-pirate-rifleammo-name
   description: uplink-pirate-rifleammo-desc
-  productEntity: NFAmmunitionBoxRifle20
+  productEntity: MagazineBoxRifle
   icon: { sprite: _NF/Objects/Weapons/Guns/Ammunition/Boxes/rifle.rsi, state: icon-20 }
   cost:
     Doubloon: 2
@@ -600,7 +600,7 @@
   id: UplinkPirateRifleAmmoBulk
   name:  uplink-pirate-rifleammobulk-name
   description: uplink-pirate-rifleammobulk-desc
-  productEntity: NFAmmunitionBoxBigRifle20
+  productEntity: MagazineBoxRifleBig
   icon: { sprite: _NF/Objects/Weapons/Guns/Ammunition/Boxes/rifle_big.rsi, state: icon-20 }
   cost:
     Doubloon: 6

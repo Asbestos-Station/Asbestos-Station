@@ -18,7 +18,7 @@ namespace Content.Server.Power.Generator;
 /// The component itself stores a "fractional" fuel value to allow stack materials to be gradually consumed.
 /// </para>
 /// </remarks>
-[RegisterComponent, Access(typeof(GeneratorSystem))]
+[RegisterComponent, Access(typeof(GeneratorSystem), typeof(Content.Server._Asbestos.Sector.SectorComponentsSystem))] // Asbestos: ships switch it to fuel grade material
 public sealed partial class SolidFuelGeneratorAdapterComponent : Component
 {
     /// <summary>

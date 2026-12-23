@@ -42,7 +42,7 @@
     contents:
       - id: NFWeaponShotgunEnforcerExpedition
         amount: 2
-      - id: NFAmmunitionBoxShellShotgunBuckshot
+      - id: BoxLethalshot
         amount: 3
 
 - type: entity
@@ -86,7 +86,7 @@
     contents:
     - id: NFWeaponPistolMk58Expedition
       amount: 2
-    - id: NFMagazinePistol35
+    - id: MagazinePistol
       amount: 4
 
 - type: entity

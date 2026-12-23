@@ -491,7 +491,7 @@
         children:
         - id: FoamCrossbow
         - id: NFWeaponRifleFoam
-      - id: NFBoxDonkSoftBox
+      - id: BoxDonkSoftBox
     - !type:AllSelector
       weight: 0.1
       children:
@@ -547,7 +547,7 @@
     contents:
     - id: NFWeaponPistolViper
       amount: 2
-    - id: NFMagazinePistol35
+    - id: MagazinePistol
       amount: 4
 
 - type: entity
@@ -561,7 +561,7 @@
     contents:
     - id: NFWeaponRevolverRitland45
       amount: 2
-    - id: NFSpeedLoaderPistol45
+    - id: SpeedLoaderMagnum
       amount: 4
 
 - type: entity
@@ -575,7 +575,7 @@
     contents:
     - id: NFWeaponRifleMusket
       amount: 2
-    - id: NFAmmunitionBoxRifle60
+    - id: MagazineBoxAntiMateriel
 
 - type: entity
   parent: CrateSyndicateSecure

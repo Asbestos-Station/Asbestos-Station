@@ -19,7 +19,7 @@
     contents:
     - id: NFWeaponPistolMk58Expedition
       amount: 1
-    - id: NFMagazineHighCapacityPistol35
+    - id: MagazinePistolHighCapacity
       amount: 2
 
 - type: entity
@@ -32,7 +32,7 @@
     contents:
     - id: NFWeaponPistolN1984Expedition
       amount: 1
-    - id: NFMagazinePistol45
+    - id: MagazineMagnum
       amount: 2
 
 - type: entity
@@ -45,7 +45,7 @@
     contents:
     - id: NFWeaponPistolViperExpedition
       amount: 1
-    - id: NFMagazineHighCapacityPistol35
+    - id: MagazinePistolHighCapacity
       amount: 2
 
 - type: entity
@@ -58,7 +58,7 @@
     contents:
     - id: NFWeaponPistolCobraExpedition
       amount: 1
-    - id: NFMagazinePistol45
+    - id: MagazineMagnum
       amount: 2
 
 - type: entity
@@ -71,7 +71,7 @@
     contents:
     - id: NFWeaponPistolUniversalExpedition
       amount: 1
-    - id: NFMagazineHighCapacityPistol35
+    - id: MagazinePistolHighCapacity
       amount: 2
 
 - type: entity
@@ -84,7 +84,7 @@
     contents:
     - id: NFWeaponPistolPollockExpedition
       amount: 1
-    - id: NFMagazineHighCapacityPistol35
+    - id: MagazinePistolHighCapacity
       amount: 2
 
 #region Revolvers
@@ -98,7 +98,7 @@
     contents:
     - id: NFWeaponRevolverArgentiExpedition
       amount: 1
-    - id: NFSpeedLoaderPistol35
+    - id: SpeedLoaderPistol
       amount: 2
 
 - type: entity
@@ -111,7 +111,7 @@
     contents:
     - id: NFWeaponRevolverDeckardExpedition
       amount: 1
-    - id: NFSpeedLoaderPistol45
+    - id: SpeedLoaderMagnum
       amount: 2
 
 - type: entity
@@ -124,7 +124,7 @@
     contents:
     - id: NFWeaponRevolverRitland45Expedition
       amount: 1
-    - id: NFSpeedLoaderPistol45
+    - id: SpeedLoaderMagnum
       amount: 2
 
 - type: entity
@@ -137,7 +137,7 @@
     contents:
     - id: NFWeaponRevolverWard45Expedition
       amount: 1
-    - id: NFSpeedLoaderPistol45
+    - id: SpeedLoaderMagnum
       amount: 2
 
 - type: entity
@@ -150,7 +150,7 @@
     contents:
     - id: NFWeaponRevolverFitzExpedition
       amount: 1
-    - id: NFSpeedLoaderPistol45
+    - id: SpeedLoaderMagnum
       amount: 2
 
 - type: entity
@@ -163,7 +163,7 @@
     contents:
     - id: NFWeaponRevolverFaithExpedition
       amount: 1
-    - id: NFSpeedLoaderPistol45
+    - id: SpeedLoaderMagnum
       amount: 2
 
 - type: entity
@@ -176,7 +176,7 @@
     contents:
     - id: NFWeaponRevolverLuckyExpedition
       amount: 1
-    - id: NFSpeedLoaderPistol45
+    - id: SpeedLoaderMagnum
       amount: 2
 
 - type: entity
@@ -189,7 +189,7 @@
     contents:
     - id: NFWeaponRevolverPirateExpedition
       amount: 1
-    - id: NFSpeedLoaderPistol45
+    - id: SpeedLoaderMagnum
       amount: 2
 
 #region Shotguns
@@ -203,7 +203,7 @@
     contents:
     - id: NFWeaponShotgunKammererExpedition
       amount: 1
-    - id: NFAmmunitionBoxShellShotgunBuckshot
+    - id: BoxLethalshot
       amount: 2
 
 - type: entity
@@ -216,7 +216,7 @@
     contents:
     - id: NFWeaponShotgunEnforcerExpedition
       amount: 1
-    - id: NFAmmunitionBoxShellShotgunBuckshot
+    - id: BoxLethalshot
       amount: 2
 
 - type: entity
@@ -335,7 +335,7 @@
     contents:
     - id: NFWeaponRifleAssaultLecterExpedition
       amount: 1
-    - id: NFMagazineRifle20
+    - id: MagazineRifle
       amount: 2
 
 - type: entity
@@ -348,7 +348,7 @@
     contents:
     - id: NFWeaponRifleAssaultRomulanExpedition
       amount: 1
-    - id: NFMagazineRifle20
+    - id: MagazineRifle
       amount: 2
 
 - type: entity
@@ -361,7 +361,7 @@
     contents:
     - id: NFWeaponRifleAssaultSm
       amount: 1
-    - id: NFMagazineRifle30
+    - id: MagazineLightRifle
       amount: 2
 
 - type: entity
@@ -374,7 +374,7 @@
     contents:
     - id: NFWeaponRifleAssaultM90GrenadeLauncherExpedition
       amount: 1
-    - id: NFMagazineRifle20
+    - id: MagazineRifle
       amount: 2
 
 - type: entity
@@ -400,7 +400,7 @@
     contents:
     - id: NFWeaponRifleAssaultVulcanExpedition
       amount: 1
-    - id: NFMagazineRifle30
+    - id: MagazineLightRifle
       amount: 2
 
 - type: entity
@@ -413,7 +413,7 @@
     contents:
     - id: NFWeaponRifleAssaultJackdawExpedition
       amount: 1
-    - id: NFMagazineRifle20
+    - id: MagazineRifle
       amount: 2
 
 - type: entity
@@ -426,7 +426,7 @@
     contents:
     - id: NFWeaponRifleAssaultEstocExpedition
       amount: 1
-    - id: NFMagazineRifle20
+    - id: MagazineRifle
       amount: 2
 
 #region Energy
@@ -564,7 +564,7 @@
     contents:
     - id: NFWeaponRifleBarlowsBoltExpedition
       amount: 1
-    - id: NFAmmunitionBoxRifle30
+    - id: MagazineBoxLightRifle
       amount: 2
 
 - type: entity
@@ -577,7 +577,7 @@
     contents:
     - id: NFWeaponRifleSniperHristovExpedition
       amount: 1
-    - id: NFAmmunitionBoxRifle60
+    - id: MagazineBoxAntiMateriel
       amount: 2
 
 - type: entity
@@ -590,7 +590,7 @@
     contents:
     - id: NFWeaponRifleRepeaterExpedition
       amount: 1
-    - id: NFAmmunitionBoxRifle20
+    - id: MagazineBoxRifle
       amount: 2
 
 - type: entity
@@ -603,7 +603,7 @@
     contents:
     - id: NFWeaponRifleMusketExpedition
       amount: 1
-    - id: NFAmmunitionBoxRifle60
+    - id: MagazineBoxAntiMateriel
       amount: 2
 
 - type: entity
@@ -616,7 +616,7 @@
     contents:
     - id: NFWeaponRifleCeremonialExpedition
       amount: 1
-    - id: NFAmmunitionBoxRifle20
+    - id: MagazineBoxRifle
       amount: 2
 
 #region Launchers
@@ -643,7 +643,7 @@
     contents:
     - id: NFWeaponLauncherChinaLakeExpedition
       amount: 1
-    - id: NFGrenadeFrag
+    - id: GrenadeFrag
       amount: 2
 
 #region LMG

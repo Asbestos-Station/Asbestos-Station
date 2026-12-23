@@ -8,13 +8,13 @@
   components:
   - type: Tag
     tags:
-      - NFMagazineRifle30 # TODO: make it make sense, change the tags
+      - MagazineLightRifle # TODO: make it make sense, change the tags
   - type: BallisticAmmoProvider
     mayTransfer: true
     whitelist:
       tags:
-        - NFCartridgeRifle30
-    proto: NFCartridgeRifle30
+        - CartridgeLightRifle
+    proto: CartridgeLightRifle
     capacity: 30
   - type: Sprite
     sprite: _NF/Objects/Weapons/Guns/Ammunition/Magazine/Rifle/rifle30_mag.rsi
@@ -66,23 +66,6 @@
 
 #region .30 magazines
 - type: entity
-  id: NFMagazineRifle30Empty
-  name: magazine (.30 rifle, any)
-  parent: NFBaseMagazineRifle30
-  suffix: empty
-  components:
-  - type: BallisticAmmoProvider
-    proto: null
-
-- type: entity
-  id: NFMagazineRifle30
-  name: magazine (.30 rifle)
-  parent: NFBaseMagazineRifle30
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgeRifle30
-
-- type: entity
   id: NFMagazineRifle30Overpressure
   name: magazine (.30 rifle, overpressure)
   parent: NFBaseMagazineRifle30
@@ -107,84 +90,6 @@
       - state: inhand-right-mag
       - state: inhand-right-stripe
         color: "#ff8d00"
-
-- type: entity
-  id: NFMagazineRifle30Incendiary
-  name: magazine (.30 rifle, incendiary)
-  parent: NFBaseMagazineRifle30
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgeRifle30Incendiary
-  - type: Sprite
-    layers:
-    - state: base
-      map: ["enum.GunVisualLayers.Base"]
-    - state: decal-01
-      color: "#ff0000"
-    - state: mag-7
-      map: ["enum.GunVisualLayers.Mag"]
-  - type: Item
-    inhandVisuals:
-      left:
-      - state: inhand-left-mag
-      - state: inhand-left-stripe
-        color: "#ff0000"
-      right:
-      - state: inhand-right-mag
-      - state: inhand-right-stripe
-        color: "#ff0000"
-
-- type: entity
-  id: NFMagazineRifle30Uranium
-  name: magazine (.30 rifle, uranium)
-  parent: NFBaseMagazineRifle30
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgeRifle30Uranium
-  - type: Sprite
-    layers:
-    - state: base
-      map: ["enum.GunVisualLayers.Base"]
-    - state: decal-01
-      color: "#00ff00"
-    - state: mag-7
-      map: ["enum.GunVisualLayers.Mag"]
-  - type: Item
-    inhandVisuals:
-      left:
-      - state: inhand-left-mag
-      - state: inhand-left-stripe
-        color: "#00ff00"
-      right:
-      - state: inhand-right-mag
-      - state: inhand-right-stripe
-        color: "#00ff00"
-
-- type: entity
-  id: NFMagazineRifle30Practice
-  name: magazine (.30 rifle, practice)
-  parent: NFBaseMagazineRifle30
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgeRifle30Practice
-  - type: Sprite
-    layers:
-    - state: base
-      map: ["enum.GunVisualLayers.Base"]
-    - state: decal-01
-      color: "#dddddd"
-    - state: mag-7
-      map: ["enum.GunVisualLayers.Mag"]
-  - type: Item
-    inhandVisuals:
-      left:
-      - state: inhand-left-mag
-      - state: inhand-left-stripe
-        color: "#dddddd"
-      right:
-      - state: inhand-right-mag
-      - state: inhand-right-stripe
-        color: "#dddddd"
 
 - type: entity
   id: NFMagazineRifle30Rubber # MagazineLightRifleRubber
@@ -228,7 +133,7 @@
   parent: NFBaseMagazineLowCapacityRifle30
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgeRifle30
+    proto: CartridgeLightRifle
 
 - type: entity
   id: NFMagazineLowCapacityRifle30Overpressure
@@ -262,7 +167,7 @@
   parent: NFBaseMagazineLowCapacityRifle30
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgeRifle30Incendiary
+    proto: CartridgeLightRifleIncendiary
   - type: Sprite
     layers:
     - state: base
@@ -288,7 +193,7 @@
   parent: NFBaseMagazineLowCapacityRifle30
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgeRifle30Uranium
+    proto: CartridgeLightRifleUranium
   - type: Sprite
     layers:
     - state: base
@@ -314,7 +219,7 @@
   parent: NFBaseMagazineLowCapacityRifle30
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgeRifle30Practice
+    proto: CartridgeLightRiflePractice
   - type: Sprite
     layers:
     - state: base

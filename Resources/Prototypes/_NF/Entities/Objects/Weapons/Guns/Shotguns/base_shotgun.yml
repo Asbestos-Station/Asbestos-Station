@@ -50,7 +50,7 @@
       path: /Audio/Weapons/Guns/Gunshots/shotgun.ogg
   - type: BallisticAmmoProvider
     capacity: 7
-    proto: NFShellShotgunBuckshot
+    proto: ShellShotgun
     whitelist:
       tags:
       - ShellShotgun
