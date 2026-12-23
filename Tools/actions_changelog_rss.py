@@ -52,7 +52,7 @@ FEED_LANGUAGE    = "en-US"
 FEED_GUID_PREFIX = "ss14-changelog-goob-"
 FEED_URL         = "https://rss.goobstation.com/changelog.xml"
 
-CHANGELOG_FILE = "Resources/Changelog/GoobChangelog.yml"
+CHANGELOG_FILE = "Resources/Changelog/AsbestosChangelog.yml"  # Asbestos
 
 TYPES_TO_EMOJI = {
     "Fix":    "🐛",

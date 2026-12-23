@@ -154,12 +154,14 @@ function writeChangelog(entry) {
     console.log('entry (line 145): ', entry);
     console.log('data (line 146): ', data);
 
+    if (!data || !Array.isArray(data.Entries)) data = { Entries: [] }; // Asbestos: a new changelog has no entries yet
+
     data.Entries.push(entry);
 
     // Write updated changelogs file
     fs.writeFileSync(
         `../../${process.env.CHANGELOG_DIR}`,
-        "Name: Gooblog\nOrder: -1\nEntries:\n" + // IF YOU ARE A FORK, CHANGE THIS!!!!!!!!!!!!
+        "Name: Asbestos\nOrder: -2\nEntries:\n" + // Asbestos: our own changelog, Goob's stays in GoobChangelog.yml
             yaml.dump(data.Entries, { indent: 2 }).replace(/^---/, "")
     );
 }

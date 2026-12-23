@@ -1,0 +1,66 @@
+# adds the :cl: entries of a merged PR to Resources/Changelog/AsbestosChangelog.yml
+# runs from master with master's script; the PR's own code is never checked out
+name: PR Changelogs
+
+on:
+  pull_request_target:
+    types: [closed]
+    branches: [master]
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: changelog
+  cancel-in-progress: false
+
+jobs:
+  changelog:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      CHANGELOG_DIR: Resources/Changelog/AsbestosChangelog.yml
+      PR_NUMBER: ${{ github.event.number }}
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v4.2.2
+        with:
+          ref: master
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        working-directory: Tools/changelog
+        run: npm install --no-audit --no-fund
+
+      - name: Add changelog entry
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin master
+            git reset --hard origin/master
+
+            (cd Tools/changelog && node changelog.js)
+
+            if git diff --quiet -- "$CHANGELOG_DIR"; then
+              echo "No changelog entry in this PR"
+              exit 0
+            fi
+
+            git add "$CHANGELOG_DIR"
+            git commit -m "Automated changelog update (#$PR_NUMBER)"
+
+            if git push origin HEAD:master; then
+              exit 0
+            fi
+
+            echo "Push failed (attempt $attempt), retrying"
+            sleep 5
+          done
+          exit 1
