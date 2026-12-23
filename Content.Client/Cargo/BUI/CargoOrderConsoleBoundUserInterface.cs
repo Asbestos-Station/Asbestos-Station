@@ -112,6 +112,8 @@ namespace Content.Client.Cargo.BUI
                 SendMessage(new CargoConsoleToggleLimitMessage());
             };
 
+            _menu.OnMarksPayout += () => SendMessage(new Content.Shared._Asbestos.Sector.CargoConsoleMarksPayoutMessage()); // Asbestos
+
             _menu.OpenCentered();
         }
 

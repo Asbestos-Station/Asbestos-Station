@@ -3,6 +3,8 @@
 using System.Linq;
 using Content.Client.Cargo.Systems;
 using Content.Client.UserInterface.Controls;
+using Content.Shared._Asbestos.Economy; // Asbestos
+using Content.Shared._Asbestos.Sector; // Asbestos
 using Content.Shared.Cargo;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Prototypes;
@@ -40,6 +42,7 @@ namespace Content.Client.Cargo.UI
         public event Action<ProtoId<CargoAccountPrototype>?, int>? OnAccountAction;
 
         public event Action<ButtonEventArgs>? OnToggleUnboundedLimit;
+        public event Action? OnMarksPayout; // Asbestos
 
         private readonly List<string> _categoryStrings = new();
         private string? _category;
@@ -106,6 +109,8 @@ namespace Content.Client.Cargo.UI
             {
                 OnToggleUnboundedLimit?.Invoke(a);
             };
+
+            MarksPayoutButton.OnPressed += _ => OnMarksPayout?.Invoke(); // Asbestos
         }
 
         private void OnCategoryItemSelected(OptionButton.ItemSelectedEventArgs args)
@@ -343,6 +348,12 @@ namespace Content.Client.Cargo.UI
                                            _timing.CurTime < orderConsole.NextAccountActionTime;
 
             RightPart.Visible = orderConsole.Mode != CargoOrderConsoleMode.PrintSlip; // Goobstation
+
+            // Asbestos: only the cargo budget's consoles can pay the vending marks in
+            var marks = _entityManager.GetComponentOrNull<StationMarksPoolComponent>(_station)?.Marks ?? 0;
+            MarksPoolBox.Visible = orderConsole.Account == bankAccount.PrimaryAccount;
+            MarksPoolLabel.Text = Loc.GetString("asbestos-cargo-marks-pool", ("marks", MercCurrency.Format(marks)));
+            MarksPayoutButton.Disabled = marks <= 0;
         }
     }
 }

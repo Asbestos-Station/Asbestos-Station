@@ -4,8 +4,8 @@ using Robust.Shared.GameStates;
 namespace Content.Shared._Asbestos.Sector;
 
 /// <summary>
-/// A vending machine that charges merc credits. Added by the server to machines in the sector and on player ships;
-/// station machines stay free
+/// A vending machine that charges marks. Added by the server to commercial machines when they're opened, supply and
+/// department machines stay free
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class SectorVendingComponent : Component

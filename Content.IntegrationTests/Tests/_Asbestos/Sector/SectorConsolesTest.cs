@@ -150,21 +150,21 @@ public sealed class SectorConsolesTest
             Assert.Fail($"none of {tried} order consoles took an order");
         });
 
-        // vending machines charge in the sector and stay free on the station
+        // commercial machines charge wherever they are, supply machines stay free
         await server.WaitAssertion(() =>
         {
-            var checkedSector = false;
-            var checkedStation = false;
+            var checkedPaid = false;
+            var checkedFree = false;
+            var vending = entMan.System<Content.Server._Asbestos.Sector.SectorVendingSystem>();
             var machines = entMan.AllEntityQueryEnumerator<VendingMachineComponent, TransformComponent>();
             while (machines.MoveNext(out var uid, out var vend, out var xform))
             {
-                var here = xform.MapID == sector.SectorMap;
-                if (here ? checkedSector : checkedStation)
+                var here = vending.ChargesMoney(uid);
+                if (here ? checkedPaid : checkedFree)
                     continue;
 
                 var entry = vend.Inventory.Values.FirstOrDefault(e => e.Amount > 0);
-                if (entry == null || vend.Broken || vend.Ejecting
-                    || entMan.HasComponent<Content.Shared.Access.Components.AccessReaderComponent>(uid))
+                if (entry == null || vend.Broken || vend.Ejecting)
                     continue;
 
                 var before = Balance();
@@ -178,12 +178,13 @@ public sealed class SectorConsolesTest
 
                 Assert.That(Balance(), here ? Is.LessThan(before) : Is.EqualTo(before), $"{entMan.ToPrettyString(uid)}");
                 if (here)
-                    checkedSector = true;
+                    checkedPaid = true;
                 else
-                    checkedStation = true;
+                    checkedFree = true;
             }
 
-            Assert.That(checkedSector, "found a working vending machine in the sector");
+            // the test map's hallway machines may be unpowered, CommercialVendingTest covers paying
+            Assert.That(checkedPaid || checkedFree, "found a working vending machine");
         });
 
         // the market, bounty board and smuggling exist and are running

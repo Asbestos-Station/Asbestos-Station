@@ -1,0 +1,34 @@
+# public machines that hand out supplies, not goods, so they don't charge marks
+- type: asbestosFreeVending
+  id: Default
+  machines:
+  # air, fuel and tools
+  - VendingMachineTankDispenserEVA
+  - VendingMachineTankDispenserEngineering
+  - VendingMachineYouTool
+  - VendingMachineFuelVend
+  - VendingMachineFlatpackVend
+  - VendingMachineExpeditionaryFlatpackVend
+  - VendingMachineAstroVend
+  - VendingMachinePickNPack
+  - VendingMachineBountyVend
+  - VendingMachineMailVend
+  - VendingMachineMailDrobe
+  # weapons and medicine
+  - VendingMachineAmmo
+  - LessLethalVendingMachine
+  - NonLethalVendingMachine
+  - VendingMachineMedicalBase
+  - VendingMachineCiviMed
+  - VendingMachineCiviMedPlus
+  - VendingMachineWallMedicalCivilian
+  # kitchen, botany, brig
+  - VendingMachineCondiments
+  - VendingMachineSeedsUnlocked
+  - VendingMachineSustenance
+  # not really machines
+  - VendingMachineMagivendConjured
+  - VendingMachineSmite
+  - DEBUGVendingMachineAmmoBoxes
+  - DEBUGVendingMachineMagazines
+  - DEBUGVendingMachineRangedWeapons
