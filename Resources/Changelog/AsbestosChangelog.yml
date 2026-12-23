@@ -1,3 +1,9 @@
 Name: Asbestos
 Order: -2
-Entries: []
+Entries:
+- author: Meowlan
+  changes:
+    - type: Add
+      message: Asbestos has its own changelog now
+  id: 1
+  time: '2026-12-23T15:24:30.0000000+00:00'
