@@ -183,6 +183,11 @@ SPDX-License-Identifier: MIT
 
                       <PanelContainer StyleClasses="LowDivider" Margin="0 4.5 -8 0"/>
             </BoxContainer>
+              <!-- Asbestos: marks the station's vending machines took -->
+              <BoxContainer Name="MarksPoolBox" Orientation="Horizontal" Margin="0 4" Visible="False">
+                  <RichTextLabel Name="MarksPoolLabel" HorizontalExpand="True" VerticalAlignment="Center"/>
+                  <Button Name="MarksPayoutButton" Text="{Loc 'asbestos-cargo-marks-payout'}"/>
+              </BoxContainer>
               <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
               </BoxContainer>
               <BoxContainer Orientation="Horizontal">
