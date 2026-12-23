@@ -32,7 +32,4 @@
 - type: entity
   id: JukeboxEmpty
   suffix: Empty
-  parent: Jukebox
-  components:
-  - type: StorageFill
-    contents: []
+  parent: Jukebox # Asbestos: Goob's jukebox has no disc storage to fill

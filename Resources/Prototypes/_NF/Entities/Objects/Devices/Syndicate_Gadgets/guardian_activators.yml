@@ -27,13 +27,13 @@
   id: BoxHoloparasiteAI
   suffix: Ghost, AI
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-      - id: HoloparasiteInjectorAI
-      - id: HoloparasiteInfo
-      - id: ClothingHeadHatBizarreSoft
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: HoloparasiteInjectorAI
+        - id: HoloparasiteInfo
+        - id: ClothingHeadHatBizarreSoft
   - type: Sprite
     layers:
       - state: box
@@ -46,13 +46,13 @@
   id: BoxHoloclownAI
   suffix: Ghost, AI
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-      - id: HoloClownInjectorAI
-      - id: ToyFigurineHoloClown
-      - id: ToyHammer
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: HoloClownInjectorAI
+        - id: ToyFigurineHoloClown
+        - id: ToyHammer
   - type: Sprite
     layers:
       - state: box_hug

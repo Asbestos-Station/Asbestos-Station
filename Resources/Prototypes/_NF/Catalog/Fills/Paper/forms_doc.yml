@@ -16,23 +16,23 @@
     layers:
     - state: folder-doc
     - state: folder-base
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-    - id: PaperWrittenMedicalFormPatientInfo
-    - id: PaperWrittenMedicalFormPrescription
-    - id: PaperWrittenMedicalFormHealthInsurance
-    - id: PaperWrittenMedicalFormServiceInvoice
-    - id: PaperWrittenMedicalFormReceiptInvoice
-    - id: PaperWrittenMedicalFormRelease
-    - id: PaperWrittenDoCNarcoticRestrictedChemLicense
-    - id: PaperWrittenDoCResponderContract
-    - id: PaperWrittenDoCStaffContract
-    - id: Paper
-      prob: 0.5
-    - id: Paper
-      prob: 0.5
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: PaperWrittenMedicalFormPatientInfo
+        - id: PaperWrittenMedicalFormPrescription
+        - id: PaperWrittenMedicalFormHealthInsurance
+        - id: PaperWrittenMedicalFormServiceInvoice
+        - id: PaperWrittenMedicalFormReceiptInvoice
+        - id: PaperWrittenMedicalFormRelease
+        - id: PaperWrittenDoCNarcoticRestrictedChemLicense
+        - id: PaperWrittenDoCResponderContract
+        - id: PaperWrittenDoCStaffContract
+        - id: Paper
+          prob: 0.5
+        - id: Paper
+          prob: 0.5
   - type: StaticPrice
     price: 100
 

@@ -6,6 +6,7 @@
   components:
     - type: SolutionContainerVisuals
       inHandsMaxFillLevels: 4
+      fillBaseName: jug # Asbestos: Goob's jugs use fill-
     - type: SolutionContainerManager
       solutions:
         beaker:
@@ -59,6 +60,8 @@
   id: JugBluespace
   description: Uses bluespace technology to contain an impossible amount of liquid.
   components:
+    - type: SolutionContainerVisuals
+      fillBaseName: jug # Asbestos: Goob's jugs use fill-
     - type: SolutionContainerManager
       solutions:
         beaker:

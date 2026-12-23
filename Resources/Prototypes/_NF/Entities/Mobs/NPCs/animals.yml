@@ -20,11 +20,11 @@
   description: A home away from home for your squawking feathered friend.
   suffix: null # Previously defined
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-      - id: MobParrotNF
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: MobParrotNF
   - type: Storage
     grid:
     - 0,0,2,2

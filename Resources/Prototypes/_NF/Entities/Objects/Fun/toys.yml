@@ -305,19 +305,18 @@
   - type: Item
     sprite: _NF/Objects/Storage/Happyhonk/rock_carrier.rsi
     heldPrefix: box
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-      - id: PetRock
-        prob: 0.8
-        orGroup: Rock
-      - id: PetRockFred
-        prob: 0.1
-        orGroup: Rock
-      - id: PetRockRoxie
-        prob: 0.1
-        orGroup: Rock
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - !type:GroupSelector
+          children:
+          - id: PetRock
+            weight: 0.8
+          - id: PetRockFred
+            weight: 0.1
+          - id: PetRockRoxie
+            weight: 0.1
 
 - type: entity
   parent: [BaseItem, MrChips]

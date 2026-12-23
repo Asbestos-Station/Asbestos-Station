@@ -28,26 +28,26 @@
   id: NFLockerSecurityFilled
   parent: LockerSecurityFilled
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-      - id: ClothingHeadHelmetBasic
-      - id: ClothingOuterArmorBasic
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ClothingHeadHelmetBasic
+        - id: ClothingOuterArmorBasic
 
 - type: entity
   id: NFClosetBombFilled
   parent: ClosetBombFilled
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-      - id: ClothingHeadHelmetBombSuit
-      - id: ClothingOuterSuitBomb
-      - id: Wirecutter
-      - id: Screwdriver
-      - id: Multitool
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ClothingHeadHelmetBombSuit
+        - id: ClothingOuterSuitBomb
+        - id: Wirecutter
+        - id: Screwdriver
+        - id: Multitool
 
 - type: entity
   parent: GunSafe

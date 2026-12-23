@@ -79,7 +79,7 @@
   - type: AccessReader
 
 - type: entity
-  parent: [ LockerSalvageSpecialistFilled, StorageFillEVASuitSalvage ]
+  parent: [ LockerSalvageSpecialist, StorageFillEVASuitSalvage ] # Asbestos: the filled locker here uses an entity table
   id: SuitStorageEVASalvageFilled
   suffix: EVA, Salvage Specialist, Filled
   components:

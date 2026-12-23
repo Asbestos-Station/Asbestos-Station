@@ -1,0 +1,10 @@
+# chameleon outfits for upstream jobs that came along with Frontier content
+- type: chameleonOutfit
+  id: BoxerChameleonOutfit
+  job: Boxer
+  startingGear: BoxerGear
+
+- type: chameleonOutfit
+  id: ZookeeperChameleonOutfit
+  job: Zookeeper
+  startingGear: ZookeeperGear

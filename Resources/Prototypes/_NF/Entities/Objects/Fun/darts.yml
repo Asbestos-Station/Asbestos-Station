@@ -53,14 +53,14 @@
   id: NFBoxDartsTracking
   description: A box of tracking darts and pinpointers.
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-      - id: NFDartTracking
-        amount: 3
-      - id: PinpointerUniversal
-        amount: 3
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: NFDartTracking
+          amount: 3
+        - id: PinpointerUniversal
+          amount: 3
   - type: Storage
     maxItemSize: Normal
     grid:

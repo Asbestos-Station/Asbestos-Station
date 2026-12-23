@@ -142,12 +142,12 @@
   name: Generalissimo No. 3 cigar case
   description: Subtly embossed, and labelled "12/40". Smells of cedar.
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-    - id: CigarPlatinum
-      amount: 8
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: CigarPlatinum
+          amount: 8
   - type: Sprite
     sprite: _NF/Objects/Consumable/Smokeables/Cigars/case-platinum.rsi
 

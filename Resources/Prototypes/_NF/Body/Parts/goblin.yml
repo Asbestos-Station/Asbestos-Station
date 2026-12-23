@@ -15,7 +15,7 @@
 - type: entity
   id: TorsoGoblin
   name: "goblin torso"
-  parent: [PartGoblin, BaseTorso]
+  parent: [PartGoblin, BaseChest] # Asbestos: Shitmed chest
   components:
   - type: Sprite
     sprite: _NF/Mobs/Species/Goblin/parts.rsi
@@ -30,6 +30,18 @@
         Quantity: 10
       - ReagentId: GoblinBlood
         Quantity: 20
+
+- type: entity
+  id: GroinGoblin
+  name: "goblin groin"
+  parent: [PartGoblin, BaseGroin]
+  components:
+  - type: Sprite
+    sprite: _NF/Mobs/Species/Goblin/parts.rsi
+    state: "torso_m"
+  - type: Icon
+    sprite: _NF/Mobs/Species/Goblin/parts.rsi
+    state: "torso_m"
 
 - type: entity
   id: HeadGoblin

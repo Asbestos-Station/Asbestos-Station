@@ -328,15 +328,15 @@
   name: paramedic voidsuit kit
   description: Contains a full paramedic voidsuit kit.
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-    - id: NFTankO2N2EqualFilled
-    - id: ClothingOuterHardsuitVoidParamed
-    - id: ClothingMaskBreathMedical
-    - id: JetpackMiniFilled
-    - id: HandheldGPSBasic
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: NFTankO2N2EqualFilled
+        - id: ClothingOuterHardsuitVoidParamed
+        - id: ClothingMaskBreathMedical
+        - id: JetpackMiniFilled
+        - id: HandheldGPSBasic
 
 - type: entity
   parent: CrateEvaKit
@@ -344,15 +344,15 @@
   name: chief medical officer hardsuit kit
   description: Contains a full chief medical officer hardsuit kit.
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-    - id: NFTankO2N2EqualFilled
-    - id: ClothingOuterHardsuitMedical
-    - id: ClothingMaskBreathMedical
-    - id: JetpackMiniFilled
-    - id: HandheldGPSBasic
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: NFTankO2N2EqualFilled
+        - id: ClothingOuterHardsuitMedical
+        - id: ClothingMaskBreathMedical
+        - id: JetpackMiniFilled
+        - id: HandheldGPSBasic
 
 # Mercenary
 - type: entity

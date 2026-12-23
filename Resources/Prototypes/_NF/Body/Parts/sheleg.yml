@@ -15,7 +15,7 @@
 - type: entity
   id: TorsoSheleg
   name: "sheleg torso"
-  parent: [PartSheleg, BaseTorso]
+  parent: [PartSheleg, BaseChest] # Asbestos: Shitmed chest
   components:
   - type: Sprite
     sprite: _NF/Mobs/Species/Sheleg/parts.rsi
@@ -30,6 +30,18 @@
         Quantity: 10
       - ReagentId: Cryoxadone
         Quantity: 20
+
+- type: entity
+  id: GroinSheleg
+  name: "sheleg groin"
+  parent: [PartSheleg, BaseGroin]
+  components:
+  - type: Sprite
+    sprite: _NF/Mobs/Species/Sheleg/parts.rsi
+    state: "torso_m"
+  - type: Icon
+    sprite: _NF/Mobs/Species/Sheleg/parts.rsi
+    state: "torso_m"
 
 - type: entity
   id: HeadSheleg

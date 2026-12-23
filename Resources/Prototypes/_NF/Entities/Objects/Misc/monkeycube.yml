@@ -22,16 +22,14 @@
   id: RuminantCubeBox
   description: "A box of ruminant cubes: a cow, a pig and goats! Just add water!"
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-    - id: GoatCubeWrapped
-      amount: 4
-    - id: PigCubeWrapped
-      amount: 1
-    - id: CowCubeWrapped
-      amount: 1
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: GoatCubeWrapped
+          amount: 4
+        - id: PigCubeWrapped
+        - id: CowCubeWrapped
   - type: Sprite
     sprite: _NF/Objects/Misc/monkeycube.rsi
     state: box_ruminant

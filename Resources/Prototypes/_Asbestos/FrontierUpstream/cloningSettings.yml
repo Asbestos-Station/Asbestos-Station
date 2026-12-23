@@ -12,14 +12,14 @@
   # traits
   - BlackAndWhiteOverlay
   - Clumsy
-  - Hemophilia
+  # - Hemophilia # Asbestos: no such component here
   - ImpairedMobility
   # - LegsParalyzed (you get healed)
   - LightweightDrunk
   - Muted
   - Narcolepsy
   - Pacified
-  - PainNumbness
+  # - PainNumbness # Asbestos: no such component here
   - Paracusia
   - PermanentBlindness
   - Snoring
@@ -54,7 +54,7 @@
   - StutteringAccent
   - GoblinAccent # Frontier
   - ScandinavianAccent # Frontier
-  - ScottishAccent # Frontier
+  # - ScottishAccent # Asbestos: no such component here
   - StreetpunkAccent # Frontier
   - BankAccount # Frontier
   - UltraVision # Frontier

@@ -135,30 +135,20 @@
   id: BoxBuildABuddyHuman
   description: "\"Henry the Human\" Build-a-Buddy kit. Some assembly required."
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-      - id: HeadHuman
-        amount: 1
-      - id: ChestHuman
-        amount: 1
-      - id: LeftArmHuman
-        amount: 1
-      - id: RightArmHuman
-        amount: 1
-      - id: LeftHandHuman
-        amount: 1
-      - id: RightHandHuman
-        amount: 1
-      - id: LeftLegHuman
-        amount: 1
-      - id: RightLegHuman
-        amount: 1
-      - id: LeftFootHuman
-        amount: 1
-      - id: RightFootHuman
-        amount: 1
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: HeadHuman
+        - id: ChestHuman
+        - id: LeftArmHuman
+        - id: RightArmHuman
+        - id: LeftHandHuman
+        - id: RightHandHuman
+        - id: LeftLegHuman
+        - id: RightLegHuman
+        - id: LeftFootHuman
+        - id: RightFootHuman
   - type: Storage
     grid:
     - 0,0,4,3
@@ -173,30 +163,20 @@
   id: BoxBuildABuddyGoblin
   description: "\"Greta the Goblin\" Build-a-Buddy kit. Some assembly required."
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-      - id: HeadGoblin
-        amount: 1
-      - id: TorsoGoblin
-        amount: 1
-      - id: LeftArmGoblin
-        amount: 1
-      - id: RightArmGoblin
-        amount: 1
-      - id: LeftHandGoblin
-        amount: 1
-      - id: RightHandGoblin
-        amount: 1
-      - id: LeftLegGoblin
-        amount: 1
-      - id: RightLegGoblin
-        amount: 1
-      - id: LeftFootGoblin
-        amount: 1
-      - id: RightFootGoblin
-        amount: 1
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: HeadGoblin
+        - id: TorsoGoblin
+        - id: LeftArmGoblin
+        - id: RightArmGoblin
+        - id: LeftHandGoblin
+        - id: RightHandGoblin
+        - id: LeftLegGoblin
+        - id: RightLegGoblin
+        - id: LeftFootGoblin
+        - id: RightFootGoblin
 
 - type: entity
   name: Build-a-Buddy kit
@@ -205,30 +185,20 @@
   id: BoxBuildABuddyReptilian
   description: "\"Randy the Reptilian\" Build-a-Buddy kit. Some assembly required."
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-      - id: HeadReptilian
-        amount: 1
-      - id: ChestReptilian
-        amount: 1
-      - id: LeftArmReptilian
-        amount: 1
-      - id: RightArmReptilian
-        amount: 1
-      - id: LeftHandReptilian
-        amount: 1
-      - id: RightHandReptilian
-        amount: 1
-      - id: LeftLegReptilian
-        amount: 1
-      - id: RightLegReptilian
-        amount: 1
-      - id: LeftFootReptilian
-        amount: 1
-      - id: RightFootReptilian
-        amount: 1
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: HeadReptilian
+        - id: ChestReptilian
+        - id: LeftArmReptilian
+        - id: RightArmReptilian
+        - id: LeftHandReptilian
+        - id: RightHandReptilian
+        - id: LeftLegReptilian
+        - id: RightLegReptilian
+        - id: LeftFootReptilian
+        - id: RightFootReptilian
 
 - type: entity
   name: Build-a-Buddy kit
@@ -237,30 +207,20 @@
   id: BoxBuildABuddySlime
   description: "\"Steven the Slime\" Build-a-Buddy kit. Some assembly required."
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-      - id: HeadSlime
-        amount: 1
-      - id: ChestSlime
-        amount: 1
-      - id: LeftArmSlime
-        amount: 1
-      - id: RightArmSlime
-        amount: 1
-      - id: LeftHandSlime
-        amount: 1
-      - id: RightHandSlime
-        amount: 1
-      - id: LeftLegSlime
-        amount: 1
-      - id: RightLegSlime
-        amount: 1
-      - id: LeftFootSlime
-        amount: 1
-      - id: RightFootSlime
-        amount: 1
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: HeadSlime
+        - id: ChestSlime
+        - id: LeftArmSlime
+        - id: RightArmSlime
+        - id: LeftHandSlime
+        - id: RightHandSlime
+        - id: LeftLegSlime
+        - id: RightLegSlime
+        - id: LeftFootSlime
+        - id: RightFootSlime
 
 - type: entity
   name: Build-a-Buddy kit
@@ -269,27 +229,17 @@
   id: BoxBuildABuddyVulpkanin
   description: "\"Valerie the Vulpkanin\" Build-a-Buddy kit. Some assembly required."
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-      - id: HeadVulpkanin
-        amount: 1
-      - id: TorsoVulpkanin
-        amount: 1
-      - id: LeftArmVulpkanin
-        amount: 1
-      - id: RightArmVulpkanin
-        amount: 1
-      - id: LeftHandVulpkanin
-        amount: 1
-      - id: RightHandVulpkanin
-        amount: 1
-      - id: LeftLegVulpkanin
-        amount: 1
-      - id: RightLegVulpkanin
-        amount: 1
-      - id: LeftFootVulpkanin
-        amount: 1
-      - id: RightFootVulpkanin
-        amount: 1
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: HeadVulpkanin
+        - id: TorsoVulpkanin
+        - id: LeftArmVulpkanin
+        - id: RightArmVulpkanin
+        - id: LeftHandVulpkanin
+        - id: RightHandVulpkanin
+        - id: LeftLegVulpkanin
+        - id: RightLegVulpkanin
+        - id: LeftFootVulpkanin
+        - id: RightFootVulpkanin

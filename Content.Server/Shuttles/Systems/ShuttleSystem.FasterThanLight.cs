@@ -916,8 +916,7 @@ public sealed partial class ShuttleSystem
                 else
                 {
                     var margin = _random.NextFloat(-maxMargin, maxMargin);
-                    targetAABB.Left += margin;
-                    targetAABB.Right += margin;
+                    targetAABB = targetAABB.Translated(new Vector2(margin, 0)); // Asbestos: moving one edge at a time can invert the box
                 }
 
                 if (positiveY == true)
@@ -935,8 +934,7 @@ public sealed partial class ShuttleSystem
                 else
                 {
                     var margin = _random.NextFloat(-maxMargin, maxMargin);
-                    targetAABB.Bottom += margin;
-                    targetAABB.Top += margin;
+                    targetAABB = targetAABB.Translated(new Vector2(0, margin)); // Asbestos: moving one edge at a time can invert the box
                 }
             }
             iteration++;

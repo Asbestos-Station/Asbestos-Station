@@ -319,6 +319,7 @@
   - type: SolutionContainerVisuals
     maxFillLevels: 1
     fillBaseName: solutionSyringe
+  - type: Appearance # Asbestos
   - type: Projectile
     damage:
       types:

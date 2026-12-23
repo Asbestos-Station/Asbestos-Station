@@ -311,11 +311,11 @@
   name: emotional support parrot cage
   description: A cage containing a single emotional support parrot.
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-    - id: MobParrotGhost
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: MobParrotGhost
 
 - type: entity
   id: CrateEmotionalSupportMouse

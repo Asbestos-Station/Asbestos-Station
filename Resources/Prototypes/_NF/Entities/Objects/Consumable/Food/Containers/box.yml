@@ -10,19 +10,18 @@
   - type: Item
     sprite: _NF/Objects/Storage/Happyhonk/mccargo.rsi
     heldPrefix: box
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-    - id: MysteryFigureBox
-      orGroup: GiftPool
-      prob: 0.80
-    - id: ClothingHeadHatMcCrown
-      orGroup: GiftPool
-      prob: 0.15
-    - id: SpaceBladeMc
-      orGroup: GiftPool
-      prob: 0.05
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - !type:GroupSelector
+          children:
+          - id: MysteryFigureBox
+            weight: 0.8
+          - id: ClothingHeadHatMcCrown
+            weight: 0.15
+          - id: SpaceBladeMc
+            weight: 0.05
   - type: StaticPrice
     price: 3 # Asbestos
 
@@ -31,191 +30,143 @@
   parent: HappyHonkMcCargo
   categories: [ HideSpawnMenu ]
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-    # Burger
-    - id: FoodBurgerPlain
-      orGroup: BurgerPool
-      prob: 0.40
-    - id: FoodBurgerMcrib
-      orGroup: BurgerPool
-      prob: 0.10
-    - id: FoodBurgerBacon
-      orGroup: BurgerPool
-      prob: 0.10
-    - id: FoodBurgerCheese
-      orGroup: BurgerPool
-      prob: 0.10
-    - id: FoodBurgerMcguffin
-      orGroup: BurgerPool
-      prob: 0.10
-    - id: FoodBurgerDuck
-      orGroup: BurgerPool
-      prob: 0.10
-    - id: FoodBurgerChicken
-      orGroup: BurgerPool
-      prob: 0.10
-    # Fries
-    - id: FoodMealFries
-      orGroup: FriesPool
-      prob: 0.60
-    - id: FoodMealFriesCheesy
-      orGroup: FriesPool
-      prob: 0.20
-    - id: FoodMealFriesCarrot
-      orGroup: FriesPool
-      prob: 0.15
-    - id: FoodOnionRings
-      orGroup: FriesPool
-      prob: 0.05
-      amount: 2
-    # Drinks
-    - id: DrinkColaCan
-      orGroup: DrinkPool
-      prob: 0.10
-    - id: DrinkGrapeCan
-      orGroup: DrinkPool
-      prob: 0.10
-    - id: DrinkPwrGameCan
-      orGroup: DrinkPool
-      prob: 0.10
-    - id: DrinkEnergyDrinkCan
-      orGroup: DrinkPool
-      prob: 0.10
-    - id: DrinkSpaceMountainWindCan
-      orGroup: DrinkPool
-      prob: 0.10
-    - id: DrinkStarkistCan
-      orGroup: DrinkPool
-      prob: 0.10
-    - id: DrinkSpaceUpCan
-      orGroup: DrinkPool
-      prob: 0.10
-    - id: DrinkLemonLimeCan
-      orGroup: DrinkPool
-      prob: 0.10
-    - id: DrinkDrGibbCan
-      orGroup: DrinkPool
-      prob: 0.10
-    - id: DrinkSolDryCan
-      orGroup: DrinkPool
-      prob: 0.10
-    # Cake
-    - id: FoodCakeLemonSlice
-      orGroup: CakePool
-      prob: 0.10
-    - id: FoodCakeLimeSlice
-      orGroup: CakePool
-      prob: 0.10
-    - id: FoodCakeChocolateSlice
-      orGroup: CakePool
-      prob: 0.10
-    - id: FoodCakeCheeseSlice
-      orGroup: CakePool
-      prob: 0.10
-    - id: FoodCakeOrangeSlice
-      orGroup: CakePool
-      prob: 0.10
-    - id: FoodCakeLemoonSlice
-      orGroup: CakePool
-      prob: 0.10
-    - id: FoodCakeBlueberrySlice
-      orGroup: CakePool
-      prob: 0.10
-    - id: FoodCakeCarrotSlice
-      orGroup: CakePool
-      prob: 0.10
-    - id: FoodCakeBirthdaySlice
-      orGroup: CakePool
-      prob: 0.10
-    - id: FoodCakeAppleSlice
-      orGroup: CakePool
-      prob: 0.10
-    # Frozen
-    - id: FoodFrozenPopsicleOrange
-      orGroup: FrozenPool
-      prob: 0.2
-    - id: FoodFrozenPopsicleJumbo
-      orGroup: FrozenPool
-      prob: 0.2
-    - id: FoodFrozenPopsicleBerry
-      orGroup: FrozenPool
-      prob: 0.2
-    - id: FoodFrozenSandwichStrawberry
-      orGroup: FrozenPool
-      prob: 0.2
-    - id: FoodFrozenSandwich
-      orGroup: FrozenPool
-      prob: 0.2
-    # Gifts
-    - id: MysteryFigureBox
-      orGroup: GiftPool
-      prob: 0.80
-    - id: ClothingHeadHatMcCrown
-      orGroup: GiftPool
-      prob: 0.15
-    - id: SpaceBladeMc
-      orGroup: GiftPool
-      prob: 0.05
-    # Smokes
-    - id: CigPackRed
-      orGroup: SmokesPool
-      prob: 0.20
-    - id: CigPackBlue
-      orGroup: SmokesPool
-      prob: 0.20
-    - id: CigPackBlack
-      orGroup: SmokesPool
-      prob: 0.20
-    - id: CigPackGreen
-      orGroup: SmokesPool
-      prob: 0.20
-    - id: Cigar
-      orGroup: SmokesPool
-      prob: 0.10
-      amount: 2
-    - id: CigarGold
-      orGroup: SmokesPool
-      prob: 0.05
-      amount: 2
-    - id: CigarPlatinum
-      orGroup: SmokesPool
-      prob: 0.03
-      amount: 2
-    - id: CigPackSyndicate
-      orGroup: SmokesPool
-      prob: 0.02
-    # Lighter
-    - id: CheapLighter
-      orGroup: LighterPool
-      prob: 0.40
-    - id: Lighter
-      orGroup: LighterPool
-      prob: 0.30
-    - id: FlippoLighter
-      orGroup: LighterPool
-      prob: 0.20
-    - id: FlippoEngravedLighter
-      orGroup: LighterPool
-      prob: 0.10
-    # Condiment
-    - id: FoodCondimentPacketBbq
-      orGroup: CondimentPool
-      prob: 0.25
-    - id: FoodCondimentPacketMustard
-      orGroup: CondimentPool
-      prob: 0.25
-    - id: FoodCondimentPacketHotsauce
-      orGroup: CondimentPool
-      prob: 0.25
-    - id: FoodCondimentPacketKetchup
-      orGroup: CondimentPool
-      prob: 0.25
-    # Extra
-#    - id: FoodCondimentPacketPepper
-    - id: FoodCondimentPacketSalt
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - !type:GroupSelector
+          children:
+          - id: FoodBurgerPlain
+            weight: 0.4
+          - id: FoodBurgerMcrib
+            weight: 0.1
+          - id: FoodBurgerBacon
+            weight: 0.1
+          - id: FoodBurgerCheese
+            weight: 0.1
+          - id: FoodBurgerMcguffin
+            weight: 0.1
+          - id: FoodBurgerDuck
+            weight: 0.1
+          - id: FoodBurgerChicken
+            weight: 0.1
+        - !type:GroupSelector
+          children:
+          - id: FoodMealFries
+            weight: 0.6
+          - id: FoodMealFriesCheesy
+            weight: 0.2
+          - id: FoodMealFriesCarrot
+            weight: 0.15
+          - id: FoodOnionRings
+            amount: 2
+            weight: 0.05
+        - !type:GroupSelector
+          children:
+          - id: DrinkColaCan
+            weight: 0.1
+          - id: DrinkGrapeCan
+            weight: 0.1
+          - id: DrinkPwrGameCan
+            weight: 0.1
+          - id: DrinkEnergyDrinkCan
+            weight: 0.1
+          - id: DrinkSpaceMountainWindCan
+            weight: 0.1
+          - id: DrinkStarkistCan
+            weight: 0.1
+          - id: DrinkSpaceUpCan
+            weight: 0.1
+          - id: DrinkLemonLimeCan
+            weight: 0.1
+          - id: DrinkDrGibbCan
+            weight: 0.1
+          - id: DrinkSolDryCan
+            weight: 0.1
+        - !type:GroupSelector
+          children:
+          - id: FoodCakeLemonSlice
+            weight: 0.1
+          - id: FoodCakeLimeSlice
+            weight: 0.1
+          - id: FoodCakeChocolateSlice
+            weight: 0.1
+          - id: FoodCakeCheeseSlice
+            weight: 0.1
+          - id: FoodCakeOrangeSlice
+            weight: 0.1
+          - id: FoodCakeLemoonSlice
+            weight: 0.1
+          - id: FoodCakeBlueberrySlice
+            weight: 0.1
+          - id: FoodCakeCarrotSlice
+            weight: 0.1
+          - id: FoodCakeBirthdaySlice
+            weight: 0.1
+          - id: FoodCakeAppleSlice
+            weight: 0.1
+        - !type:GroupSelector
+          children:
+          - id: FoodFrozenPopsicleOrange
+            weight: 0.2
+          - id: FoodFrozenPopsicleJumbo
+            weight: 0.2
+          - id: FoodFrozenPopsicleBerry
+            weight: 0.2
+          - id: FoodFrozenSandwichStrawberry
+            weight: 0.2
+          - id: FoodFrozenSandwich
+            weight: 0.2
+        - !type:GroupSelector
+          children:
+          - id: MysteryFigureBox
+            weight: 0.8
+          - id: ClothingHeadHatMcCrown
+            weight: 0.15
+          - id: SpaceBladeMc
+            weight: 0.05
+        - !type:GroupSelector
+          children:
+          - id: CigPackRed
+            weight: 0.2
+          - id: CigPackBlue
+            weight: 0.2
+          - id: CigPackBlack
+            weight: 0.2
+          - id: CigPackGreen
+            weight: 0.2
+          - id: Cigar
+            amount: 2
+            weight: 0.1
+          - id: CigarGold
+            amount: 2
+            weight: 0.05
+          - id: CigarPlatinum
+            amount: 2
+            weight: 0.03
+          - id: CigPackSyndicate
+            weight: 0.02
+        - !type:GroupSelector
+          children:
+          - id: CheapLighter
+            weight: 0.4
+          - id: Lighter
+            weight: 0.3
+          - id: FlippoLighter
+            weight: 0.2
+          - id: FlippoEngravedLighter
+            weight: 0.1
+        - !type:GroupSelector
+          children:
+          - id: FoodCondimentPacketBbq
+            weight: 0.25
+          - id: FoodCondimentPacketMustard
+            weight: 0.25
+          - id: FoodCondimentPacketHotsauce
+            weight: 0.25
+          - id: FoodCondimentPacketKetchup
+            weight: 0.25
+        - id: FoodCondimentPacketSalt
 
 - type: entity
   parent: [BaseStorageItem, BaseBagOpenClose]
@@ -370,86 +321,68 @@
   parent: BoxMRE
   categories: [ HideSpawnMenu ]
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents: []
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers: {}
 
 - type: entity
   id: HappyHonkEmpty
   parent: HappyHonk
   categories: [ HideSpawnMenu ]
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents: []
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers: {}
 
 - type: entity
   id: HappyHonkMimeEmpty
   parent: HappyHonkMime
   categories: [ HideSpawnMenu ]
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents: []
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers: {}
 
 - type: entity
   id: HappyHonkNukieEmpty
   parent: HappyHonkNukie
   categories: [ HideSpawnMenu ]
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents: []
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers: {}
 
 - type: entity
   id: HappyHonkCluwneEmpty
   parent: HappyHonkCluwne
   categories: [ HideSpawnMenu ]
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents: []
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers: {}
 
 - type: entity
   id: HappyHonkMcCargoEmpty
   parent: HappyHonkMcCargo
   categories: [ HideSpawnMenu ]
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents: []
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers: {}
 
 - type: entity
   id: FoodBoxNuggetEmpty
   parent: FoodBoxNugget
   categories: [ HideSpawnMenu ]
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents: []
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers: {}
 
 - type: entity
   id: FoodContainerEggEmpty
   parent: FoodContainerEgg
   categories: [ HideSpawnMenu ]
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents: []
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers: {}
 
 - type: entity
   id: FoodBoxDonutEmpty
   parent: FoodBoxDonut
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents: []
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers: {}

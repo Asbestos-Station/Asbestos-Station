@@ -13,9 +13,9 @@
       map: [ "openLayer" ]
   - type: Item
     sprite: _NF/Objects/Consumable/Smokeables/Cigarettes/Cartons/mccargo.rsi
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-      - id: CigPackMcCargo
-        amount: 5
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: CigPackMcCargo
+          amount: 5

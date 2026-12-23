@@ -16,23 +16,23 @@
     - state: folder-colormap
       color: "#1f6626ff"
     - state: folder-base
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-    - id: PaperWrittenFrontierEmployment
-    - id: PaperWrittenFrontierEmployeePayHistory
-    - id: PaperWrittenFrontierFundRequisition
-    - id: PaperWrittenFrontierShuttleTitleChange
-    - id: PaperWrittenFrontierAuthorization
-    - id: PaperWrittenFrontierShuttleDerelict
-    - id: PaperWrittenFrontierContrabandAmnesty
-    - id: PaperWrittenFrontierContrabandTurnover
-    - id: PaperWrittenFrontierContrabandPermit
-    - id: Paper
-      prob: 0.5
-    - id: Paper
-      prob: 0.5
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: PaperWrittenFrontierEmployment
+        - id: PaperWrittenFrontierEmployeePayHistory
+        - id: PaperWrittenFrontierFundRequisition
+        - id: PaperWrittenFrontierShuttleTitleChange
+        - id: PaperWrittenFrontierAuthorization
+        - id: PaperWrittenFrontierShuttleDerelict
+        - id: PaperWrittenFrontierContrabandAmnesty
+        - id: PaperWrittenFrontierContrabandTurnover
+        - id: PaperWrittenFrontierContrabandPermit
+        - id: Paper
+          prob: 0.5
+        - id: Paper
+          prob: 0.5
 
 # Forms
 - type: entity # Based on form made by Willzile1 (Jon-Gah)

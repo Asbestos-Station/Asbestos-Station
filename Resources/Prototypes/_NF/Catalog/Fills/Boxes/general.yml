@@ -132,12 +132,12 @@
   parent: BoxEncryptionKeySecurity
   id: BoxEncryptionKeyNfsd
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-      - id: EncryptionKeyNfsd
-        amount: 4
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: EncryptionKeyNfsd
+          amount: 4
 
 - type: entity
   name: exterior lighttube box
@@ -203,26 +203,26 @@
   id: BoxColoredLightbulb
   description: This box is shaped on the inside so that only light tubes and bulbs fit. It's full of neat colored light bulbs!
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-      - id: LightBulbCrystalCyan
-        amount: 2
-      - id: LightBulbCrystalBlue
-        amount: 2
-      - id: LightBulbCrystalPink
-        amount: 2
-      - id: LightBulbCrystalOrange
-        amount: 2
-      - id: LightBulbCrystalRed
-        amount: 2
-      - id: LightBulbCrystalGreen
-        amount: 2
-      - id: LightBulbCrystalYellow
-        amount: 2
-      - id: LightBulbCrystalBlack
-        amount: 2
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: LightBulbCrystalCyan
+          amount: 2
+        - id: LightBulbCrystalBlue
+          amount: 2
+        - id: LightBulbCrystalPink
+          amount: 2
+        - id: LightBulbCrystalOrange
+          amount: 2
+        - id: LightBulbCrystalRed
+          amount: 2
+        - id: LightBulbCrystalGreen
+          amount: 2
+        - id: LightBulbCrystalYellow
+          amount: 2
+        - id: LightBulbCrystalBlack
+          amount: 2
   - type: Sprite
     layers:
       - state: box
@@ -350,28 +350,28 @@
   description: This box is shaped on the inside so that only light tubes and bulbs fit. It is full of red and green lights. Festive!
   name: navigation lightbulb box
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-    - id: LightBulbCrystalRed
-      amount: 6
-    - id: LightBulbCrystalGreen
-      amount: 6
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: LightBulbCrystalRed
+          amount: 6
+        - id: LightBulbCrystalGreen
+          amount: 6
 
 - type: entity
   parent: BoxLightbulb
   id: BoxColoredCoolbulb
   description: This box is shaped on the inside so that only light tubes and bulbs fit. It is full of blue and cyan lights. Chill!
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-    - id: LightBulbCrystalBlue
-      amount: 6
-    - id: LightBulbCrystalCyan
-      amount: 6
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: LightBulbCrystalBlue
+          amount: 6
+        - id: LightBulbCrystalCyan
+          amount: 6
 
 - type: entity
   parent: BoxLightbulb
@@ -379,14 +379,14 @@
   description: This box is shaped on the inside so that only light tubes and bulbs fit. It is full of orange and yellow lights. Caution!
   name: construction lightbulb box
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-    - id: LightBulbCrystalOrange
-      amount: 6
-    - id: LightBulbCrystalYellow
-      amount: 6
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: LightBulbCrystalOrange
+          amount: 6
+        - id: LightBulbCrystalYellow
+          amount: 6
 
 - type: entity
   parent: BoxLightbulb
@@ -394,14 +394,14 @@
   description: This box is shaped on the inside so that only light tubes and bulbs fit. It is full of black and pink lights. Groovy!
   name: party lightbulb box
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-    - id: LightBulbCrystalBlack
-      amount: 6
-    - id: LightBulbCrystalPink
-      amount: 6
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: LightBulbCrystalBlack
+          amount: 6
+        - id: LightBulbCrystalPink
+          amount: 6
 
 - type: entity
   name: pirate shipyard RCD box

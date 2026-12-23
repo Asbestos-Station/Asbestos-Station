@@ -1,25 +1,31 @@
 - type: body
   id: Goblin
   name: "goblin"
-  root: torso
+  root: chest
   slots:
     head:
       part: HeadGoblin
       connections:
-      - torso
+      - chest
       organs:
         brain: OrganGoblinBrain
         eyes: OrganGoblinEyes
-    torso:
+    chest: # Asbestos: chest and groin, as Shitmed expects
       part: TorsoGoblin
       connections:
+      - groin
       - right arm
       - left arm
-      - right leg
-      - left leg
+      - head
       organs:
         heart: OrganGoblinHeart
         lungs: OrganGoblinLungs
+    groin:
+      part: GroinGoblin
+      connections:
+      - right leg
+      - left leg
+      organs:
         stomach: OrganGoblinStomach
         liver: OrganGoblinLiver
         kidneys: OrganGoblinKidneys

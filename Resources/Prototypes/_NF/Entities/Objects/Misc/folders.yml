@@ -23,20 +23,20 @@
     layers:
     - state: folder-pal-green
     - state: folder-base
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-      - id: Paper
-        prob: 0.5
-      - id: PaperOffice
-        prob: 0.4
-      - id: Paper
-        prob: 0.3
-      - id: PaperOffice
-        prob: 0.2
-      - id: Paper
-        prob: 0.2
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: Paper
+          prob: 0.5
+        - id: PaperOffice
+          prob: 0.4
+        - id: Paper
+          prob: 0.3
+        - id: PaperOffice
+          prob: 0.2
+        - id: Paper
+          prob: 0.2
 
 - type: entity
   id: BoxFolderPalBrown
@@ -50,40 +50,40 @@
     layers:
     - state: folder-pal-brown
     - state: folder-base
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-      - id: Paper
-        prob: 0.5
-      - id: PaperOffice
-        prob: 0.4
-      - id: Paper
-        prob: 0.3
-      - id: PaperOffice
-        prob: 0.2
-      - id: Paper
-        prob: 0.2
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: Paper
+          prob: 0.5
+        - id: PaperOffice
+          prob: 0.4
+        - id: Paper
+          prob: 0.3
+        - id: PaperOffice
+          prob: 0.2
+        - id: Paper
+          prob: 0.2
 
 - type: entity
   id: BoxFolderMixedPapers
   parent: BoxFolderGrey
   suffix: Mixed Papers, Filled
   components:
-  - type: EntityTableContainerFill
-    containers: {} # Asbestos: don't add the parent's stock
-  - type: StorageFill
-    contents:
-    - id: Paper
-    - id: PaperOffice
-    - id: NFBusinessCardBlank
-    - id: PaperCaptainsThoughts
-    - id: PaperColoredRed
-    - id: PaperColoredOrange
-    - id: PaperColoredYellow
-    - id: PaperColoredGreen
-    - id: PaperColoredBlue
-    - id: PaperColoredPurple
+  - type: EntityTableContainerFill # Asbestos: was StorageFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: Paper
+        - id: PaperOffice
+        - id: NFBusinessCardBlank
+        - id: PaperCaptainsThoughts
+        - id: PaperColoredRed
+        - id: PaperColoredOrange
+        - id: PaperColoredYellow
+        - id: PaperColoredGreen
+        - id: PaperColoredBlue
+        - id: PaperColoredPurple
 
 - type: entity
   id: BoxFolderMedicalDoctorEmpty

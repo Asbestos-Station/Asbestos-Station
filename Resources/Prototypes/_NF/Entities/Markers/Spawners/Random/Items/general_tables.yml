@@ -399,7 +399,7 @@
     - id: CrateVendingMachineRestockAutoTuneVendFilled
     - id: CrateVendingMachineRestockPottedPlantVendFilled
     - id: CrateVendingMachineRestockPrideFilled
-    - id: CrateVendingMachineRestockSalvageEquipmentFilled
+    # - id: CrateVendingMachineRestockSalvageEquipmentFilled # Asbestos: salvage vendor has no restock here
     - id: CrateVendingMachineRestockSecTechFilled
 
 # region Barrels
@@ -891,7 +891,7 @@
     - id: VendingMachineRestockGames
     - id: VendingMachineRestockMedical
     - id: VendingMachineRestockNutriMax
-    - id: VendingMachineRestockSalvageEquipment
+    # - id: VendingMachineRestockSalvageEquipment # Asbestos: abstract here, salvage vendor has no restock
     - id: VendingMachineRestockSmokes
     - id: VendingMachineRestockSeeds
     - id: VendingMachineRestockTankDispenser

@@ -2,6 +2,7 @@
 
 using System.Linq;
 using Content.Client.LateJoin;
+using Content.Client._NF.CryoSleep; // Frontier
 using Robust.Client.UserInterface.CustomControls;
 using Robust.Shared.ContentPack;
 using Robust.Shared.IoC;
@@ -16,6 +17,7 @@ public sealed class UiControlTest
     private Type[] _ignored = new Type[]
     {
         typeof(LateJoinGui),
+        typeof(CryosleepWakeupWindow), // Frontier: FIXME - refactor this window into EUI(?) pattern, this thing subscribes to events
     };
 
     /// <summary>

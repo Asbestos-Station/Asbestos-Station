@@ -161,6 +161,8 @@
   name: conjured soaplet
   categories: [ HideSpawnMenu ]
   components:
+  - type: SolutionContainerVisuals # Asbestos: no fill layer on these
+    maxFillLevels: 0
   - type: Sprite
     layers:
     - state: soaplet
@@ -205,6 +207,8 @@
   name: soap
   categories: [ HideSpawnMenu ]
   components:
+  - type: SolutionContainerVisuals # Asbestos: no fill layer on these
+    maxFillLevels: 0
   - type: Sprite
     sprite: _NF/Objects/Specific/Wizard/conjuredsoap.rsi
     layers:
@@ -263,6 +267,8 @@
   #- ConjuredObject10
   categories: [ HideSpawnMenu ]
   components:
+  - type: SolutionContainerVisuals # Asbestos: no fill layer on these
+    maxFillLevels: 0
   - type: Sprite
     sprite: _NF/Objects/Specific/Wizard/conjuredsoap.rsi
     layers:
