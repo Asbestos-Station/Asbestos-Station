@@ -29,3 +29,19 @@ Entries:
       message: Ship generators burn their fuel and can be refueled with sheets again
   id: 4
   time: '2026-12-23T20:15:23.0000000+00:00'
+- author: Meowlan
+  changes:
+    - type: Fix
+      message: >-
+        Pilot EVA suits and other Frontier suits and hoods have their helmet
+        toggle again
+    - type: Add
+      message: Your PDA shows your Marks
+    - type: Add
+      message: >-
+        Commercial vending machines cost Marks, cargo can pay out the takings as
+        spesos
+    - type: Tweak
+      message: Supply and department vending machines in the sector are free now
+  id: 5
+  time: '2026-12-23T21:55:15.0000000+00:00'
