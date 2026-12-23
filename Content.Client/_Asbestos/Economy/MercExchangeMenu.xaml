@@ -1,0 +1,35 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+            xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+            Title="{Loc 'asbestos-exchange-title'}"
+            MinSize="340 300">
+    <BoxContainer Margin="10 4 10 4" Orientation="Vertical" SeparationOverride="4">
+        <BoxContainer Orientation="Horizontal">
+            <Label Text="{Loc 'asbestos-exchange-balance'}" StyleClasses="LabelKeyText" />
+            <Label Name="BalanceLabel" Margin="6 0 0 0" />
+        </BoxContainer>
+        <Label Name="RatesLabel" StyleClasses="LabelSubText" />
+        <Label Name="StatusLabel" StyleClasses="LabelSubText" Visible="False" />
+
+        <controls:HLine Color="#404040" Thickness="1" Margin="0 4" />
+
+        <!-- Spesos -> merc -->
+        <Label Text="{Loc 'asbestos-exchange-buy-header'}" StyleClasses="LabelHeading" />
+        <BoxContainer Orientation="Horizontal">
+            <Label Text="{Loc 'asbestos-exchange-inserted'}" StyleClasses="LabelKeyText" />
+            <Label Name="InsertedLabel" Margin="6 0 0 0" />
+        </BoxContainer>
+        <Label Name="BuyPreviewLabel" StyleClasses="LabelSubText" />
+        <Button Name="BuyButton" Text="{Loc 'asbestos-exchange-buy-button'}" />
+
+        <controls:HLine Color="#404040" Thickness="1" Margin="0 4" />
+
+        <!-- Merc -> spesos -->
+        <Label Text="{Loc 'asbestos-exchange-sell-header'}" StyleClasses="LabelHeading" />
+        <BoxContainer Orientation="Horizontal">
+            <LineEdit Name="SellAmountEdit" HorizontalExpand="True"
+                      PlaceHolder="{Loc 'asbestos-exchange-sell-placeholder'}" />
+            <Button Name="SellButton" Text="{Loc 'asbestos-exchange-sell-button'}" Margin="4 0 0 0" />
+        </BoxContainer>
+        <Label Name="SellPreviewLabel" StyleClasses="LabelSubText" />
+    </BoxContainer>
+</controls:FancyWindow>

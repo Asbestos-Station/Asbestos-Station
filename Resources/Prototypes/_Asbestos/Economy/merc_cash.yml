@@ -1,0 +1,134 @@
+# Merc credits: the sector currency. Deliberately NOT parented to SpaceCash:
+# - no Goob "Cash" component (Goob treats every Cash item as spesos: cargo consoles, slot machines, coin flippers)
+# - no Credit material composition (recycling it would produce speso material)
+# - price 0, so selling it anywhere is worthless; exchange terminals are the only bridge to spesos.
+
+- type: stack
+  id: MercCredit
+  name: stack-merc-credit
+  icon: { sprite: /Textures/Objects/Economy/cash.rsi, state: cash }
+  spawn: MercCash
+
+- type: entity
+  parent: BaseItem
+  id: MercCash
+  name: marks
+  description: Marks, the scrip mercenaries are paid in. Station cargo won't take it; trade it at an exchange terminal.
+  components:
+  - type: MercCash
+  - type: Item
+    shape:
+    - 0,0,1,0
+    storedOffset: 0,-2
+  - type: StaticPrice
+    price: 0
+  - type: Stack
+    stackType: MercCredit
+    count: 1
+    baseLayer: base
+    layerStates:
+    - cash
+    - cash_10
+    - cash_100
+    - cash_500
+    - cash_1000
+    - cash_5000
+    - cash_10000
+    - cash_25000
+    - cash_50000
+    - cash_100000
+    - cash_1000000
+    layerFunction: Threshold
+  - type: StackLayerThreshold
+    thresholds: [10, 100, 500, 1000, 5000, 10000, 25000, 50000, 100000, 1000000]
+  - type: Sprite
+    sprite: Objects/Economy/cash.rsi
+    state: cash
+    color: "#9ad8ff" # placeholder tint until merc cash has its own art
+    layers:
+    - state: cash
+      map: ["base"]
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        density: 30
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.35,-0.2,0.25,0.1"
+        mask:
+        - ItemMask
+  - type: Appearance
+
+- type: entity
+  parent: MercCash
+  id: MercCash100
+  suffix: 100
+  components:
+  - type: Stack
+    count: 100
+
+- type: entity
+  parent: MercCash
+  id: MercCash1000
+  suffix: 1000
+  components:
+  - type: Stack
+    count: 1000
+
+- type: entity
+  parent: MercCash
+  id: MercCash10000
+  suffix: 10000
+  components:
+  - type: Stack
+    count: 10000
+
+- type: entity
+  parent: MercCash
+  id: MercCash10
+  suffix: 10
+  components:
+  - type: Stack
+    count: 10
+
+- type: entity
+  parent: MercCash
+  id: MercCash500
+  suffix: 500
+  components:
+  - type: Stack
+    count: 500
+
+- type: entity
+  parent: MercCash
+  id: MercCash2500
+  suffix: 2500
+  components:
+  - type: Stack
+    count: 2500
+
+- type: entity
+  parent: MercCash
+  id: MercCash5000
+  suffix: 5000
+  components:
+  - type: Stack
+    count: 5000
+
+- type: entity
+  parent: MercCash
+  id: MercCash20000
+  suffix: 20000
+  components:
+  - type: Stack
+    count: 20000
+
+- type: entity
+  parent: MercCash
+  id: MercCash30000
+  suffix: 30000
+  components:
+  - type: Stack
+    count: 30000

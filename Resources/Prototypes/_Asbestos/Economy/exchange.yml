@@ -1,0 +1,62 @@
+# Exchange terminals: spesos <-> merc credits. Rates and caps are server CVars (asbestos.exchange.*).
+
+- type: entity
+  id: MercExchangeTerminalBase
+  parent: BaseComputer
+  abstract: true
+  name: currency exchange terminal
+  description: Trades station spesos for marks and back, minus the house's cut.
+  components:
+  - type: MercExchange
+    spesoSlot:
+      name: asbestos-exchange-slot-name
+      insertSound: /Audio/Machines/scanning.ogg
+      ejectSound: /Audio/Machines/tray_eject.ogg
+      ejectOnBreak: true
+      swap: false
+      whitelist:
+        components:
+        - Cash # Goob spesos; the server additionally checks the stack type
+  - type: ActivatableUI
+    key: enum.MercExchangeUiKey.Key
+    singleUser: true
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.MercExchangeUiKey.Key:
+        type: MercExchangeBoundUserInterface
+  - type: Computer
+    board: Null
+  - type: ItemSlots
+  - type: ContainerContainer
+    containers:
+      board: !type:Container
+      merc-exchange-speso-slot: !type:ContainerSlot
+
+- type: entity
+  parent: [BaseStructureDisableToolUse, BaseStructureIndestructible, MercExchangeTerminalBase]
+  id: MercExchangeTerminal
+  components:
+  - type: Sprite
+    noRot: true
+    sprite: _NF/Structures/Machines/atm/atm.rsi
+    color: "#c9ffb8" # placeholder tint to tell it apart from ATMs
+    layers:
+    - map: ["computerLayerBody"]
+      state: icon
+    - map: ["computerLayerScreen"]
+      state: unshaded
+
+- type: entity
+  suffix: Wallmount
+  parent: [BaseStructureDisableToolUse, BaseStructureIndestructible, BaseStructureComputerWallmount, MercExchangeTerminalBase]
+  id: MercExchangeTerminalWallmount
+  components:
+  - type: Sprite
+    sprite: _NF/Structures/Machines/atm/wall_atm.rsi
+    color: "#c9ffb8"
+    layers:
+    - map: ["computerLayerBody"]
+      state: icon
+    - map: ["computerLayerScreen"]
+      state: unshaded
