@@ -29,6 +29,11 @@ public sealed class VendingInteractionTest : InteractionTest
   id: {VendedItemProtoId}
   name: {VendedItemProtoId}
 
+# Asbestos: public machines charge marks and the test player has no account
+- type: asbestosFreeVending
+  id: InteractionTest
+  machines: [ {VendingMachineProtoId} ]
+
 - type: vendingMachineInventory
   id: InteractionTestVendingInventory
   startingInventory:

@@ -34,7 +34,6 @@ public sealed partial class SectorVendingSystem : EntitySystem
     [Dependency] private StationSystem _station = default!;
     [Dependency] private IComponentFactory _factory = default!;
 
-    private static readonly ProtoId<FreeVendingPrototype> FreeList = "Default";
     private readonly Dictionary<string, bool> _commercial = new();
 
     /// <summary>what an item without any price costs before markup (same as Frontier)</summary>
@@ -65,7 +64,7 @@ public sealed partial class SectorVendingSystem : EntitySystem
             return known;
 
         var locked = proto.TryGetComponent<AccessReaderComponent>(out var reader, _factory) && reader.AccessLists.Count > 0;
-        var free = _proto.Index(FreeList).Machines;
+        var free = _proto.EnumeratePrototypes<FreeVendingPrototype>().SelectMany(l => l.Machines).ToHashSet();
         var supplies = _proto.EnumerateAllParents<EntityPrototype>(proto.ID, includeSelf: true).Any(p => free.Contains(p.id));
         return _commercial[proto.ID] = !locked && !supplies;
     }
