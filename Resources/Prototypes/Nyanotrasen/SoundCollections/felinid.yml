@@ -21,6 +21,21 @@
   - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
   #GOOBSTATION GOIDAEDIT START - Wilhelm is hardcoded for screams only ouurgh
   - /Audio/_Goobstation/Voice/Tajaran/deep_meow.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg # 1
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg # 15
   - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
   - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
   - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
@@ -35,7 +50,188 @@
   - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
   - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
   - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg # 30
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
   - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg # 45
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg # 60
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg # 75
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg # 90
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg # 105
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg # 120
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg # 135
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg # 150
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg # 165
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg # 180
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg # 195
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+  - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg # 210
   #GOOBSTATION GOIDAEDIT END
 
 
