@@ -356,7 +356,7 @@ namespace Content.Server.Administration.Systems
             {
                 // TODO: Ideally, CVar validation during setting should be better integrated
                 Log.Warning("Webhook URL does not appear to be valid. Using anyways...");
-                await GetWebhookData(url); // Frontier - Support for Custom URLS, we still want to see if theres Webhook data available
+                _webhookData = await GetWebhookData(url); // Frontier - Support for Custom URLS, we still want to see if theres Webhook data available
                 return;
             }
 
@@ -367,7 +367,7 @@ namespace Content.Server.Administration.Systems
             }
 
             // Fire and forget
-            await GetWebhookData(url); // Frontier - Support for Custom URLS
+            _webhookData = await GetWebhookData(url); // Frontier - Support for Custom URLS
         }
 
         private async Task<WebhookData?> GetWebhookData(string url)
@@ -540,7 +540,6 @@ namespace Content.Server.Administration.Systems
                 if (!string.IsNullOrEmpty(roleMention))
                 {
                     var message = new StringBuilder();
-                    message.AppendLine($"<@&{roleMention}>");
                     message.AppendLine("Unanswered SOS");
 
                     // Need webhook data to get the correct link for that channel rather than on-call data.
@@ -551,6 +550,7 @@ namespace Content.Server.Administration.Systems
                     }
 
                     payload = GeneratePayload(message.ToString(), existingEmbed.Username, userId, existingEmbed.CharacterName);
+                    payload.Content = $"<@&{roleMention}>";
 
                     var request = await _httpClient.PostAsync($"{_onCallUrl}?wait=true",
                         new StringContent(JsonSerializer.Serialize(payload), Encoding.UTF8, "application/json"));
