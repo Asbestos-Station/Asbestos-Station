@@ -31,6 +31,7 @@ using Content.Shared.Materials;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Stacks;
 using Content.Shared.Shuttles.Components;
+using Content.Shared.Shuttles.Systems;
 using Content.Shared.Station.Components;
 using Content.Shared.Store.Components;
 using Content.Shared.Whitelist;
@@ -240,6 +241,8 @@ public sealed partial class ShipyardSystem
             }
 
             // A save must not remember the dock it was at
+            // (and a leftover drive cooldown would stop the fallback dock below)
+            RemComp<FTLComponent>(ship);
             _docking.UndockDocks(ship);
             if (!TrySerializeShip(ship, out var data))
             {
@@ -315,7 +318,8 @@ public sealed partial class ShipyardSystem
         leave = new List<EntityUid>();
         value = count = 0;
 
-        if (HasComp<FTLComponent>(ship) || !IsDockedTo(ship, stationGrid))
+        // drive cooldown after a jump keeps the ftl comp around for minutes, only actual travel counts
+        if (TryComp<FTLComponent>(ship, out var ftl) && ftl.State != FTLState.Cooldown || !IsDockedTo(ship, stationGrid))
             return Loc.GetString("shipyard-console-sale-not-docked");
 
         if (FoundOrganics(ship, GetEntityQuery<MobStateComponent>(), GetEntityQuery<TransformComponent>()) is { } organic)
