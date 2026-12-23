@@ -1,0 +1,52 @@
+# Components Frontier added to stock entities. Applied in the sector and on
+# player ships only.
+- type: sectorComponents
+  id: Frontier
+  entities:
+    CargoTelepad:
+    - type: NFCargoTelepad
+    DisposalUnit:
+    - type: PotentialDeadDrop
+      hintText: dead-drop-hint-disposals
+    MachineFlatpacker:
+    - type: MaterialStorageMagnetPickup
+      range: 0.30
+    MachineMaterialSilo:
+    - type: MaterialStorageMagnetPickup
+      range: 0.3
+    PortableGeneratorPacman:
+    - type: MaterialStorageMagnetPickup
+      range: 0.30
+      magnetEnabled: true
+    - type: FuelGradeAdapter
+      conversions:
+      - input: Plasma
+        output: FuelGradePlasma
+        rate: 1
+      - input: RawPlasma
+        output: FuelGradePlasma
+        rate: 0.5
+      - input: Skrungle
+        output: FuelGradePlasma
+        rate: 1
+    PortableGeneratorSuperPacman:
+    - type: MaterialStorageMagnetPickup
+      range: 0.30
+      magnetEnabled: true
+    - type: FuelGradeAdapter
+      conversions:
+      - input: Uranium
+        output: FuelGradeUranium
+        rate: 1
+      - input: RawUranium
+        output: FuelGradeUranium
+        rate: 0.5
+      - input: Skrungle
+        output: FuelGradeUranium
+        rate: 0.5
+    SteelBench:
+    - type: PotentialDeadDrop
+      hintText: dead-drop-hint-bench
+    WoodenBench:
+    - type: PotentialDeadDrop
+      hintText: dead-drop-hint-bench

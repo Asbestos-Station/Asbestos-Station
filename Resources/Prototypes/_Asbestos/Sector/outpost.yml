@@ -1,0 +1,37 @@
+# The sector's main outpost: SandwichStation-HL's docking arm, adapted for the sector.
+# Chosen by the asbestos.sector.outpost cvar; set it to Frontier for Frontier's full outpost instead.
+- type: gameMap
+  id: AsbestosOutpost
+  mapName: 'Mercenary Outpost'
+  mapPath: /Maps/_Asbestos/Sector/outpost.yml
+  isGrid: true
+  minPlayers: 0
+  maxPlayers: 100
+  randomRotation: false
+  maxRandomOffset: 0
+  stations:
+    Outpost:
+      stationProto: AsbestosOutpostStation
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Mercenary Outpost'
+        - type: ExtraStationInformation
+          iconPath: /Textures/_NF/Logo/icon/icon-256x256.png
+          stationSubtext: 'frontier-lobby-frontier-subtext'
+          stationDescription: 'frontier-lobby-frontier-description'
+          lobbySortOrder: 1
+        - type: StationJobs
+          availableJobs:
+            Mercenary: [ -1, -1 ]
+
+# Frontier's outpost, plus what its scattered trade stations offered: a market fed by the outpost's sale pallets, and
+# cargo orders for the telepad in its north room.
+- type: entity
+  id: AsbestosOutpostStation
+  parent:
+  - StandardFrontierStation
+  - NFBaseStationCargo
+  - BaseStationCargoMarket
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
