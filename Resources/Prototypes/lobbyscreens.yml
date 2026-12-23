@@ -165,5 +165,6 @@
   artist: aby_doodles
 
 - type: lobbyBackground
-  id: Solbusaur
+  id: Pharmacy
+  name: Solbusaur
   background: /Textures/LobbyScreens/pharmacy.webp
