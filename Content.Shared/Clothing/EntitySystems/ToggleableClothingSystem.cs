@@ -640,9 +640,11 @@ public sealed class ToggleableClothingSystem : EntitySystem
             return;
 
         // Add prototype from ClothingPrototype and Slot field to ClothingPrototypes dictionary
-        if (comp.ClothingPrototype != null && !string.IsNullOrEmpty(comp.Slot) && !comp.ClothingPrototypes.ContainsKey(comp.Slot))
+        // Asbestos: no slot meant head upstream, Frontier's suits and hoods leave it out
+        var legacySlot = string.IsNullOrEmpty(comp.Slot) ? "head" : comp.Slot;
+        if (comp.ClothingPrototype != null && !comp.ClothingPrototypes.ContainsKey(legacySlot))
         {
-            comp.ClothingPrototypes.Add(comp.Slot, comp.ClothingPrototype.Value);
+            comp.ClothingPrototypes.Add(legacySlot, comp.ClothingPrototype.Value);
         }
 
         var xform = Transform(toggleable.Owner);
