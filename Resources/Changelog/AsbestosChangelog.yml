@@ -45,3 +45,9 @@ Entries:
       message: Supply and department vending machines in the sector are free now
   id: 5
   time: '2026-12-23T21:55:15.0000000+00:00'
+- author: BodenPflanze
+  changes:
+    - type: Add
+      message: ahelp will notify Admins on discord
+  id: 6
+  time: '2026-12-23T23:20:59.0000000+00:00'
