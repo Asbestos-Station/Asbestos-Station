@@ -11,11 +11,11 @@
     SurvivalKnife: 1
   # Magazines
     NFSpeedLoaderPistol35Empty: 1
-    NFSpeedLoaderPistol45Empty: 1
+    SpeedLoaderMagnumEmpty: 1
   # Ammo boxes
-    NFAmmunitionBoxPistol35: 2
-    NFAmmunitionBoxPistol45: 2
-    NFAmmunitionBoxRifle20: 2
+    MagazineBoxPistol: 2
+    MagazineBoxMagnum: 2
+    MagazineBoxRifle: 2
   emaggedInventory:
     NFWeaponPistolViper: 1
 
@@ -32,12 +32,12 @@
     SurvivalKnife: 4294967295
   # Magazines
     NFSpeedLoaderPistol35Empty: 4294967295
-    NFSpeedLoaderPistol45Empty: 4294967295
+    SpeedLoaderMagnumEmpty: 4294967295
   # Ammo boxes
-    NFAmmunitionBoxPistol35: 4294967295
-    NFAmmunitionBoxPistol45: 4294967295
-    NFAmmunitionBoxRifle20: 4294967295
-    NFAmmunitionBoxShellShotgunBuckshot: 4294967295
-    NFAmmunitionBoxShellShotgunBeanbag: 4294967295
+    MagazineBoxPistol: 4294967295
+    MagazineBoxMagnum: 4294967295
+    MagazineBoxRifle: 4294967295
+    BoxLethalshot: 4294967295
+    BoxBeanbag: 4294967295
   emaggedInventory:
     NFWeaponPistolViper: 1

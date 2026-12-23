@@ -8,13 +8,13 @@
   components:
   - type: Tag
     tags:
-      - NFMagazineRifle20
+      - MagazineRifle
   - type: BallisticAmmoProvider
     mayTransfer: true
     whitelist:
       tags:
-        - NFCartridgeRifle20
-    proto: NFCartridgeRifle20
+        - CartridgeRifle
+    proto: CartridgeRifle
     capacity: 25
   - type: Sprite
     sprite: _NF/Objects/Weapons/Guns/Ammunition/Magazine/Rifle/rifle20_mag.rsi
@@ -48,8 +48,8 @@
     mayTransfer: true
     whitelist:
       tags:
-        - NFCartridgeRifle20
-    proto: NFCartridgeRifle20
+        - CartridgeRifle
+    proto: CartridgeRifle
     capacity: 60
   - type: Sprite
     sprite: _NF/Objects/Weapons/Guns/Ammunition/Magazine/Rifle/rifle20_drum.rsi
@@ -82,7 +82,7 @@
     tags:
       - NFMagazineBoxRifle20
   - type: BallisticAmmoProvider
-    proto: NFCartridgeRifle20
+    proto: CartridgeRifle
     capacity: 100
   - type: Sprite
     sprite: Objects/Weapons/Guns/Ammunition/Magazine/LightRifle/light_rifle_box.rsi
@@ -99,23 +99,6 @@
       - state: inhand-right
 
 #region .20 magazines
-- type: entity
-  id: NFMagazineRifle20Empty
-  name: magazine (.20 rifle, any)
-  parent: NFBaseMagazineRifle20
-  suffix: empty
-  components:
-  - type: BallisticAmmoProvider
-    proto: null
-
-- type: entity
-  id: NFMagazineRifle20
-  name: magazine (.20 rifle)
-  parent: NFBaseMagazineRifle20
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgeRifle20
-
 - type: entity
   id: NFMagazineRifle20Overpressure
   name: magazine (.20 rifle, overpressure)
@@ -141,84 +124,6 @@
       - state: inhand-right-mag
       - state: inhand-right-stripe
         color: "#ff8d00"
-
-- type: entity
-  id: NFMagazineRifle20Incendiary
-  name: magazine (.20 rifle, incendiary)
-  parent: NFBaseMagazineRifle20
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgeRifle20Incendiary
-  - type: Sprite
-    layers:
-    - state: base
-      map: ["enum.GunVisualLayers.Base"]
-    - state: decal-01
-      color: "#ff0000"
-    - state: mag-6
-      map: ["enum.GunVisualLayers.Mag"]
-  - type: Item
-    inhandVisuals:
-      left:
-      - state: inhand-left-mag
-      - state: inhand-left-stripe
-        color: "#ff0000"
-      right:
-      - state: inhand-right-mag
-      - state: inhand-right-stripe
-        color: "#ff0000"
-
-- type: entity
-  id: NFMagazineRifle20Uranium
-  name: magazine (.20 rifle, uranium)
-  parent: NFBaseMagazineRifle20
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgeRifle20Uranium
-  - type: Sprite
-    layers:
-    - state: base
-      map: ["enum.GunVisualLayers.Base"]
-    - state: decal-01
-      color: "#00ff00"
-    - state: mag-6
-      map: ["enum.GunVisualLayers.Mag"]
-  - type: Item
-    inhandVisuals:
-      left:
-      - state: inhand-left-mag
-      - state: inhand-left-stripe
-        color: "#00ff00"
-      right:
-      - state: inhand-right-mag
-      - state: inhand-right-stripe
-        color: "#00ff00"
-
-- type: entity
-  id: NFMagazineRifle20Practice
-  name: magazine (.20 rifle, practice)
-  parent: NFBaseMagazineRifle20
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgeRifle20Practice
-  - type: Sprite
-    layers:
-    - state: base
-      map: ["enum.GunVisualLayers.Base"]
-    - state: decal-01
-      color: "#dddddd"
-    - state: mag-6
-      map: ["enum.GunVisualLayers.Mag"]
-  - type: Item
-    inhandVisuals:
-      left:
-      - state: inhand-left-mag
-      - state: inhand-left-stripe
-        color: "#dddddd"
-      right:
-      - state: inhand-right-mag
-      - state: inhand-right-stripe
-        color: "#dddddd"
 
 - type: entity
   id: NFMagazineRifle20Rubber # MagazineRifleRubber
@@ -298,7 +203,7 @@
     mayTransfer: true
     whitelist:
       tags:
-        - NFCartridgeRifle20
+        - CartridgeRifle
     capacity: 15
   - type: ContainerContainer
     containers:
@@ -323,7 +228,7 @@
   suffix: full
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgeRifle20
+    proto: CartridgeRifle
   - type: Sprite
     layers:
     - state: base

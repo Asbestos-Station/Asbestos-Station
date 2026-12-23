@@ -58,7 +58,7 @@
       prototypes:
         - SyndicateNavalGearT1Deckhand
     - type: BasicEntityAmmoProvider
-      proto: NFBulletPistol35Uranium
+      proto: BulletPistolUranium
       capacity: 4
       count: 4
     - type: Gun
@@ -75,7 +75,7 @@
   categories: [ HideSpawnMenu ]
   components:
     - type: BasicEntityAmmoProvider
-      proto: NFBulletPistol35Incendiary
+      proto: BulletPistolIncendiary
       capacity: 4
       count: 4
 
@@ -95,7 +95,7 @@
   categories: [ HideSpawnMenu ]
   components:
     - type: BasicEntityAmmoProvider
-      proto: NFBulletPistol35
+      proto: BulletPistol
       capacity: 4
       count: 4
 
@@ -177,7 +177,7 @@
       rechargeSound:
         path: /Audio/_NF/Effects/silence.ogg
     - type: BasicEntityAmmoProvider
-      proto: NFCartridgePistol45Uranium
+      proto: CartridgeMagnumUranium
       capacity: 1
       count: 1
     - type: Gun
@@ -194,7 +194,7 @@
   categories: [ HideSpawnMenu ]
   components:
     - type: BasicEntityAmmoProvider
-      proto: NFBulletPistol45Incendiary
+      proto: BulletMagnumIncendiary
       capacity: 1
       count: 1
 
@@ -214,7 +214,7 @@
   categories: [ HideSpawnMenu ]
   components:
     - type: BasicEntityAmmoProvider
-      proto: NFCartridgePistol45
+      proto: CartridgeMagnum
       capacity: 1
       count: 1
 
@@ -234,7 +234,7 @@
       rechargeSound:
         path: /Audio/_NF/Effects/silence.ogg
     - type: BasicEntityAmmoProvider
-      proto: NFShellShotgunUranium
+      proto: ShellShotgunUranium
       capacity: 1
       count: 1
     - type: Gun
@@ -255,7 +255,7 @@
   categories: [ HideSpawnMenu ]
   components:
     - type: BasicEntityAmmoProvider
-      proto: NFShellShotgunIncendiary
+      proto: ShellShotgunIncendiary
       capacity: 1
       count: 1
 
@@ -275,7 +275,7 @@
   categories: [ HideSpawnMenu ]
   components:
     - type: BasicEntityAmmoProvider
-      proto: NFShellShotgunBeanbag
+      proto: ShellShotgunBeanbag
       capacity: 1
       count: 1
 
@@ -408,7 +408,7 @@
     rechargeSound:
       path: /Audio/_NF/Effects/silence.ogg
   - type: BasicEntityAmmoProvider
-    proto: NFCartridgePistol35Uranium
+    proto: CartridgePistolUranium
     capacity: 7
     count: 7
   - type: Gun
@@ -429,7 +429,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: BasicEntityAmmoProvider
-    proto: NFCartridgePistol35Incendiary
+    proto: CartridgePistolIncendiary
     capacity: 7
     count: 7
 
@@ -449,7 +449,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: BasicEntityAmmoProvider
-    proto: NFCartridgePistol35
+    proto: CartridgePistol
     capacity: 7
     count: 7
 
@@ -477,7 +477,7 @@
     rechargeSound:
       path: /Audio/_NF/Effects/silence.ogg
   - type: BasicEntityAmmoProvider
-    proto: NFGrenadeFrag
+    proto: GrenadeFrag
     capacity: 1
     count: 1
   - type: Gun
@@ -494,7 +494,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: BasicEntityAmmoProvider
-    proto: NFGrenadeBlast
+    proto: GrenadeBlast
     capacity: 1
     count: 1
 
@@ -504,7 +504,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: BasicEntityAmmoProvider
-    proto: NFGrenadeBaton
+    proto: GrenadeBaton
     capacity: 1
     count: 1
 
@@ -514,7 +514,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: BasicEntityAmmoProvider
-    proto: NFGrenadeFlash
+    proto: GrenadeFlash
     capacity: 2
     count: 2
 
@@ -658,7 +658,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: BasicEntityAmmoProvider
-    proto: NFCartridgeRifle25
+    proto: CartridgeCaselessRifle
     capacity: 4
     count: 4
 
@@ -674,7 +674,7 @@
     prototypes:
     - SyndicateNavalCaptainVoidGear
   - type: BasicEntityAmmoProvider
-    proto: NFCartridgePistol45Uranium
+    proto: CartridgeMagnumUranium
     capacity: 1
     count: 1
 
@@ -710,7 +710,7 @@
     prototypes:
     - SyndicateNavalEngineerVoidGear
   - type: BasicEntityAmmoProvider
-    proto: NFShellShotgunUranium
+    proto: ShellShotgunUranium
     capacity: 1
     count: 1
 

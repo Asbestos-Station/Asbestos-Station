@@ -249,7 +249,7 @@
 
 - type: latheRecipe
   id: NFBoxDonkSoftBoxRecipe
-  result: NFBoxDonkSoftBox
+  result: BoxDonkSoftBox
   parent: BasePrize15Recipe
 
 - type: latheRecipe
@@ -261,7 +261,7 @@
 
 - type: latheRecipe
   id: NFBoxCartridgeCapRecipe
-  result: NFBoxCartridgeCap
+  result: BoxCartridgeCap
   parent: BasePrize20Recipe
 
 - type: latheRecipe

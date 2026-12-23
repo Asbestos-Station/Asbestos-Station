@@ -31,12 +31,12 @@
   equipment:
     eyes: ClothingEyesGlassesSunglasses #ClothingEyesGlassesSecurity
     pocket1: NFWeaponPistolUniversalNfsdLessLethal
-    pocket2: NFMagazineHighCapacityPistol35
+    pocket2: MagazinePistolHighCapacity
   storage:
     back:
     - Flash
-    - NFMagazineHighCapacityPistol35
-    - NFMagazineHighCapacityPistol35Rubber
+    - MagazinePistolHighCapacity
+    - MagazinePistolHighCapacityRubber
     - ShipVoucherFrontierGuard
   encryptionKeys:
   - EncryptionKeyService

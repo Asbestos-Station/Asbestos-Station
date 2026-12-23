@@ -7829,7 +7829,7 @@ entities:
     - type: Transform
       pos: 24.276703,21.523607
       parent: 1
-- proto: NFAmmunitionBoxBigRifle20
+- proto: MagazineBoxRifleBig
   entities:
   - uid: 1193
     components:
@@ -7843,14 +7843,14 @@ entities:
     - type: Transform
       pos: -14.634927,25.661112
       parent: 1
-- proto: NFAmmunitionBoxBigRifle60
+- proto: MagazineBoxAntiMaterielBig
   entities:
   - uid: 680
     components:
     - type: Transform
       pos: -14.384927,25.942558
       parent: 1
-- proto: NFAmmunitionBoxPistol45
+- proto: MagazineBoxMagnum
   entities:
   - uid: 651
     components:
@@ -7864,7 +7864,7 @@ entities:
     - type: Transform
       pos: -14.669516,24.640959
       parent: 1
-- proto: NFAmmunitionBoxShellShotgunBeanbag
+- proto: BoxBeanbag
   entities:
   - uid: 2074
     components:
@@ -7888,14 +7888,14 @@ entities:
     - type: Transform
       pos: 2.5104294,-0.96410155
       parent: 1
-- proto: NFBoxDonkSoftBox
+- proto: BoxDonkSoftBox
   entities:
   - uid: 1753
     components:
     - type: Transform
       pos: 22.798862,20.227777
       parent: 1
-- proto: NFCannonBall
+- proto: CannonBall
   entities:
   - uid: 643
     components:
@@ -7952,7 +7952,7 @@ entities:
     - type: Transform
       pos: -3.2973967,11.576771
       parent: 1
-- proto: NFCannonBallGlassshot
+- proto: CannonBallGlassshot
   entities:
   - uid: 604
     components:
@@ -7964,7 +7964,7 @@ entities:
     - type: Transform
       pos: -2.6314654,11.913444
       parent: 1
-- proto: NFCannonBallGrapeshot
+- proto: CannonBallGrapeshot
   entities:
   - uid: 2069
     components:

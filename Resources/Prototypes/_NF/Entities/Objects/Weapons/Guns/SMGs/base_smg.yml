@@ -112,15 +112,15 @@
         priority: 2
         whitelist: &mag35Whitelist
           tags:
-            - NFMagazineSubMachineGunPistol35
+            - MagazinePistolSubMachineGun
         whitelistFailPopup: gun-magazine-whitelist-fail
       gun_chamber: &chamber35Standard
         name: Chamber
-        startingItem: NFCartridgePistol35
+        startingItem: CartridgePistol
         priority: 1
         whitelist:
           tags:
-            - NFCartridgePistol35
+            - CartridgePistol
 
 - type: entity
   abstract: true
@@ -143,7 +143,7 @@
         priority: 1
         whitelist:
           tags:
-            - NFCartridgePistol35
+            - CartridgePistol
 
 - type: entity
   abstract: true
@@ -160,7 +160,7 @@
         priority: 2
         whitelist: &mag35TopMountedWhitelist
           tags:
-            - NFMagazineSubMachineGunTopMountedPistol35
+            - MagazinePistolSubMachineGunTopMounted
       gun_chamber: *chamber35Standard
 
 - type: entity

@@ -8,12 +8,12 @@
   components:
   - type: Tag
     tags:
-      - NFMagazinePistol35
+      - MagazinePistol
   - type: BallisticAmmoProvider
     mayTransfer: true
     whitelist:
       tags:
-        - NFCartridgePistol35
+        - CartridgePistol
     capacity: 10
   - type: Sprite
     sprite: _NF/Objects/Weapons/Guns/Ammunition/Magazine/Pistol35/pistol_mag.rsi
@@ -38,12 +38,12 @@
   components:
   - type: Tag
     tags:
-      - NFMagazineHighCapacityPistol35
+      - MagazinePistolHighCapacity
   - type: BallisticAmmoProvider
     mayTransfer: true
     whitelist:
       tags:
-        - NFCartridgePistol35
+        - CartridgePistol
     capacity: 16
   - type: Sprite
     sprite: _NF/Objects/Weapons/Guns/Ammunition/Magazine/Pistol35/pistol_high_capacity_mag.rsi
@@ -68,12 +68,12 @@
   components:
   - type: Tag
     tags:
-      - NFMagazineSubMachineGunPistol35
+      - MagazinePistolSubMachineGun
   - type: BallisticAmmoProvider
     mayTransfer: true
     whitelist:
       tags:
-        - NFCartridgePistol35
+        - CartridgePistol
     capacity: 30
   - type: Sprite
     sprite: _NF/Objects/Weapons/Guns/Ammunition/Magazine/Pistol35/smg_mag.rsi
@@ -98,13 +98,13 @@
   components:
   - type: Tag
     tags:
-      - NFMagazineSubMachineGunTopMountedPistol35
+      - MagazinePistolSubMachineGunTopMounted
   - type: BallisticAmmoProvider
     mayTransfer: true
-    proto: NFBulletPistol35
+    proto: BulletPistol
     whitelist:
       tags:
-      - NFCartridgePistol35
+      - CartridgePistol
     capacity: 30
   - type: Sprite
     sprite: _NF/Objects/Weapons/Guns/Ammunition/Magazine/Pistol35/smg_mag_top_mounted.rsi
@@ -123,22 +123,6 @@
       - state: inhand-right-mag
 
 #region standard mags .35
-- type: entity
-  id: NFMagazinePistol35Empty
-  name: pistol magazine (.35 pistol, any)
-  parent: NFBaseMagazinePistol35
-  components:
-  - type: BallisticAmmoProvider
-    proto: null
-
-- type: entity
-  id: NFMagazinePistol35
-  name: pistol magazine (.35 pistol)
-  parent: NFBaseMagazinePistol35
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35
-
 - type: entity
   id: NFMagazinePistol35Overpressure
   name: pistol magazine (.35 pistol, overpressure)
@@ -165,85 +149,6 @@
       - state: inhand-right-stripe
         color: "#ff8d00"
 
-- type: entity
-  id: NFMagazinePistol35Incendiary
-  name: pistol magazine (.35 pistol, incendiary)
-  parent: NFBaseMagazinePistol35
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35Incendiary
-  - type: Sprite
-    layers:
-    - state: base
-      map: ["enum.GunVisualLayers.Base"]
-    - state: decal-01
-      color: "#ff0000"
-    - state: mag-1
-      map: ["enum.GunVisualLayers.Mag"]
-  - type: Item
-    inhandVisuals:
-      left:
-      - state: inhand-left-mag
-      - state: inhand-left-stripe
-        color: "#ff0000"
-      right:
-      - state: inhand-right-mag
-      - state: inhand-right-stripe
-        color: "#ff0000"
-
-- type: entity
-  id: NFMagazinePistol35Uranium
-  name: pistol magazine (.35 pistol, uranium)
-  parent: NFBaseMagazinePistol35
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35Uranium
-  - type: Sprite
-    layers:
-    - state: base
-      map: ["enum.GunVisualLayers.Base"]
-    - state: decal-01
-      color: "#00ff00"
-    - state: mag-1
-      map: ["enum.GunVisualLayers.Mag"]
-  - type: Item
-    inhandVisuals:
-      left:
-      - state: inhand-left-mag
-      - state: inhand-left-stripe
-        color: "#00ff00"
-      right:
-      - state: inhand-right-mag
-      - state: inhand-right-stripe
-        color: "#00ff00"
-
-- type: entity
-  id: NFMagazinePistol35Practice
-  name: pistol magazine (.35 pistol, practice)
-  parent: NFBaseMagazinePistol35
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35Practice
-  - type: Sprite
-    layers:
-    - state: base
-      map: ["enum.GunVisualLayers.Base"]
-    - state: decal-01
-      color: "#dddddd"
-    - state: mag-1
-      map: ["enum.GunVisualLayers.Mag"]
-  - type: Item
-    inhandVisuals:
-      left:
-      - state: inhand-left-mag
-      - state: inhand-left-stripe
-        color: "#dddddd"
-      right:
-      - state: inhand-right-mag
-      - state: inhand-right-stripe
-        color: "#dddddd"
-
-# Frontier
 - type: entity
   id: NFMagazinePistol35Emp
   name: pistol magazine (.35 pistol, EMP)
@@ -299,22 +204,6 @@
 # WizDen
 #region highcap mags .35
 - type: entity
-  id: NFMagazineHighCapacityPistol35Empty
-  name: high capacity pistol magazine (.35 pistol, any)
-  parent: NFBaseMagazineHighCapacityPistol35
-  components:
-  - type: BallisticAmmoProvider
-    proto: null
-
-- type: entity
-  id: NFMagazineHighCapacityPistol35
-  name: high capacity pistol magazine (.35 pistol)
-  parent: NFBaseMagazineHighCapacityPistol35
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35
-
-- type: entity
   id: NFMagazineHighCapacityPistol35Overpressure
   name: high capacity pistol magazine (.35 pistol, overpressure)
   parent: NFBaseMagazineHighCapacityPistol35
@@ -346,7 +235,7 @@
   parent: NFBaseMagazineHighCapacityPistol35
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35Incendiary
+    proto: CartridgePistolIncendiary
   - type: Sprite
     layers:
     - state: base
@@ -372,7 +261,7 @@
   parent: NFBaseMagazineHighCapacityPistol35
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35Uranium
+    proto: CartridgePistolUranium
   - type: Sprite
     layers:
     - state: base
@@ -392,30 +281,6 @@
       - state: inhand-right-stripe
         color: "#00ff00"
 
-- type: entity
-  id: NFMagazineHighCapacityPistol35Practice
-  name: high capacity pistol magazine (.35 pistol, practice)
-  parent: NFBaseMagazineHighCapacityPistol35
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35Practice
-  - type: Sprite
-    layers:
-    - state: base
-      map: ["enum.GunVisualLayers.Base"]
-    - state: decal-01
-    - state: mag-1
-      map: ["enum.GunVisualLayers.Mag"]
-  - type: Item
-    inhandVisuals:
-      left:
-      - state: inhand-left-mag
-      - state: inhand-left-stripe
-      right:
-      - state: inhand-right-mag
-      - state: inhand-right-stripe
-
-# Frontier
 - type: entity
   id: NFMagazineHighCapacityPistol35Emp
   name: high capacity pistol magazine (.35 pistol, EMP)
@@ -443,34 +308,6 @@
         color: "#00ffff"
 
 - type: entity
-  id: NFMagazineHighCapacityPistol35Rubber
-  name: high capacity pistol magazine (.35 pistol, rubber)
-  parent: NFBaseMagazineHighCapacityPistol35
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35Rubber
-  - type: Sprite
-    layers:
-    - state: base
-      map: ["enum.GunVisualLayers.Base"]
-    - state: decal-01
-      color: "#00b0ff"
-    - state: mag-1
-      map: ["enum.GunVisualLayers.Mag"]
-  - type: Item
-    inhandVisuals:
-      left:
-      - state: inhand-left-mag
-      - state: inhand-left-stripe
-        color: "#00b0ff"
-      right:
-      - state: inhand-right-mag
-      - state: inhand-right-stripe
-        color: "#00b0ff"
-
-# WizDen
-#region smg mags .35
-- type: entity
   id: NFMagazineSubMachineGun35Empty
   name: smg magazine (.35 pistol, any)
   parent: NFBaseMagazinePistolSubMachineGun35
@@ -484,7 +321,7 @@
   parent: NFBaseMagazinePistolSubMachineGun35
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35
+    proto: CartridgePistol
 
 - type: entity
   id: NFMagazineSubMachineGun35Overpressure
@@ -518,7 +355,7 @@
   parent: NFBaseMagazinePistolSubMachineGun35
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35Incendiary
+    proto: CartridgePistolIncendiary
   - type: Sprite
     layers:
     - state: base
@@ -544,7 +381,7 @@
   parent: NFBaseMagazinePistolSubMachineGun35
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35Uranium
+    proto: CartridgePistolUranium
   - type: Sprite
     layers:
     - state: base
@@ -570,7 +407,7 @@
   parent: NFBaseMagazinePistolSubMachineGun35
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35Practice
+    proto: CartridgePistolPractice
   - type: Sprite
     layers:
     - state: base
@@ -608,7 +445,7 @@
   parent: NFBaseMagazineSubMachineGunTopMounted35
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35
+    proto: CartridgePistol
   - type: Sprite
     layers:
       - state: base
@@ -650,7 +487,7 @@
   parent: NFBaseMagazineSubMachineGunTopMounted35
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35Incendiary
+    proto: CartridgePistolIncendiary
   - type: Sprite
     layers:
       - state: base
@@ -677,7 +514,7 @@
   parent: NFBaseMagazineSubMachineGunTopMounted35
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35Uranium
+    proto: CartridgePistolUranium
   - type: Sprite
     layers:
       - state: base
@@ -704,7 +541,7 @@
   parent: NFBaseMagazineSubMachineGunTopMounted35
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35Practice
+    proto: CartridgePistolPractice
   - type: Sprite
     layers:
       - state: base

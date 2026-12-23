@@ -6,7 +6,7 @@
   components:
   - type: StorageFill
     contents:
-      - id: NFCannonBall
+      - id: CannonBall
         amount: 6
 
 - type: entity
@@ -28,7 +28,7 @@
   components:
   - type: StorageFill
     contents:
-      - id: NFCannonBallGrapeshot
+      - id: CannonBallGrapeshot
         amount: 6
 
 - type: entity
@@ -39,5 +39,5 @@
   components:
   - type: StorageFill
     contents:
-      - id: NFCannonBallGlassshot
+      - id: CannonBallGlassshot
         amount: 6

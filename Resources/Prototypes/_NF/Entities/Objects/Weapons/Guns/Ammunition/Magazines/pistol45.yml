@@ -8,12 +8,12 @@
   components:
   - type: Tag
     tags:
-      - NFMagazinePistol45
+      - MagazineMagnum
   - type: BallisticAmmoProvider
     mayTransfer: true
     whitelist:
       tags:
-        - NFCartridgePistol45
+        - CartridgeMagnum
     capacity: 8
   - type: Sprite
     sprite: _NF/Objects/Weapons/Guns/Ammunition/Magazine/Pistol35/pistol_mag.rsi
@@ -41,12 +41,12 @@
   components:
   - type: Tag
     tags:
-      - NFMagazineSubMachineGunPistol45
+      - MagazineMagnumSubMachineGun
   - type: BallisticAmmoProvider
     mayTransfer: true
     whitelist:
       tags:
-        - NFCartridgePistol45
+        - CartridgeMagnum
     capacity: 25
   - type: Sprite
     sprite: _NF/Objects/Weapons/Guns/Ammunition/Magazine/Pistol45/smg_mag.rsi
@@ -68,22 +68,6 @@
       - state: inhand-right-mag
 
 #region standard mags .45
-- type: entity
-  id: NFMagazinePistol45Empty
-  name: pistol magazine (.45 pistol, any)
-  parent: NFBaseMagazinePistol45
-  components:
-  - type: BallisticAmmoProvider
-    proto: null
-
-- type: entity
-  id: NFMagazinePistol45
-  name: pistol magazine (.45 pistol)
-  parent: NFBaseMagazinePistol45
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgePistol45
-
 - type: entity
   id: NFMagazinePistol45Overpressure
   name: pistol magazine (.45 pistol, overpressure)
@@ -119,7 +103,7 @@
   parent: NFBaseMagazinePistol45
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgePistol45Incendiary
+    proto: CartridgeMagnumIncendiary
   - type: Sprite
     layers:
     - state: base
@@ -141,61 +125,6 @@
         color: "#666666"
       - state: inhand-right-stripe
         color: "#ff0000"
-
-- type: entity
-  id: NFMagazinePistol45Uranium
-  name: pistol magazine (.45 pistol, uranium)
-  parent: NFBaseMagazinePistol45
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgePistol45Uranium
-  - type: Sprite
-    layers:
-    - state: base
-      color: "#666666"
-      map: ["enum.GunVisualLayers.Base"]
-    - state: decal-01
-      color: "#00ff00"
-    - state: mag-1
-      map: ["enum.GunVisualLayers.Mag"]
-  - type: Item
-    inhandVisuals:
-      left:
-      - state: inhand-left-mag
-        color: "#666666"
-      - state: inhand-left-stripe
-        color: "#00ff00"
-      right:
-      - state: inhand-right-mag
-        color: "#666666"
-      - state: inhand-right-stripe
-        color: "#00ff00"
-
-- type: entity
-  id: NFMagazinePistol45Practice
-  name: pistol magazine (.45 pistol, practice)
-  parent: NFBaseMagazinePistol45
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgePistol45Practice
-  - type: Sprite
-    layers:
-    - state: base
-      color: "#666666"
-      map: ["enum.GunVisualLayers.Base"]
-    - state: decal-01
-    - state: mag-1
-      map: ["enum.GunVisualLayers.Mag"]
-  - type: Item
-    inhandVisuals:
-      left:
-      - state: inhand-left-mag
-        color: "#666666"
-      - state: inhand-left-stripe
-      right:
-      - state: inhand-right-mag
-        color: "#666666"
-      - state: inhand-right-stripe
 
 - type: entity
   id: NFMagazinePistol45Rubber
@@ -242,7 +171,7 @@
   parent: NFBaseMagazinePistolSubMachineGun45
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgePistol45
+    proto: CartridgeMagnum
 
 - type: entity
   id: NFMagazineSubMachineGun45Overpressure

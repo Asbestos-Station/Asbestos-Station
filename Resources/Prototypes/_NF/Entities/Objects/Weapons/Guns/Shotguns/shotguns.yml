@@ -201,7 +201,7 @@
   suffix: Less-lethal
   components:
   - type: BallisticAmmoProvider
-    proto: NFShellShotgunBeanbag
+    proto: ShellShotgunBeanbag
 
 - type: entity
   id: NFWeaponShotgunKammererLessLethal
@@ -209,7 +209,7 @@
   suffix: Less-lethal
   components:
   - type: BallisticAmmoProvider
-    proto: NFShellShotgunBeanbag
+    proto: ShellShotgunBeanbag
 
 - type: entity
   id: NFWeaponShotgunEnforcerLessLethal
@@ -217,4 +217,4 @@
   suffix: Less-lethal
   components:
   - type: BallisticAmmoProvider
-    proto: NFShellShotgunBeanbag
+    proto: ShellShotgunBeanbag

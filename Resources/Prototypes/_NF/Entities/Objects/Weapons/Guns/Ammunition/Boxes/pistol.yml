@@ -8,8 +8,8 @@
   - type: BallisticAmmoProvider
     whitelist:
       tags:
-        - NFCartridgePistol35
-    proto: NFCartridgePistol35
+        - CartridgePistol
+    proto: CartridgePistol
     capacity: 80
   - type: Sprite
     sprite: _NF/Objects/Weapons/Guns/Ammunition/Boxes/pistol.rsi
@@ -23,8 +23,8 @@
   - type: BallisticAmmoProvider
     whitelist:
       tags:
-        - NFCartridgePistol45
-    proto: NFCartridgePistol45
+        - CartridgeMagnum
+    proto: CartridgeMagnum
     capacity: 60
   - type: Sprite
     sprite: _NF/Objects/Weapons/Guns/Ammunition/Boxes/pistol.rsi
@@ -42,8 +42,8 @@
   - type: BallisticAmmoProvider
     whitelist:
       tags:
-      - NFCartridgePistol35
-    proto: NFCartridgePistol35
+      - CartridgePistol
+    proto: CartridgePistol
     capacity: 260
   - type: Sprite
     sprite: _NF/Objects/Weapons/Guns/Ammunition/Boxes/pistol_big.rsi
@@ -61,29 +61,13 @@
   - type: BallisticAmmoProvider
     whitelist:
       tags:
-      - NFCartridgePistol45
-    proto: NFCartridgePistol45
+      - CartridgeMagnum
+    proto: CartridgeMagnum
     capacity: 200
   - type: Sprite
     sprite: _NF/Objects/Weapons/Guns/Ammunition/Boxes/pistol_big.rsi
 
 #region .35 pistol
-- type: entity
-  id: NFAmmunitionBoxPistol35
-  parent: NFBaseAmmunitionBoxPistol35
-  name: ammunition box (.35 pistol)
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35
-  - type: Sprite
-    layers:
-    - state: base
-      map: ["enum.GunVisualLayers.Base"]
-      color: "#3b7b9c"
-    - state: decal-calibre-35
-    - state: mag-1
-      map: ["enum.GunVisualLayers.Mag"]
-
 - type: entity
   id: NFAmmunitionBoxPistol35Overpressure
   parent: NFBaseAmmunitionBoxPistol35
@@ -102,61 +86,6 @@
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
 
-- type: entity
-  id: NFAmmunitionBoxPistol35Practice
-  parent: NFBaseAmmunitionBoxPistol35
-  name: ammunition box (.35 pistol, practice)
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35Practice
-  - type: Sprite
-    layers:
-    - state: base
-      map: ["enum.GunVisualLayers.Base"]
-      color: "#3b7b9c"
-    - state: decal-01
-    - state: decal-calibre-35
-    - state: mag-1
-      map: ["enum.GunVisualLayers.Mag"]
-
-- type: entity
-  id: NFAmmunitionBoxPistol35Incendiary
-  parent: NFBaseAmmunitionBoxPistol35
-  name: ammunition box (.35 pistol, incendiary)
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35Incendiary
-  - type: Sprite
-    layers:
-    - state: base
-      map: ["enum.GunVisualLayers.Base"]
-      color: "#3b7b9c"
-    - state: decal-01
-      color: "#ff0000"
-    - state: decal-calibre-35
-    - state: mag-1
-      map: ["enum.GunVisualLayers.Mag"]
-
-- type: entity
-  id: NFAmmunitionBoxPistol35Uranium
-  parent: NFBaseAmmunitionBoxPistol35
-  name: ammunition box (.35 pistol, uranium)
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35Uranium
-  - type: Sprite
-    layers:
-    - state: base
-      map: ["enum.GunVisualLayers.Base"]
-      color: "#3b7b9c"
-    - state: decal-01
-      color: "#00ff00"
-    - state: decal-calibre-35
-    - state: mag-1
-      map: ["enum.GunVisualLayers.Mag"]
-
-# Frontier
-# .35 pistol
 - type: entity
   id: NFAmmunitionBoxPistol35Rubber # MagazineBoxPistolRubber
   parent: NFBaseAmmunitionBoxPistol35
@@ -200,7 +129,7 @@
   name: bulk ammunition box (.35 pistol)
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35
+    proto: CartridgePistol
   - type: Sprite
     layers:
     - state: base
@@ -232,7 +161,7 @@
   name: bulk ammunition box (.35 pistol, incendiary)
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35Incendiary
+    proto: CartridgePistolIncendiary
   - type: Sprite
     layers:
     - state: base
@@ -249,7 +178,7 @@
   name: bulk ammunition box (.35 pistol, uranium)
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35Uranium
+    proto: CartridgePistolUranium
   - type: Sprite
     layers:
     - state: base
@@ -266,7 +195,7 @@
   name: bulk ammunition box (.35 pistol, practice)
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgePistol35Practice
+    proto: CartridgePistolPractice
   - type: Sprite
     layers:
     - state: base
@@ -297,22 +226,6 @@
 # WizDen
 #region .45 pistol
 - type: entity
-  id: NFAmmunitionBoxPistol45
-  parent: NFBaseAmmunitionBoxPistol45
-  name: ammunition box (.45 pistol)
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgePistol45
-  - type: Sprite
-    layers:
-    - state: base
-      map: ["enum.GunVisualLayers.Base"]
-      color: "#7d3c40"
-    - state: decal-calibre-45
-    - state: mag-1
-      map: ["enum.GunVisualLayers.Mag"]
-
-- type: entity
   id: NFAmmunitionBoxPistol45Overpressure
   parent: NFBaseAmmunitionBoxPistol45
   name: ammunition box (.45 pistol, overpressure)
@@ -330,61 +243,6 @@
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
 
-- type: entity
-  id: NFAmmunitionBoxPistol45Practice
-  parent: NFBaseAmmunitionBoxPistol45
-  name: ammunition box (.45 pistol, practice)
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgePistol45Practice
-  - type: Sprite
-    layers:
-    - state: base
-      map: ["enum.GunVisualLayers.Base"]
-      color: "#7d3c40"
-    - state: decal-01
-    - state: decal-calibre-45
-    - state: mag-1
-      map: ["enum.GunVisualLayers.Mag"]
-
-- type: entity
-  id: NFAmmunitionBoxPistol45Incendiary
-  parent: NFBaseAmmunitionBoxPistol45
-  name: ammunition box (.45 pistol, incendiary)
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgePistol45Incendiary
-  - type: Sprite
-    layers:
-    - state: base
-      map: ["enum.GunVisualLayers.Base"]
-      color: "#7d3c40"
-    - state: decal-01
-      color: "#ff0000"
-    - state: decal-calibre-45
-    - state: mag-1
-      map: ["enum.GunVisualLayers.Mag"]
-
-- type: entity
-  id: NFAmmunitionBoxPistol45Uranium
-  parent: NFBaseAmmunitionBoxPistol45
-  name: ammunition box (.45 pistol, uranium)
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgePistol45Uranium
-  - type: Sprite
-    layers:
-    - state: base
-      map: ["enum.GunVisualLayers.Base"]
-      color: "#7d3c40"
-    - state: decal-01
-      color: "#00ff00"
-    - state: decal-calibre-45
-    - state: mag-1
-      map: ["enum.GunVisualLayers.Mag"]
-
-# Frontier
-# .45 pistol
 - type: entity
   id: NFAmmunitionBoxPistol45Rubber # MagazineBoxPistolRubber
   parent: NFBaseAmmunitionBoxPistol45
@@ -428,7 +286,7 @@
   name: bulk ammunition box (.45 pistol)
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgePistol45
+    proto: CartridgeMagnum
   - type: Sprite
     layers:
     - state: base
@@ -460,7 +318,7 @@
   name: bulk ammunition box (.45 pistol, incendiary)
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgePistol45Incendiary
+    proto: CartridgeMagnumIncendiary
   - type: Sprite
     layers:
     - state: base
@@ -477,7 +335,7 @@
   name: bulk ammunition box (.45 pistol, uranium)
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgePistol45Uranium
+    proto: CartridgeMagnumUranium
   - type: Sprite
     layers:
     - state: base
@@ -494,7 +352,7 @@
   name: bulk ammunition box (.45 pistol, practice)
   components:
   - type: BallisticAmmoProvider
-    proto: NFCartridgePistol45Practice
+    proto: CartridgeMagnumPractice
   - type: Sprite
     layers:
     - state: base

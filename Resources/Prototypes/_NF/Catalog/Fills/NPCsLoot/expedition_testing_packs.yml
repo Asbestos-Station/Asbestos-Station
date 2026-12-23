@@ -50,8 +50,8 @@
       - id: NFMagazineClipRifle20
       - id: NFMagazineClipRifle20
       - id: NFMagazineClipRifle20
-      - id: NFAmmunitionBoxRifle20
-      - id: NFAmmunitionBoxRifle20
+      - id: MagazineBoxRifle
+      - id: MagazineBoxRifle
 
 # region shotgun (starter)
 - type: entity
@@ -63,10 +63,10 @@
     table: !type:AllSelector
       children:
       - id: NFWeaponShotgunSawn
-      - id: NFAmmunitionBoxShellShotgunBuckshot
-      - id: NFAmmunitionBoxShellShotgunBuckshot
-      - id: NFAmmunitionBoxShellShotgunBuckshot
-      - id: NFAmmunitionBoxShellShotgunBuckshot
+      - id: BoxLethalshot
+      - id: BoxLethalshot
+      - id: BoxLethalshot
+      - id: BoxLethalshot
 
 # region smg (starter)
 - type: entity
@@ -78,13 +78,13 @@
     table: !type:AllSelector
       children:
       - id: NFWeaponPistolPollockHighCapacityMag
-      - id: NFMagazineHighCapacityPistol35
-      - id: NFMagazineHighCapacityPistol35
-      - id: NFMagazineHighCapacityPistol35
-      - id: NFMagazineHighCapacityPistol35
-      - id: NFAmmunitionBoxPistol35
-      - id: NFAmmunitionBoxPistol35
-      - id: NFAmmunitionBoxPistol35
+      - id: MagazinePistolHighCapacity
+      - id: MagazinePistolHighCapacity
+      - id: MagazinePistolHighCapacity
+      - id: MagazinePistolHighCapacity
+      - id: MagazineBoxPistol
+      - id: MagazineBoxPistol
+      - id: MagazineBoxPistol
       - id: NFMetalShield
 
 # region sidearms (starter)

@@ -48,7 +48,7 @@
     back:
     - Flash
     - NFMagazineHighCapacityPistol35Overpressure
-    - NFMagazineHighCapacityPistol35Rubber
+    - MagazinePistolHighCapacityRubber
     - BaseSecurityUplinkRadioOfficer
     - ShipVoucherNfsdBailiff
     - RubberStampBailiff

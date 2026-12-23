@@ -543,7 +543,7 @@
     rechargeSound:
       path: /Audio/Weapons/Guns/MagIn/revolver_magin.ogg
   - type: BasicEntityAmmoProvider
-    proto: NFCartridgePistol45Incendiary
+    proto: CartridgeMagnumIncendiary
     capacity: 6
     count: 6
   - type: Gun

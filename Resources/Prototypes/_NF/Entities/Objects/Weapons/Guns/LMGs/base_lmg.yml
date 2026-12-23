@@ -69,11 +69,11 @@
             - NFMagazineBoxRifle20
       gun_chamber:
         name: Chamber
-        startingItem: NFCartridgeRifle20
+        startingItem: CartridgeRifle
         priority: 1
         whitelist:
           tags:
-            - NFCartridgeRifle20
+            - CartridgeRifle
   - type: ContainerContainer
     containers:
       gun_magazine: !type:ContainerSlot

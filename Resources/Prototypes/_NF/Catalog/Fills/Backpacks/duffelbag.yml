@@ -7,7 +7,7 @@
   - type: StorageFill
     contents:
       - id: NFWeaponLauncherChinaLakeEmp
-      - id: NFGrenadeEMP
+      - id: GrenadeEMP
         amount: 8
 
 - type: entity
@@ -80,7 +80,7 @@
   components:
   - type: StorageFill
     contents:
-      - id: NFGrenadeEMP
+      - id: GrenadeEMP
         amount: 4
 
 - type: entity
@@ -91,7 +91,7 @@
   components:
   - type: StorageFill
     contents:
-      - id: NFGrenadeFlash
+      - id: GrenadeFlash
         amount: 4
 
 - type: entity
@@ -128,9 +128,9 @@
         amount: 2
       - id: NFGrenadeTearGas
         amount: 2
-      - id: NFGrenadeFlash
+      - id: GrenadeFlash
         amount: 2
-      - id: NFGrenadeEMP
+      - id: GrenadeEMP
         amount: 2
 
 # Not a duffelbag, but stored with other uplink-related backpacks

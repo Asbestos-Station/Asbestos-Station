@@ -33,7 +33,7 @@
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxPistol35
-  result: NFAmmunitionBoxPistol35
+  result: MagazineBoxPistol
   materials:
     Steel: 1200 # box - free, 80 [bullets] * 15 [Steel per bullet]
 
@@ -47,21 +47,21 @@
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxPistol35Practice
-  result: NFAmmunitionBoxPistol35Practice
+  result: MagazineBoxPistolPractice
   materials:
     Steel: 640 # box - free, 80 [bullets] * 8 [Steel per bullet]
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxPistol35Incendiary
-  result: NFAmmunitionBoxPistol35Incendiary
+  result: MagazineBoxPistolIncendiary
   materials:
     Plastic: 1200 # box - free, 80 [bullets] * 15 [Plastic per bullet]
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxPistol35Uranium
-  result: NFAmmunitionBoxPistol35Uranium
+  result: MagazineBoxPistolUranium
   materials:
     Plastic: 600 # box - free, 80 [bullets] * 7.5 [Plastic per bullet]
     Uranium: 600 # box - free, 80 [bullets] * 7.5 [Uranium per bullet]
@@ -100,7 +100,7 @@
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxPistol45
-  result: NFAmmunitionBoxPistol45
+  result: MagazineBoxMagnum
   materials:
     Steel: 1200 # box - free, 80 [bullets] * 15 [Steel per bullet]
 
@@ -114,21 +114,21 @@
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxPistol45Practice
-  result: NFAmmunitionBoxPistol45Practice
+  result: MagazineBoxMagnumPractice
   materials:
     Steel: 640 # box - free, 80 [bullets] * 8 [Steel per bullet]
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxPistol45Incendiary
-  result: NFAmmunitionBoxPistol45Incendiary
+  result: MagazineBoxMagnumIncendiary
   materials:
     Plastic: 1200 # box - free, 80 [bullets] * 15 [Plastic per bullet]
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxPistol45Uranium
-  result: NFAmmunitionBoxPistol45Uranium
+  result: MagazineBoxMagnumUranium
   materials:
     Plastic: 600 # box - free, 80 [bullets] * 7.5 [Plastic per bullet]
     Uranium: 600 # box - free, 80 [bullets] * 7.5 [Uranium per bullet]
@@ -167,7 +167,7 @@
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxRifle20
-  result: NFAmmunitionBoxRifle20
+  result: MagazineBoxRifle
   materials:
     Steel: 1200 # box - free, 60 [bullets] * 20 [Steel per bullet]
 
@@ -181,21 +181,21 @@
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxRifle20Practice
-  result: NFAmmunitionBoxRifle20Practice
+  result: MagazineBoxRiflePractice
   materials:
     Steel: 600 # box - free, 60 [bullets] * 10 [Steel per bullet]
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxRifle20Incendiary
-  result: NFAmmunitionBoxRifle20Incendiary
+  result: MagazineBoxRifleIncendiary
   materials:
     Plastic: 1200 # box - free, 60 [bullets] * 20 [Plastic per bullet]
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxRifle20Uranium
-  result: NFAmmunitionBoxRifle20Uranium
+  result: MagazineBoxRifleUranium
   materials:
     Plastic: 600 # box - free, 60 [bullets] * 10 [Plastic per bullet]
     Uranium: 600 # box - free, 60 [bullets] * 10 [Uranium per bullet]
@@ -211,7 +211,7 @@
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxBigRifle20
-  result: NFAmmunitionBoxBigRifle20
+  result: MagazineBoxRifleBig
   materials:
     Steel: 4000 # box - free, 200 [bullets] * 20 [Steel per bullet]
 
@@ -256,7 +256,7 @@
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxRifle30
-  result: NFAmmunitionBoxRifle30
+  result: MagazineBoxLightRifle
   materials:
     Steel: 1200 # box - free, 60 [bullets] * 20 [Steel per bullet]
 
@@ -270,21 +270,21 @@
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxRifle30Practice
-  result: NFAmmunitionBoxRifle30Practice
+  result: MagazineBoxLightRiflePractice
   materials:
     Steel: 600 # box - free, 60 [bullets] * 10 [Steel per bullet]
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxRifle30Incendiary
-  result: NFAmmunitionBoxRifle30Incendiary
+  result: MagazineBoxLightRifleIncendiary
   materials:
     Plastic: 1200 # box - free, 60 [bullets] * 20 [Plastic per bullet]
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxRifle30Uranium
-  result: NFAmmunitionBoxRifle30Uranium
+  result: MagazineBoxLightRifleUranium
   materials:
     Plastic: 600 # box - free, 60 [bullets] * 10 [Plastic per bullet]
     Uranium: 600 # box - free, 60 [bullets] * 10 [Uranium per bullet]
@@ -300,7 +300,7 @@
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxBigRifle30
-  result: NFAmmunitionBoxBigRifle30
+  result: MagazineBoxLightRifleBig
   materials:
     Steel: 4000 # box - free, 200 [bullets] * 20 [Steel per bullet]
 
@@ -345,7 +345,7 @@
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxShellShotgunBuckshot
-  result: NFAmmunitionBoxShellShotgunBuckshot
+  result: BoxLethalshot
   materials:
     Steel: 400 # box - free, 20 [bullets] * 20 [Steel per bullet]
 
@@ -359,21 +359,21 @@
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxShellShotgunIncendiary
-  result: NFAmmunitionBoxShellShotgunIncendiary
+  result: BoxShotgunIncendiary
   materials:
     Plastic: 400 # box - free, 20 [bullets] * 20 [Plastic per bullet]
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxShellShotgunPractice
-  result: NFAmmunitionBoxShellShotgunPractice
+  result: BoxShotgunPractice
   materials:
     Steel: 260 # box - free, 20 [bullets] * 13 [Steel per bullet]
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxShellShotgunUranium
-  result: NFAmmunitionBoxShellShotgunUranium
+  result: BoxShotgunUranium
   materials:
     Plastic: 250 # box - free, 20 [bullets] * 12.5 [Plastic per bullet]
     Uranium: 250 # box - free, 20 [bullets] * 12.5 [Uranium per bullet]
@@ -381,14 +381,14 @@
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxShellShotgunSlug
-  result: NFAmmunitionBoxShellShotgunSlug
+  result: BoxShotgunSlug
   materials:
     Steel: 400 # box - free, 20 [bullets] * 20 [Steel per bullet]
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxShellShotgunBeanbag
-  result: NFAmmunitionBoxShellShotgunBeanbag
+  result: BoxBeanbag
   materials:
     Steel: 200 # box - free, 20 [bullets] * 20 [Steel per bullet]
     Plastic: 200 # box - free, 20 [bullets] * 20 [Plastic per bullet]
@@ -396,7 +396,7 @@
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxShellShotgunFlare
-  result: NFAmmunitionBoxShellShotgunFlare
+  result: BoxShotgunFlare
   materials:
     Plastic: 300 # box - free, 20 [bullets] * 20 [Plastic per bullet]
     Steel: 100 # box - free, 20 [bullets] * 20 [Steel per bullet]
@@ -404,7 +404,7 @@
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxShellShotgunTranquilizer
-  result: NFAmmunitionBoxShellShotgunTranquilizer
+  result: BoxShellTranquilizer
   materials:
     Plastic: 300
     Steel: 200
@@ -430,7 +430,7 @@
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFAmmunitionBoxRifle60
-  result: NFAmmunitionBoxRifle60
+  result: MagazineBoxAntiMateriel
   materials:
     Steel: 1800 # box - free, 30 [bullets] * 60 [Steel per bullet]
 
@@ -467,21 +467,21 @@
 - type: latheRecipe
   parent: BaseEmptyMagazineRecipe
   id: NFSpeedLoaderPistol45Empty
-  result: NFSpeedLoaderPistol45Empty
+  result: SpeedLoaderMagnumEmpty
   materials:
     Steel: 20
 
 - type: latheRecipe
   parent: BaseEmptyMagazineRecipe
   id: NFMagazinePistol35Empty
-  result: NFMagazinePistol35Empty
+  result: MagazinePistolEmpty
   materials:
     Steel: 20
 
 - type: latheRecipe
   parent: BaseEmptyMagazineRecipe
   id: NFMagazineHighCapacityPistol35Empty
-  result: NFMagazineHighCapacityPistol35Empty
+  result: MagazinePistolHighCapacityEmpty
   materials:
     Steel: 25
 
@@ -502,21 +502,21 @@
 - type: latheRecipe
   parent: BaseEmptyMagazineRecipe
   id: NFMagazinePistol45Empty
-  result: NFMagazinePistol45Empty
+  result: MagazineMagnumEmpty
   materials:
     Steel: 20
 
 - type: latheRecipe
   parent: BaseEmptyMagazineRecipe
   id: NFMagazineRifle20Empty
-  result: NFMagazineRifle20Empty
+  result: MagazineRifleEmpty
   materials:
     Steel: 30
 
 - type: latheRecipe
   parent: BaseEmptyMagazineRecipe
   id: NFMagazineRifle30Empty
-  result: NFMagazineRifle30Empty
+  result: MagazineLightRifleEmpty
   materials:
     Steel: 30
 
@@ -653,7 +653,7 @@
 # region Grenades
 - type: latheRecipe
   id: NFMagazineGrenadeEmpty # Frontier: add NF prefix
-  result: NFMagazineGrenadeEmpty # Frontier: add NF prefix
+  result: MagazineGrenadeEmpty # Frontier: add NF prefix
   completetime: 3
   materials:
     Steel: 150
@@ -661,7 +661,7 @@
 
 - type: latheRecipe
   id: NFGrenadeEMP # Frontier: add NF prefix
-  result: NFGrenadeEMP # Frontier: add NF prefix
+  result: GrenadeEMP # Frontier: add NF prefix
   completetime: 3
   materials:
     Steel: 150
@@ -670,7 +670,7 @@
 
 - type: latheRecipe
   id: NFGrenadeBlast # Frontier: add NF prefix
-  result: NFGrenadeBlast # Frontier: add NF prefix
+  result: GrenadeBlast # Frontier: add NF prefix
   completetime: 3
   materials:
     Steel: 450
@@ -700,7 +700,7 @@
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: NFGrenadeFlash
-  result: NFGrenadeFlash
+  result: GrenadeFlash
   completetime: 3
   materials:
     Steel: 150

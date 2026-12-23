@@ -8258,7 +8258,7 @@ entities:
     - type: Transform
       pos: 36.410595,16.525368
       parent: 588
-- proto: NFCartridgeRifle20Practice
+- proto: CartridgeRiflePractice
   entities:
   - uid: 1877
     components:
@@ -8285,7 +8285,7 @@ entities:
     - type: Transform
       pos: 50.17911,8.721725
       parent: 588
-- proto: NFCartridgeRifle25Practice
+- proto: CartridgeCaselessRiflePractice
   entities:
   - uid: 1881
     components:

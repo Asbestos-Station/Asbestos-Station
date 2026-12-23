@@ -84,7 +84,7 @@
     - !type:AllSelector
       children:
       - id: WeaponFlareGun
-      - id: NFAmmunitionBoxShellShotgunFlare
+      - id: BoxShotgunFlare
     - id: NFWeaponHoloflareGun
 
 # region Lockers

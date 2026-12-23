@@ -34,7 +34,7 @@
   - type: Clothing
     sprite: Objects/Weapons/Guns/LMGs/l6.rsi
   - type: BatteryAmmoProvider
-    proto: NFCartridgeRifle20
+    proto: CartridgeRifle
     fireCost: 100
   - type: Battery
     maxCharge: 10000

@@ -12,17 +12,3 @@
     price: 2500 # 25k in the vendor for a meme item
 
 # Ignored upstream redefinitions
-- type: entity
-  parent: BoxDonkSoftBox
-  id: NFBoxDonkSoftBox
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFBulletFoam
-
-- type: entity
-  parent: BoxCartridgeCap
-  id: NFBoxCartridgeCap
-  name: cap gun cartridge box
-  components:
-  - type: BallisticAmmoProvider
-    proto: NFCartridgeCap

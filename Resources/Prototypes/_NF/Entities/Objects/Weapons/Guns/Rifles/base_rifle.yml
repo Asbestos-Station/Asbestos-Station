@@ -93,10 +93,10 @@
     examineCaliber: gun-examine-caliber-20
   - type: BallisticAmmoProvider
     capacity: 15
-    proto: NFCartridgeRifle20
+    proto: CartridgeRifle
     whitelist:
       tags:
-      - NFCartridgeRifle20
+      - CartridgeRifle
 
 - type: entity
   abstract: true
@@ -108,10 +108,10 @@
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/rifle2.ogg
   - type: BallisticAmmoProvider
-    proto: NFCartridgeRifle30
+    proto: CartridgeLightRifle
     whitelist:
       tags:
-      - NFCartridgeRifle30
+      - CartridgeLightRifle
 
 - type: entity
   abstract: true
@@ -126,7 +126,7 @@
     soundEmpty:
       path: /Audio/Weapons/Guns/Empty/empty.ogg
   - type: BallisticAmmoProvider
-    proto: NFBulletFoam
+    proto: BulletFoam
     whitelist:
       tags:
       - BulletFoam

@@ -11,16 +11,16 @@
     NFWeaponEnergyRifleCarbinePractice: 4
   # Magazines
   # Ammo boxes
-    NFBoxCartridgeCap: 4
-    NFBoxDonkSoftBox: 4
-    NFAmmunitionBoxPistol35Practice: 10
-    NFAmmunitionBoxPistol45Practice: 10
-    NFAmmunitionBoxRifle20Practice: 8
-    NFAmmunitionBoxRifle25Practice: 10
-    NFAmmunitionBoxRifle30Practice: 5
-    NFAmmunitionBoxShellShotgunPractice: 8
+    BoxCartridgeCap: 4
+    BoxDonkSoftBox: 4
+    MagazineBoxPistolPractice: 10
+    MagazineBoxMagnumPractice: 10
+    MagazineBoxRiflePractice: 8
+    MagazineBoxCaselessRiflePractice: 10
+    MagazineBoxLightRiflePractice: 5
+    BoxShotgunPractice: 8
   contrabandInventory:
-    NFSpeedLoaderPistol35Practice: 3
-    NFSpeedLoaderPistol45Practice: 3
+    SpeedLoaderPistolPractice: 3
+    SpeedLoaderMagnumPractice: 3
   emaggedInventory:
     ThrowingKnife: 1

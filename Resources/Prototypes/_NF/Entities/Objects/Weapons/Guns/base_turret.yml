@@ -115,7 +115,7 @@
       - FullAuto
     soundGunshot: /Audio/Weapons/Guns/Gunshots/gun_sentry.ogg
   - type: BallisticAmmoProvider
-    proto: NFCartridgeRifle25
+    proto: CartridgeCaselessRifle
     capacity: 500
 
 - type: entity # Magazine fed turret
@@ -143,7 +143,7 @@
         priority: 1
         whitelist:
           tags:
-          - NFMagazineSubMachineGunPistol35
+          - MagazinePistolSubMachineGun
   - type: ContainerContainer
     containers:
       gun_magazine: !type:ContainerSlot
