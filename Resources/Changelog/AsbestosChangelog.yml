@@ -19,3 +19,13 @@ Entries:
       message: Ships can be stored right after an FTL jump
   id: 3
   time: '2026-12-23T20:13:32.0000000+00:00'
+- author: Meowlan
+  changes:
+    - type: Fix
+      message: >-
+        Frontier ammo no longer duplicates station ammo, all guns of a caliber
+        take the same ammo
+    - type: Fix
+      message: Ship generators burn their fuel and can be refueled with sheets again
+  id: 4
+  time: '2026-12-23T20:15:23.0000000+00:00'
