@@ -1,0 +1,40 @@
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+  # Ariral
+
+  <Box>
+    <GuideEntityEmbed Entity="MobAriralDummy" Caption=""/>
+  </Box>
+
+  The Arirals (ah-ree-ral) are a race of cat-like alien humanoids. Towering over humans, they can at first seem rather intimidating - but the real danger is their natural toxicity; even simple contact with them can be dangerous.
+
+  ## Unique Abilities
+
+  ### Toxic Secretions
+  - Their unarmed melee strikes [color=#ec3a3a]transfer toxic sweat to their target[/color], causing non-Arirals to vomit, hallucinate, and suffer poison damage with sufficient exposure. However, their punches deal [color=#ffa500]less direct blunt damage[/color] than a human's.
+  - Their blood is [color=#ec3a3a]even more toxic[/color] than their sweat, making it dangerous to anyone who ingests or comes into contact with it.
+
+  ## Diet
+
+  - Shares the same diet as humans.
+  - Raw animal proteins will make them sick.
+
+  ## Benefits
+
+  - They take [color=#1e90ff]20% less Blunt damage[/color].
+  - They take [color=#1e90ff]90% less Poison damage[/color], on account of their natural toxins.
+  - They are [color=#1e90ff]immune to their own toxic blood and sweat[/color].
+  - They [color=#ec3a3a]poison[/color] on hug; hugging someone to death might be useful.
+
+  ## Drawbacks
+
+  - They take [color=#ffa500]15% more Slash and Pierce damage[/color].
+  - They take [color=#ffa500]20% more Cold and Radiation damage[/color].
+  - They [color=#ffa500]bleed more easily[/color], losing blood faster while clotting and regenerating blood slower.
+  - They [color=#ffa500]tire faster than humans[/color], having less overall stamina.
+  - They [color=#ec3a3a]poison[/color] on hug; almost any other species except other Arirals probably won't want to hug you.
+  
+</Document>

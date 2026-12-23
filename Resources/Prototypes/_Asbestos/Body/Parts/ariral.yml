@@ -1,0 +1,142 @@
+# SPDX-FileCopyrightText: 2025 AstroDogeDX <48888500+AstroDogeDX@users.noreply.github.com>
+# SPDX-FileCopyrightText: 2025 ShibbyBot <shibby@inucast.com>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  abstract: true
+  parent: [BaseItem, BasePart]
+  id: PartAriralBase
+  name: "ariral body part"
+  components:
+  - type: Icon
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+  - type: BodyPart
+    species: Ariral
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: Fat
+        Quantity: 3
+      - ReagentId: AriralBlood
+        Quantity: 10
+
+- type: entity
+  parent: [ PartAriralBase, BaseChest ]
+  id: TorsoAriral
+  name: "ariral chest"
+  components:
+  - type: Sprite
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: "chest_m"
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: Fat
+        Quantity: 10
+      - ReagentId: AriralBlood
+        Quantity: 20
+
+- type: entity
+  parent: [ PartAriralBase, BaseGroin ]
+  id: GroinAriral
+  name: "ariral groin"
+  components:
+  - type: Sprite
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: "groin_m"
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: Fat
+        Quantity: 10
+      - ReagentId: AriralBlood
+        Quantity: 20
+
+- type: entity
+  parent: [ PartAriralBase, BaseHead ]
+  id: HeadAriral
+  name: "ariral head"
+  components:
+  - type: Sprite
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: "head_m"
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: Fat
+        Quantity: 5
+      - ReagentId: AriralBlood
+        Quantity: 10
+
+- type: entity
+  parent: [ PartAriralBase, BaseLeftArm ]
+  id: LeftArmAriral
+  name: "left ariral arm"
+  components:
+  - type: Sprite
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: "l_arm"
+
+- type: entity
+  parent: [ PartAriralBase, BaseRightArm ]
+  id: RightArmAriral
+  name: "right ariral arm"
+  components:
+  - type: Sprite
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: "r_arm"
+
+- type: entity
+  parent: [ PartAriralBase, BaseLeftHand ]
+  id: LeftHandAriral
+  name: "left ariral hand"
+  components:
+  - type: Sprite
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: "l_hand"
+
+- type: entity
+  parent: [ PartAriralBase, BaseRightHand ]
+  id: RightHandAriral
+  name: "right ariral hand"
+  components:
+  - type: Sprite
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: "r_hand"
+
+- type: entity
+  parent: [ PartAriralBase, BaseLeftLeg ]
+  id: LeftLegAriral
+  name: "left ariral leg"
+  components:
+  - type: Sprite
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: "l_leg"
+
+- type: entity
+  parent: [ PartAriralBase, BaseRightLeg ]
+  id: RightLegAriral
+  name: "right ariral leg"
+  components:
+  - type: Sprite
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: "r_leg"
+
+- type: entity
+  parent: [ PartAriralBase, BaseLeftFoot ]
+  id: LeftFootAriral
+  name: "left ariral foot"
+  components:
+  - type: Sprite
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: "l_foot"
+
+- type: entity
+  parent: [ PartAriralBase, BaseRightFoot ]
+  id: RightFootAriral
+  name: "right ariral foot"
+  components:
+  - type: Sprite
+    sprite: _Asbestos/Mobs/Species/Ariral/parts.rsi
+    state: "r_foot"
