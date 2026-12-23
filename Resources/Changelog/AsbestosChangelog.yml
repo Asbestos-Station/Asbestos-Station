@@ -7,3 +7,9 @@ Entries:
       message: Asbestos has its own changelog now
   id: 1
   time: '2026-12-23T15:24:30.0000000+00:00'
+- author: Meowlan
+  changes:
+    - type: Fix
+      message: Lockers and machines on bought ships no longer need department access
+  id: 2
+  time: '2026-12-23T17:48:57.0000000+00:00'
