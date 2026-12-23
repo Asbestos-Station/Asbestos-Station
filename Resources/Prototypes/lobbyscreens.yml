@@ -119,35 +119,52 @@
 - type: lobbyBackground
   id: Behonker
   background: /Textures/LobbyScreens/behonker.webp
+  name: Behonker
+  artist: InCrah
 
 - type: lobbyBackground
   id: Blueprint
   background: /Textures/LobbyScreens/blueprint.webp
+  name: Blueprint
+  artist: data_redacted
 
 - type: lobbyBackground
   id: JaniShootout
   background: /Textures/LobbyScreens/janishootout.webp
+  name: JaniShootout
+  artist: psychpsyo
 
 - type: lobbyBackground
   id: JustAWeekAway
   background: /Textures/LobbyScreens/justaweekaway.webp
+  name: JustAWeekAway
+  artist: plantyfern
 
 - type: lobbyBackground
   id: SkellyVsTheRev
   background: /Textures/LobbyScreens/skellyvstherev.webp
+  name: SkellyVsTheRev
+  artist: FairlySadPanda
 
 - type: lobbyBackground
   id: SSXIV
   background: /Textures/LobbyScreens/ssxiv.webp
+  name: SSXIV
+  artist: aby_doodles
 
 - type: lobbyBackground
   id: Susstation
   background: /Textures/LobbyScreens/susstation.webp
+  name: Alekshhh
+  artist: aby_doodles
 
 - type: lobbyBackground
   id: Warden
   background: /Textures/LobbyScreens/warden.webp
+  name: Warden
+  artist: aby_doodles
 
 - type: lobbyBackground
   id: Pharmacy
+  name: Solbusaur
   background: /Textures/LobbyScreens/pharmacy.webp
