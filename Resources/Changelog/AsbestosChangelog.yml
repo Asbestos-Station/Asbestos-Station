@@ -13,3 +13,9 @@ Entries:
       message: Lockers and machines on bought ships no longer need department access
   id: 2
   time: '2026-12-23T17:48:57.0000000+00:00'
+- author: Meowlan
+  changes:
+    - type: Fix
+      message: Ships can be stored right after an FTL jump
+  id: 3
+  time: '2026-12-23T20:13:32.0000000+00:00'
