@@ -1,4 +1,4 @@
-# adds the :cl: entries of a merged PR to Resources/Changelog/AsbestosChangelog.yml
+# adds the :cl: entries of a merged PR to Resources/Changelog/AsbestosChangelog.yml and posts them to discord
 # runs from master with master's script; the PR's own code is never checked out
 name: PR Changelogs
 
@@ -23,6 +23,7 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       CHANGELOG_DIR: Resources/Changelog/AsbestosChangelog.yml
       PR_NUMBER: ${{ github.event.number }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.CHANGELOG_DISCORD_WEBHOOK }}
     steps:
       - name: Checkout master
         uses: actions/checkout@v4.2.2
@@ -57,6 +58,7 @@ jobs:
             git commit -m "Automated changelog update (#$PR_NUMBER)"
 
             if git push origin HEAD:master; then
+              (cd Tools/changelog && node discord.js)
               exit 0
             fi
 
