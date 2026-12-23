@@ -1,0 +1,21 @@
+<Document>
+  # HAMMER-CLASS ENGINEERING SHUTTLE
+  <Box>
+    <GuideEntityEmbed Entity="Screwdriver"/>
+    <GuideEntityEmbed Entity="Wrench"/>
+    <GuideEntityEmbed Entity="EngineeringTechFab"/>
+    <GuideEntityEmbed Entity="BannerEngineering"/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="ShuttleMapHammer" Caption=""/>
+  </Box>
+  [color=#a4885c]Ship Size:[/color] Medium
+
+  [color=#a4885c]Recommended Crew:[/color] 1-2
+
+  [color=#a4885c]Power Gen Type:[/color] Uranium
+
+  "A mobile engineering platform for deep-space repairs, upgrades and remodelling."
+
+  [italic]Brought to you by BlueBird Starship Design & Construction.[/italic]
+</Document>

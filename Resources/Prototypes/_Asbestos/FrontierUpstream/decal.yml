@@ -1,0 +1,110 @@
+# Upstream prototypes that Frontier content depends on.
+# Prototypes Frontier defines in its upstream YAML that ported _NF content needs.
+
+- type: decal
+  id: SpaceStationSign10
+  tags: ["station"]
+  sprite:
+    sprite: _Asbestos/FrontierUpstream/Decals/ss14sign.rsi
+    state: ss14sign10
+
+- type: decal
+  id: SpaceStationSign11
+  tags: ["station"]
+  sprite:
+    sprite: _Asbestos/FrontierUpstream/Decals/ss14sign.rsi
+    state: ss14sign11
+
+- type: decal
+  id: SpaceStationSign8
+  tags: ["station"]
+  sprite:
+    sprite: _Asbestos/FrontierUpstream/Decals/ss14sign.rsi
+    state: ss14sign8
+
+- type: decal
+  id: SpaceStationSign9
+  tags: ["station"]
+  sprite:
+    sprite: _Asbestos/FrontierUpstream/Decals/ss14sign.rsi
+    state: ss14sign9
+
+- type: decal
+  id: minitile_diagonal
+  tags: ["station","overlay"]
+  defaultCustomColor: true
+  sprite:
+    sprite: Decals/Overlays/greyscalediagonal.rsi
+    state: minitile_diagonal
+
+- type: decal
+  id: minitile_diagonal180
+  tags: ["station","overlay"]
+  defaultCustomColor: true
+  sprite:
+    sprite: Decals/Overlays/greyscalediagonal.rsi
+    state: minitile_diagonal_180
+
+- type: decal
+  id: minitile_diagonal270
+  tags: ["station","overlay"]
+  defaultCustomColor: true
+  sprite:
+    sprite: Decals/Overlays/greyscalediagonal.rsi
+    state: minitile_diagonal_270
+
+- type: decal
+  id: minitile_diagonal90
+  tags: ["station","overlay"]
+  defaultCustomColor: true
+  sprite:
+    sprite: Decals/Overlays/greyscalediagonal.rsi
+    state: minitile_diagonal_90
+
+- type: decal
+  id: tile_diagonal
+  tags: ["station","overlay"]
+  defaultCustomColor: true
+  sprite:
+    sprite: Decals/Overlays/greyscalediagonal.rsi
+    state: tilediagonal
+
+- type: decal
+  id: tile_diagonal_corner
+  tags: ["station","overlay"]
+  defaultCustomColor: true
+  sprite:
+    sprite: Decals/Overlays/greyscalediagonal.rsi
+    state: tilediagonal_corner
+
+- type: decal
+  id: tile_diagonal_corner_180
+  tags: ["station","overlay"]
+  defaultCustomColor: true
+  sprite:
+    sprite: Decals/Overlays/greyscalediagonal.rsi
+    state: tilediagonal_corner_180
+
+- type: decal
+  id: tile_diagonal_corner_270
+  tags: ["station","overlay"]
+  defaultCustomColor: true
+  sprite:
+    sprite: Decals/Overlays/greyscalediagonal.rsi
+    state: tilediagonal_corner_270
+
+- type: decal
+  id: tile_diagonal_corner_90
+  tags: ["station","overlay"]
+  defaultCustomColor: true
+  sprite:
+    sprite: Decals/Overlays/greyscalediagonal.rsi
+    state: tilediagonal_corner_90
+
+- type: decal
+  id: tile_diagonal_flipped
+  tags: ["station","overlay"]
+  defaultCustomColor: true
+  sprite:
+    sprite: Decals/Overlays/greyscalediagonal.rsi
+    state: tilediagonal_flipped

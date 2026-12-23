@@ -1,0 +1,14 @@
+- type: entity
+  parent: DrinkIceBucket
+  id: DrinkIceBucketEmpty
+  name: ice bucket
+  suffix: Empty
+  description: A special bucket that was specifically designed to hold ice.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 200
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 50

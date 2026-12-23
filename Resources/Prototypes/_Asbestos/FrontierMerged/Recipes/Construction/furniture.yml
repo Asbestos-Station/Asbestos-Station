@@ -1,0 +1,55 @@
+# Frontier's additions to Resources/Prototypes/_NF/Recipes/Construction/furniture.yml
+
+- type: construction
+  id: Mattres
+  graph: bedNF
+  startNode: start
+  targetNode: mattress
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: PsychBed
+  graph: bedNF
+  startNode: start
+  targetNode: PsychBed
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+# Seat
+
+- type: construction
+  id: LockerWoodenGeneric
+  graph: StorageFurnitureGraph
+  startNode: start
+  targetNode: LockerWoodenGenericNode
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+# Decorations (bonfire, fireplace)
+
+- type: construction
+  id: TableFolding
+  graph: TableFoldingGraph
+  startNode: start
+  targetNode: TableFolding
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+# Flags

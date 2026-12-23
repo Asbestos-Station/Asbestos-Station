@@ -1,0 +1,80 @@
+# Upstream prototypes that Frontier content depends on.
+# Prototypes Frontier defines in its upstream YAML that ported _NF content needs.
+
+- type: cloningSettings
+  id: Body
+  components:
+  # general
+  - DetailExaminable
+  - Dna
+  - Fingerprint
+  - NpcFactionMember
+  # traits
+  - BlackAndWhiteOverlay
+  - Clumsy
+  - Hemophilia
+  - ImpairedMobility
+  # - LegsParalyzed (you get healed)
+  - LightweightDrunk
+  - Muted
+  - Narcolepsy
+  - Pacified
+  - PainNumbness
+  - Paracusia
+  - PermanentBlindness
+  - Snoring
+  - Unrevivable
+  # accents
+  - Accentless
+  - BackwardsAccent
+  - BarkAccent
+  - BleatingAccent
+  - DamagedSiliconAccent
+  - FrenchAccent
+  - FrontalLisp
+  - GermanAccent
+  - LizardAccent
+  - MobsterAccent
+  - MonkeyAccent
+  - MothAccent
+  - MumbleAccent
+  - OwOAccent
+  - ParrotAccent
+  - PirateAccent
+  # - ReplacementAccent
+  # Not supported at the moment because AddAccentClothingComponent will make it permanent when cloned.
+  # TODO: AddAccentClothingComponent should use an inventory relay event.
+  # Also ZombieComponent overwrites the old replacement accent, because you can only have one at a time.
+  - RussianAccent
+  - ScrambledAccent
+  - SkeletonAccent
+  - SlurredAccent
+  - SouthernAccent
+  - SpanishAccent
+  - StutteringAccent
+  - GoblinAccent # Frontier
+  - ScandinavianAccent # Frontier
+  - ScottishAccent # Frontier
+  - StreetpunkAccent # Frontier
+  - BankAccount # Frontier
+  - UltraVision # Frontier
+  - DogVision # Frontier
+  - StinkyTrait # Frontier
+  - TallWhitelist # Frontier
+  - ShortWhitelist # Frontier
+  - SizeAttribute # Frontier
+  - NFSalvageMobRestrictions # Frontier
+
+# for job-specific traits etc.
+
+- type: cloningSettings
+  id: Special
+  components:
+  - BibleUser
+  - CommandStaff
+  - MindShield
+  - MimePowers
+  - SpaceNinja
+  - Thieving
+
+# antag roles

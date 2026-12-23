@@ -1,0 +1,4496 @@
+# Upstream prototypes that Frontier content depends on.
+# Prototypes Frontier defines in its upstream YAML that ported _NF content needs.
+
+- type: entity
+  id: ActionObserverShowRadar
+  parent: ActionAGhostShowRadar
+  components:
+  - type: Action
+    checkCanInteract: false
+# End Frontier
+
+- type: entity
+  parent: BaseAction
+  id: ActionToggleTray
+  name: Toggle T-ray
+  description: Toggles T-ray hud on and off.
+  components:
+  - type: InstantAction
+    event: !type:ToggleTrayScannerEvent
+
+- type: entity
+  parent: BaseEntitySpellAction
+  id: ActionVoidApplause
+  name: Void Applause
+  description: Clap your hands and swap places with the target.
+  components:
+  - type: Action
+    useDelay: 15
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Magic/Eldritch/voidblink.ogg
+    icon:
+      sprite: Objects/Magic/Eldritch/eldritch_actions.rsi
+      state: voidblink
+  - type: TargetAction
+    accessMask:
+    - Opaque
+    repeat: false
+    range: 16
+  - type: EntityTargetAction
+    event: !type:VoidApplauseSpellEvent
+      effect: EffectVoidBlink
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: AdvancedRadarConsoleCircuitboard # Frontier
+  name: advanced radar console computer board
+  components:
+  - type: Sprite
+    state: cpu_security
+  - type: ComputerBoard
+    prototype: ComputerAdvancedRadar
+  - type: ComputerTabletopBoard # Frontier
+    prototype: ComputerTabletopAdvancedRadar # Frontier
+  - type: ComputerWallmountBoard # Frontier
+    prototype: ComputerWallmountAdvancedRadar # Frontier
+
+- type: entity
+  name: vial
+  parent: BaseItem
+  id: BaseChemistryEmptyVial
+  description: A small vial.
+  components:
+  - type: Tag
+    tags:
+    - Trash
+    - CentrifugeCompatible
+  - type: PhysicalComposition
+    materialComposition:
+      Glass: 25
+  - type: FitsInDispenser
+    solution: beaker
+  - type: SpaceGarbage
+  - type: Sprite
+    sprite: Objects/Specific/Chemistry/vial.rsi
+    layers:
+      - sprite: _Asbestos/FrontierUpstream/Objects/Specific/Chemistry/vial.rsi
+        state: vial-1
+      - sprite: _Asbestos/FrontierUpstream/Objects/Specific/Chemistry/vial.rsi
+        state: vial-1-1
+        map: ["enum.SolutionContainerLayers.Fill"]
+        visible: false
+  - type: Appearance
+  - type: SolutionContainerVisuals
+    maxFillLevels: 6
+    fillBaseName: vial-1-
+    inHandsMaxFillLevels: 4
+    inHandsFillBaseName: -fill-
+  - type: Edible
+    edible: Drink
+    solution: beaker
+    destroyOnEmpty: false
+    utensil: None
+  - type: SolutionContainerManager
+    solutions:
+      beaker:
+        maxVol: 30
+  - type: MixableSolution
+    solution: beaker
+  - type: RefillableSolution
+    solution: beaker
+  - type: DrainableSolution
+    solution: beaker
+  - type: ExaminableSolution
+    solution: beaker
+    exactVolume: true
+  - type: DrawableSolution
+    solution: beaker
+  - type: SolutionTransfer
+    maxTransferAmount: 30
+    canChangeTransferAmount: true
+  - type: SolutionItemStatus
+    solution: beaker
+  - type: UserInterface
+    interfaces:
+      enum.TransferAmountUiKey.Key:
+        type: TransferAmountBoundUserInterface
+  - type: Item
+    size: Tiny
+    sprite: Objects/Specific/Chemistry/vial.rsi
+    shape:
+    - 0,0,0,0
+  - type: MeleeWeapon
+    soundNoDamage:
+      path: "/Audio/Effects/Fluids/splat.ogg"
+    damage:
+      types:
+        Blunt: 0
+  - type: TrashOnSolutionEmpty
+    solution: beaker
+  - type: StaticPrice
+    price: 10 # Frontier: 100 -> 10
+  - type: DamageOnLand
+    damage:
+      types:
+        Blunt: 5
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Blunt: 2
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 15
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+          params:
+            volume: -4
+      - !type:SpillBehavior { }
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlass:
+            min: 0
+            max: 1
+        transferForensics: true
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Spillable
+    solution: beaker
+  - type: DnaSubstanceTrace
+
+- type: entity
+  abstract: true
+  parent: BaseObjective
+  id: BaseFreeObjective
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: BaseIdChip
+  name: identification chip
+  description: A programmable ID chip that controls cyborg's accesses. Configure it using an ID card computer.
+  components:
+  - type: Sprite
+    sprite: _DV/Objects/Specific/Robotics/id_chip.rsi
+    layers:
+    - state: icon
+    - state: unshaded
+      shader: unshaded
+  - type: Item
+    size: Tiny
+  - type: Access
+    enabled: false # no taking a borgs AA and using it directly
+  - type: IdCard
+    fullName: NanoTrasen Cyborg
+    nameLocId: borg-id-chip-owner-name-job-title-text
+    fullNameLocId: borg-id-chip-owner-full-name-job-title-text
+  - type: NFIDChip # Frontier - swap tag for whitelist comp
+
+# Crew ID Chips
+
+- type: entity
+  parent: BaseItem
+  abstract: true
+  id: BaseMail
+# name: mail-item-name-unaddressed # Frontier
+  components:
+  - type: Item
+#    size: Normal # Frontier
+    storedRotation: -90
+  - type: AccessReader
+  - type: Sprite
+    scale: 0.7, 0.7 # Frontier
+    sprite: Nyanotrasen/Objects/Specific/Mail/mail.rsi
+    layers:
+    - state: icon
+      map: ["enum.MailVisualLayers.Icon"]
+    - state: postmark
+    - state: fragile
+      map: ["enum.MailVisualLayers.FragileStamp"]
+      visible: false
+    - map: ["enum.MailVisualLayers.JobStamp"]
+      scale: 0.8, 0.8 # Frontier 0.5<0.8
+      offset: 0.225, 0.165 # Frontier (0.275, 0.2)<(0.225, 0.165)
+    - state: locked
+      map: ["enum.MailVisualLayers.Lock"]
+    - state: priority
+      map: ["enum.MailVisualLayers.PriorityTape"]
+      visible: false
+      shader: unshaded
+    - state: broken
+      map: ["enum.MailVisualLayers.Breakage"]
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.MailVisuals.IsTrash:
+        enum.MailVisualLayers.Icon:
+          True:
+            state: trash
+          False:
+            state: icon
+      enum.MailVisuals.IsLocked:
+        enum.MailVisualLayers.Lock:
+          True:
+            visible: true
+          False:
+            visible: false
+      enum.MailVisuals.IsFragile:
+        enum.MailVisualLayers.FragileStamp:
+          True:
+            visible: true
+          False:
+            visible: false
+      enum.MailVisuals.IsPriority:
+        enum.MailVisualLayers.PriorityTape:
+          True:
+            visible: true
+          False:
+            visible: false
+      enum.MailVisuals.IsPriorityInactive:
+        enum.MailVisualLayers.PriorityTape:
+          True:
+            shader: shaded
+            state: priority_inactive
+          False:
+            shader: unshaded
+            state: priority
+      enum.MailVisuals.IsBroken:
+        enum.MailVisualLayers.Breakage:
+          True:
+            visible: true
+          False:
+            visible: false
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 5
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Breakage" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 40
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Speech
+  - type: DamageOnLand
+    damage:
+      types:
+        Blunt: 10
+  - type: CargoSellBlacklist # Frontier
+  - type: PirateBountyItem
+    id: Mail
+
+# This empty parcel is allowed to exist and evade the tests for the admin
+# mailto command.
+
+- type: entity
+  name: space koi
+  id: BaseMobKoi
+  parent: BaseMobCarp
+  description: Result of hundreds of years of selective breeding and genetic engineering, a friendly and colourful variant of the common space carp.
+  abstract: true
+  components:
+  - type: HTN
+    rootTask:
+      task: IdleCompound
+  - type: NpcFactionMember
+    factions:
+    - SimpleNeutral
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _Starlight/Mobs/Aliens/Kois/gold_black.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: alive
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: alive
+      Dead:
+        Base: dead
+  - type: Butcherable
+    spawned:
+    - id: FoodCuredCarp
+      amount: 2
+    - id: MaterialToothSpaceCarp1
+      amount: 1
+      maxAmount: 4
+  - type: MeleeWeapon
+    damage:
+      types:
+        Slash: 5
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - CannotSuicide
+  - type: StaticPrice
+    price: -800
+  - type: InteractionPopup
+    successChance: 0.6
+    interactSuccessString: petting-success-carp
+    interactFailureString: petting-failure-generic
+    interactSuccessSpawn: EffectHearts
+  - type: Pacified
+    disallowAllCombat: true
+
+- type: entity
+  parent: [DrinkCartonBaseFull, RecyclableItemPlasticMedium]
+  id: BaseOilJar
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Objects/Consumable/Drinks/oil_jar.rsi
+  - type: SolutionTransfer
+    canChangeTransferAmount: true
+    maxTransferAmount: 100
+# End Frontier: redefined to be closer to cartons
+
+- type: entity
+  id: BaseStationMail
+  abstract: true
+
+- type: entity
+  id: BaseTorso
+  name: "torso"
+  parent: BasePart
+  abstract: true
+  components:
+  - type: BodyPart
+    partType: Chest
+
+- type: entity
+  parent: OreBase
+  id: BluespaceOre
+  name: bluespace ore
+  suffix: Full
+  components:
+  - type: Stack
+    stackType: BluespaceOre
+  - type: Sprite
+    sprite: _NF/Objects/Materials/ore.rsi
+    state: bluespace
+  - type: Item
+    sprite: _NF/Objects/Materials/ore.rsi
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      RawBluespace: 100
+
+- type: entity
+  parent: BluespaceOre
+  id: BluespaceOre1
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  name: scorching bolt
+  id: BoltTempgunHot
+  parent: WatcherBoltMagmawing
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    #   soundHit:  Waiting on serv3
+    impactEffect: BulletImpactEffectOrangeDisabler
+    damage:
+      types:
+        Heat: 10
+  - type: ChangeTemperatureOnCollide
+    heat: 100000 #This may be a bit underpowered, but in testing, 130000 was RIDICULOUS and killed in seconds.
+
+- type: entity
+  id: BorgModuleAdvancedChemical
+  parent: [ BaseBorgModuleMedical, BaseProviderBorgModule ]
+  name: advanced chemical cyborg module
+  description: Advanced medical module containing the cyborg adaptation of the highly coveted hypospray. Now your cyborgs can inject crew-harmers with chloral hydrate even faster!
+  components:
+  - type: Sprite
+    layers:
+    - state: medical
+    - state: icon-chemist
+  - type: ItemBorgModule
+    moduleId: AdvancedTreatment # Frontier
+    hands:
+    - item: HandheldHealthAnalyzerUnpowered
+    - item: BorgHypo
+    - item: Syringe
+      # Frontier
+      hand:
+        emptyLabel: borg-slot-syringe-empty
+        emptyRepresentative: Syringe
+        whitelist:
+          tags:
+          - Syringe
+      # End Frontier
+    # - item: BorgDropper # Frontier
+    - item: Beaker
+      hand:
+        emptyLabel: borg-slot-chemical-containers-empty
+        emptyRepresentative: Beaker
+        whitelist:
+          components:
+          - FitsInDispenser
+          tags:
+          - ChemDispensable
+    - item: Beaker
+      hand:
+        emptyLabel: borg-slot-chemical-containers-empty
+        emptyRepresentative: Beaker
+        whitelist:
+          components:
+          - FitsInDispenser
+          tags:
+          - ChemDispensable
+    - item: Beaker
+      hand:
+        emptyLabel: borg-slot-chemical-containers-empty
+        emptyRepresentative: Beaker
+        whitelist:
+          components:
+          - FitsInDispenser
+          tags:
+          - ChemDispensable
+  - type: BorgModuleIcon
+    icon: { sprite: Interface/Actions/actions_borg.rsi, state: adv-chem-module }
+
+# science modules
+# todo: if science ever gets their own custom robot, add more "sci" modules.
+
+- type: entity
+  parent: BoxDonkSoftBase
+  id: BoxCartridgeBB
+  name: box of BBs
+  components:
+  - type: SpeedLoader
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+        - BulletBB
+    proto: BulletBB
+  - type: Sprite
+    sprite: _DV/Objects/Weapons/Guns/Ammunition/Boxes/bbgun.rsi
+    layers:
+      - state: bbbox
+  - type: StaticPrice
+    price: 250
+
+- type: entity
+  parent: IDCardStandard
+  id: BoxerIDCard
+  name: boxer ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: default
+    - state: idboxer
+  - type: PresetIdCard
+    job: Boxer
+
+- type: entity
+  parent: BasePDA
+  id: BoxerPDA
+  name: boxer PDA
+  description: Float like a butterfly, ringtone like a bee.
+  components:
+  - type: Pda
+    id: BoxerIDCard
+  - type: Appearance
+    appearanceDataInit:
+     enum.PdaVisuals.PdaType:
+       !type:String
+       pda-boxer
+  - type: PdaBorderColor
+    borderColor: "#333333"
+    accentVColor: "#390504"
+  - type: Icon
+    state: pda-boxer
+
+- type: entity
+  name: breaching charge
+  description: A breaching explosive for security officers to break through walls.
+  parent: [SeismicCharge, BaseC2ContrabandUnredeemable] # Frontier: added BaseC2ContrabandUnredeemable
+  id: BreachingCharge
+  components:
+  - type: Sprite
+    sprite: _DV/Objects/Weapons/Bombs/breaching.rsi
+    state: icon
+    layers:
+    - state: icon
+      map: ["base"]
+  - type: TimerTrigger # Frontier OnUseTimerTrigger<TimerTrigger
+    delay: 10
+    delayOptions: [10, 15, 20, 25]
+    initialBeepDelay: 0
+    beepSound:
+      path: /Audio/Effects/Cargo/buzz_two.ogg
+      params:
+        volume: -6
+    # startOnStick: true          # Frontier
+    # canToggleStartOnStick: true # Frontier
+  - type: TriggerOnStuck # Frontier - replacing startOnStick. No toggling though
+  - type: Explosive
+    explosionType: DemolitionCharge
+    totalIntensity: 10
+    intensitySlope: 10
+    maxIntensity: 10
+    canCreateVacuum: false
+
+- type: entity
+  id: CDDogtags
+  parent: ClothingNeckBase 
+  name: dogtags
+  description: A set of dogtags, hanging from a small piece of cord for wearing and carrying.
+  components:
+  - type: Sprite
+    sprite: _CD/Objects/Misc/dogtags.rsi
+    layers:
+    - state: dogtag
+  - type: Clothing
+    sprite: _CD/Objects/Misc/dogtags.rsi
+  - type: Appearance
+
+- type: entity
+  name: claymore
+  suffix: Dulled
+  parent: BaseItem
+  id: ClaymoreDulled
+  description: An ancient war blade. This one has been dulled.
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Melee/claymore.rsi
+    state: icon
+  - type: MeleeWeapon
+    wideAnimationRotation: -135 #Frontier
+    attackRate: 1.0 #Frontier: Changed to match non-dull version
+    damage:
+      types:
+        Blunt: 6
+        Slash: 1
+  - type: Item
+    size: Normal
+  - type: Clothing
+    sprite: Objects/Weapons/Melee/claymore.rsi
+    slots:
+    - back
+
+- type: entity
+  parent: NFClothingBackpack # Frontier: ClothingBackpack<NFClothingBackpack
+  id: ClothingBackpackMercenary # Frontier - Merc to Mercenary
+  name: mercenary backpack
+  description: A backpack that has been in many dangerous places, a reliable combat backpack.
+  components:
+    - type: Sprite
+      sprite: Clothing/Back/Backpacks/merc.rsi
+
+#ERT
+
+- type: entity
+  parent: NFClothingBeltStorageBase # Frontier: ClothingBeltStorageBase<NFClothingBeltStorageBase
+  id: ClothingBeltAssault
+  name: assault belt
+  description: A tactical assault belt.
+  components:
+  - type: Sprite
+    sprite: Clothing/Belt/assault.rsi
+  - type: Clothing
+    sprite: Clothing/Belt/assault.rsi
+  # - type: Storage # Frontier: commented out whitelist
+    # whitelist:
+      # tags:
+        # - CigPack
+        # - Taser
+      # components:
+        # - Stunbaton
+        # - FlashOnTrigger
+        # - SmokeOnTrigger
+        # - Flash
+        # - Handcuff
+        # - BallisticAmmoProvider
+        # - Ammo
+  - type: ItemMapper
+    mapLayers:
+      flashbang:
+        whitelist:
+          components:
+          - FlashOnTrigger
+      stunbaton:
+        whitelist:
+          components:
+          - Stunbaton
+      tear_gas_grenade:
+        whitelist:
+          components:
+          - SmokeOnTrigger
+    sprite: Clothing/Belt/belt_overlay.rsi
+  - type: Appearance
+
+- type: entity
+  parent: ClothingBeltBase # DeltaV - reparent from ClothingBeltStorageBase
+  id: ClothingBeltKatanaSheath
+  name: katana sheaths
+  description: An ornate belt designed to hold a pair of samurai's blades, or daisho.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Belt/katanasheath.rsi
+    state: sheath
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Belt/katanasheath.rsi
+  - type: ItemSlots # DeltaV - adjust how objects are stored
+    slots:
+      katanaslot:
+        name: clothing-belt-katana
+        insertVerbText: sheath-insert-verb
+        ejectVerbText: sheath-eject-verb
+        insertSound: /Audio/Items/sheath.ogg
+        ejectSound: /Audio/Items/unsheath.ogg
+        whitelist:
+          tags:
+          - Katana
+        priority: 2
+      wakizashislot:
+        name: clothing-belt-wakizashi
+        insertVerbText: sheath-insert-verb
+        ejectVerbText: sheath-eject-verb
+        insertSound: /Audio/Items/sheath.ogg
+        ejectSound: /Audio/Items/unsheath.ogg
+        whitelist:
+          tags:
+          - Wakizashi
+        priority: 1
+  - type: ItemMapper # DeltaV - adjust how stored objects are displayed
+    mapLayers:
+      katana:
+        whitelist:
+          tags:
+          - Katana
+      wakizashi:
+        whitelist:
+          tags:
+          - Wakizashi
+    sprite: _DV/Clothing/Belt/belt_overlay.rsi
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        ents: []
+      katanaslot: !type:ContainerSlot {}
+      wakizashislot: !type:ContainerSlot {}
+  - type: Appearance
+  - type: Tag
+    tags:
+      - BeltSlotNotBelt
+
+- type: entity
+  parent: NFClothingBeltStorageBase # Frontier: ClothingBeltStorageBase<NFClothingBeltStorageBase, remove BaseSecurityCargoContraband
+  id: ClothingBeltMercenaryWebbing # Frontier: Merc to Mercenary
+  name: mercenary webbing
+  description: Ideal for storing everything from ammo to weapons and combat essentials.
+  components:
+  - type: Sprite
+    sprite: Clothing/Belt/mercwebbing.rsi
+  - type: Clothing
+    sprite: Clothing/Belt/mercwebbing.rsi
+
+- type: entity
+  name: stun knuckle dusters
+  parent: [ClothingHandsBase, BaseToggleClothing, BaseC1Contraband] # Frontier: BaseSecurityContraband<BaseC1Contraband
+  id: ClothingHandsKnuckleDustersStun
+  description: A pair of knuckle dusters combined with the tech of a stun baton. This makes beating tiders a whole lot easier.
+  components:
+  - type: Sprite
+    sprite: Clothing/Hands/Gloves/KnuckleDusters/electricknuckleduster.rsi
+    layers:
+    - state: knuckleduster_off
+      map: [ "enum.ToggleableVisuals.Layer" ]
+  - type: Clothing
+    sprite: Clothing/Hands/Gloves/KnuckleDusters/electricknuckleduster.rsi
+    equippedPrefix: on
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ToggleableVisuals.Enabled:
+        enum.ToggleableVisuals.Layer:
+          True: {state: knuckleduster_on}
+          False: {state: knuckleduster_off}
+  - type: ToggleClothing
+    action: ActionToggleKnuckleDustersStun
+  - type: ItemToggle
+    predictable: false
+    soundActivate:
+      collection: sparks
+      params:
+        variation: 0.250
+        volume: 5
+    soundDeactivate:
+      collection: sparks
+      params:
+        variation: 0.250
+        volume: 5
+    soundFailToActivate:
+      path: /Audio/Machines/button.ogg
+      params:
+        variation: 0.250
+        volume: 5
+  - type: Stunbaton
+    energyPerUse: 50
+  - type: ItemToggleMeleeWeapon
+    activatedDamage:
+      types:
+        Blunt: 0
+  - type: MeleeWeapon
+    attackRate: 1.5
+    damage:
+      types:
+        Blunt: 8
+    bluntStaminaDamageFactor: 2.0
+    animation: WeaponArcFist
+  - type: StaminaDamageOnHit
+    damage: 35
+    sound: /Audio/Weapons/egloves.ogg
+  - type: StaminaDamageOnCollide
+    damage: 35
+    sound: /Audio/Weapons/egloves.ogg
+  - type: LandAtCursor # it deals stamina damage when thrown
+  - type: Battery
+    maxCharge: 1000
+    startingCharge: 1000
+  - type: GuideHelp
+    guides:
+    - Security
+    # - Antagonists # Frontier
+
+- type: entity
+  parent: ClothingHandsGlovesCombat # Frontier: Removed BaseSecurityCargoContraband
+  id: ClothingHandsMercenaryGlovesCombat # Frontier - Merc to Mercenary
+  name: mercenary combat gloves
+  description: High-quality combat gloves to protect hands from mechanical damage during combat.
+  components:
+  - type: Sprite
+    sprite: Clothing/Hands/Gloves/mercbattle.rsi
+  - type: Clothing
+    sprite: Clothing/Hands/Gloves/mercbattle.rsi
+  - type: Butcherable
+    butcheringType: Knife
+    spawned:
+    - id: ClothingHandsGlovesMercFingerless
+  - type: Fiber
+    fiberMaterial: fibers-insulative
+    fiberColor: fibers-olive
+
+- type: entity
+  parent: [ClothingHeadBandBase, ClothingMaskBandMerc]
+  id: ClothingHeadBandMercenary # Frontier - Name fix
+  name: mercenary bandana
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatBellhop
+  name: bellhop cap
+  description: All the inconvinience and humiliation of a fez with none of the style!
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Head/Hats/bellhop.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Head/Hats/bellhop.rsi
+
+- type: entity
+  parent: [ ClothingHeadBase ]
+  id: ClothingHeadHatBeretMercenary # Frontier: Merc to Mercenary
+  name: mercenary beret
+  description: An olive beret with a badge depicting a jackal on a rock.
+  components:
+  - type: Sprite
+    sprite: Clothing/Head/Hats/beret_merc.rsi
+  - type: Clothing
+    sprite: Clothing/Head/Hats/beret_merc.rsi
+  - type: Tag
+    tags:
+    - PetWearable
+    - CorgiWearable
+
+- type: entity
+  parent: [ ClothingHeadHelmetArmoredBase, BaseC1Contraband ] # Frontier: BaseMajorContraband<BaseC1Contraband
+  id: ClothingHeadHelmetMercenary # Frontier: Merc<Mercenary
+  name: mercenary helmet
+  description: The combat helmet is commonly used by mercenaries, is strong, light and smells like gunpowder and the jungle.
+  components:
+  - type: Sprite
+    sprite: Clothing/Head/Helmets/merc_helmet.rsi
+  - type: Clothing
+    sprite: Clothing/Head/Helmets/merc_helmet.rsi
+  - type: HideLayerClothing
+    layers:
+      Hair: HEAD
+
+#SWAT Helmet
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadPrisonGuard
+  name: prison guard's hat
+  description: Grants full immunity from denying others basic human rights, dignity, or respect.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Head/Hats/prisonguard.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Head/Hats/prisonguard.rsi
+
+- type: entity
+  abstract: true
+  # No parent since it isn't an item
+  # must parent both this and the desired helmet base when using
+  id: ClothingHeadSuitWithLightBase
+  name: base hardsuit helmet with light
+  categories: [ HideSpawnMenu ]
+  components:
+# SlotBlocker blocked until UI change
+#  - type: SlotBlock
+#    slots: [ears, eyes, mask]
+  - type: Sprite
+    layers:
+    - state: icon
+    - state: icon-flash
+      visible: false
+      map: [ "light" ]
+  - type: Clothing
+    equippedPrefix: off
+  - type: ToggleableVisuals
+    spriteLayer: light
+  - type: ItemTogglePointLight
+  - type: PointLight
+    enabled: false
+    radius: 4.5 # Frontier: 3 < 4.5
+    energy: 4 # Frontier: 2 < 4
+    mask: /Textures/Effects/LightMasks/cone.png
+    autoRot: true
+    netsync: false
+  - type: Appearance
+  - type: HandheldLight
+    addPrefix: true
+    blinkingBehaviourId: blinking
+    radiatingBehaviourId: radiating
+  - type: LightBehaviour
+    behaviours:
+      - !type:FadeBehaviour
+        id: radiating
+        interpolate: Linear
+        maxDuration: 2.0
+        startValue: 3.0
+        endValue: 2.0
+        isLooped: true
+        reverseWhenFinished: true
+      - !type:PulseBehaviour
+        id: blinking
+        interpolate: Nearest
+        maxDuration: 1.0
+        startValue: 0.1
+        endValue: 2.0
+        isLooped: true
+  - type: Battery
+    maxCharge: 600 #lights drain 3/s but recharge of 2 makes this 1/s. Therefore 600 is 10 minutes of light.
+    startingCharge: 600
+  - type: BatterySelfRecharger
+    autoRecharge: true
+    autoRechargeRate: 2 #recharge of 2 makes total drain 1w / s so max charge is 1:1 with time. Time to fully charge should be 5 minutes. Having recharge gives light an extended flicker period which gives you some warning to return to light area.
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadTinfoil
+  name: tinfoil hat
+  description: Protects you from all manner of intrusive thoughts.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Head/Hats/tinfoil.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Head/Hats/tinfoil.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Radiation: 0.95
+
+- type: entity
+  parent: ClothingHeadset
+  id: ClothingHeadsetPrison
+  name: prisoner headset # Frontier: prison<prisoner
+  description: A headset used by prisoners. Criminally uncomfortable. # Frontier: reworded
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      # - EncryptionKeyPrison # Frontier
+      - EncryptionKeyCommon
+  - type: Sprite
+    sprite: _DV/Clothing/Ears/Headsets/prisoner.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Ears/Headsets/prisoner.rsi
+
+- type: entity
+  parent: ClothingUniformSkirtBase
+  id: ClothingKimonoBlue
+  name: blue kimono
+  description: I'm blue da ba dee da ba da-ee!
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/kimono-blue.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/kimono-blue.rsi
+
+- type: entity
+  parent: ClothingUniformSkirtBase
+  id: ClothingKimonoGreen
+  name: sea green kimono
+  description: Colors and textures reminiscent of seaweed.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/kimono-green.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/kimono-green.rsi
+
+- type: entity
+  parent: ClothingUniformSkirtBase
+  id: ClothingKimonoPink
+  name: pink kimono
+  description: Pretty in pink, isn't she?
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/kimono-pink.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/kimono-pink.rsi
+
+- type: entity
+  parent: ClothingUniformSkirtBase
+  id: ClothingKimonoPurple
+  name: purple kimono
+  description: You definitely won't look like a maroon in this.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/kimono-purple.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/kimono-purple.rsi
+
+- type: entity
+  parent: ClothingUniformSkirtBase
+  id: ClothingKimonoSky
+  name: sky blue kimono
+  description: Reminds you of natsu matsuri.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/kimono-sky.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/kimono-sky.rsi
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: ClothingLongcoatArashiLabs
+  name: arashi labs longcoat
+  description: A double-breasted longcoat sporting the colors of a company called Arashi Laboratories, a biotech corporation claiming to hail from the long rim, wherever that is. Longcoats are fairly robust, offering some protection from the elements.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/OuterClothing/Longcoats/arashi-laboratories.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/OuterClothing/Longcoats/arashi-laboratories.rsi
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: ClothingLongcoatBlack
+  name: black longcoat
+  description: A matte black double-breasted longcoat with gold-tinted brass buttons. Longcoats are fairly robust, offering some protection from the elements.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/OuterClothing/Longcoats/black.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/OuterClothing/Longcoats/black.rsi
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: ClothingLongcoatBrown
+  name: brown longcoat
+  description: A matte brown double-breasted longcoat with stylish onyx buttons. Longcoats are fairly robust, offering some protection from the elements.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/OuterClothing/Longcoats/brown.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/OuterClothing/Longcoats/brown.rsi
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: ClothingLongcoatCE
+  name: chief engineer's longcoat
+  description: A dark green double-breasted with LED strip trim, specifically designed for the chief engineer. Longcoats are fairly robust, offering some protection from the elements.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/OuterClothing/Longcoats/chief-engineer.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/OuterClothing/Longcoats/chief-engineer.rsi
+
+- type: entity
+  parent: [ClothingOuterWinterCoat, BaseCommandContraband]
+  id: ClothingLongcoatCMO
+  name: chief medical officer's longcoat
+  description: A double-breasted longcoat with a green cross, specifically designed for the chief medical officer. Cut-resistant fibers provide some measure of protection against infectious bites. # Frontier: Description altered to hint at poison resistance
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/OuterClothing/Longcoats/chief-medical-officer.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/OuterClothing/Longcoats/chief-medical-officer.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Slash: 0.9
+        Heat: 0.9
+        Caustic: 0.75
+        Poison: 0.8 # Frontier: Added poison resist, previously had none
+
+- type: entity
+  parent: ClothingOuterWinterCoat # Frontier: ClothingOuterArmorCaptainCarapace<ClothingOuterWinterCoat, removed contraband tag
+  id: ClothingLongcoatCaptain # Frontier: ClothingLongcoatCaptainArmored<ClothingLongcoatCaptain
+  name: captain's longcoat # Frontier: captain's armored longcoat>captain's longcoat
+  description: A navy blue double-breasted longcoat with gold embelleshments, fit for the station's best. Longcoats are fairly robust, offering some protection from the elements.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/OuterClothing/Longcoats/captain.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/OuterClothing/Longcoats/captain.rsi
+
+- type: entity
+  parent: ClothingOuterWinterCoat # Frontier: Removed contraband tag
+  id: ClothingLongcoatMedic # Frontier: ClothingLongcoatBrigmedic<ClothingLongcoatMedic
+  name: medic's sterile longcoat # Frontier: corpsman's armored longcoat<medic's sterile longcoat
+  description: A black double-breasted longcoat with silver buttons, blue bands, and sterile fabric cuffs. Cut-resistant fibers provide some measure of protection against infectious bites. # Frontier: Altered description to hint at poison resistance
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/OuterClothing/Longcoats/medic.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/OuterClothing/Longcoats/medic.rsi
+  - type: Armor # Frontier - Added poison resistance
+    modifiers:
+      coefficients:
+        Poison: 0.8 # Frontier: Added poison resist, previously had none
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: ClothingLongcoatNanoTrasen
+  name: nanotrasen longcoat
+  description: A double-breasted longcoat sporting the the colors of NanoTrasen, the general-purpose spacefaring corporation that you (hopefully) work for! Longcoats are fairly robust, offering some protection from the elements.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/OuterClothing/Longcoats/nanotrasen.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/OuterClothing/Longcoats/nanotrasen.rsi
+
+- type: entity
+  parent: ClothingOuterWinterCoat # Frontier: Removed contraband tag
+  id: ClothingLongcoatQM
+  name: quartermaster's longcoat # Frontier: logistics officer's longcoat<quartermaster's longcoat
+  description: A saturated brown double-breasted longcoat with mossy trim, specifically designed for those with a passion for spreadsheets. Longcoats are fairly robust, offering some protection from the elements.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/OuterClothing/Longcoats/logstics-officer.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/OuterClothing/Longcoats/logstics-officer.rsi
+
+- type: entity
+  parent: [ClothingOuterWinterCoat, ClothingUniformFoldableBase] # Frontier: Removed contraband tag
+  id: ClothingLongcoatRD
+  name: research director's longcoat # Frontier: mystagogue's longcoat<research director's longcoat
+  description: A pure white double-breasted longcoat with a purple stripe, specifically designed for those dedicated to science. Longcoats are fairly robust, offering some protection from the elements.
+  components:
+  - type: Sprite
+    sprite: _Floof/Clothing/OuterClothing/Longcoats/mystagogue.rsi
+  - type: Clothing
+    sprite: _Floof/Clothing/OuterClothing/Longcoats/mystagogue.rsi
+
+- type: entity
+  parent: [ ClothingMaskGas ] # Frontier: Removed BaseSecurityCargoContraband
+  id: ClothingMaskGasMercenary # Frontier: Merc to Mercenary
+  name: mercenary gas mask
+  description: Slightly outdated, but reliable military-style gas mask.
+  components:
+  - type: Sprite
+    sprite: Clothing/Mask/merc.rsi
+  - type: Clothing
+    sprite: Clothing/Mask/merc.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.95 # Frontier 0.90<0.95
+        Slash: 0.95 # Frontier 0.90<0.95
+        Piercing: 0.95
+        Heat: 0.95
+
+- type: entity
+  parent: [ClothingNeckBase, RecyclableItemClothDevice] # Frontier - bodycams should take up a neckslot
+  id: ClothingNeckBodyCamera # Frontier - match neck clothing pathing
+  name: nopro camera
+  description: A body mounted camera. It's watching you.
+  components:
+    - type: DeviceNetwork
+      deviceNetId: Wireless
+      receiveFrequencyId: SurveillanceCameraEntertainment
+      transmitFrequencyId: SurveillanceCamera
+    - type: SurveillanceCamera
+      # nameSet: true # Frontier - allows setting camera name
+      networkSet: true
+      id: NoPro Camera
+      setupAvailableNetworks:
+      - SurveillanceCameraEntertainment
+    - type: Eye
+    - type: SurveillanceCameraMicrophone
+      blacklist:
+        components:
+          - SurveillanceCamera
+          - SurveillanceCameraMonitor
+          - RadioSpeaker
+    - type: ActiveListener
+      range: 6
+    - type: StationAiVision
+      range: 4
+    - type: Sprite
+      sprite: _Goobstation/Clothing/OuterClothing/Misc/nopro.rsi
+    - type: Clothing
+      sprite: _Goobstation/Clothing/OuterClothing/Misc/nopro.rsi
+      quickEquip: true
+    - type: UserInterface # Frontier - allows setting camera name
+      interfaces:
+        enum.SurveillanceCameraSetupUiKey.Camera:
+          type: SurveillanceCameraSetupBoundUi
+    - type: ItemToggle # Frontier - Allow turning body cams on or off
+      activated: true
+
+- type: entity
+  id: ClothingNeckBodyCameraOff
+  parent: ClothingNeckBodyCamera
+  suffix: Deactivated
+  components:
+    - type: ItemToggle
+      activated: false
+
+- type: entity
+  parent: ClothingNeckBase # Frontier: removed BaseCommandContraband
+  id: ClothingNeckCloakCe
+  name: chief engineer's cloak
+  description: A dark green cloak with light blue ornaments, given to those who proved themselves to master the precise art of engineering.
+  components:
+  - type: Sprite
+    sprite: Clothing/Neck/Cloaks/ce.rsi
+  - type: StealTarget
+    stealGroup: HeadCloak
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckCloakWitchCloak
+  name: Witch's cloak
+  description: a comfortable and encompassing brown cloak that comes up over your face.
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Neck/Cloaks/witchcloak.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Neck/Cloaks/witchcloak.rsi
+
+- type: entity
+  parent: ClothingNeckBase # Frontier: removed BaseCommandContraband
+  id: ClothingNeckMantleCE
+  name: chief engineer's mantle
+  description: High visibility, check. RIG system, check. High capacity cell, check. Everything a chief engineer could need in a stylish mantle.
+  components:
+  - type: Sprite
+    sprite: Clothing/Neck/mantles/cemantle.rsi
+  - type: Clothing
+    sprite: Clothing/Neck/mantles/cemantle.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckMantleSalvage
+  name: salvager's mantle
+  description: A salvager wears their scars with pride. Their attire is no different.
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Neck/mantles/salvagemantle.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Neck/mantles/salvagemantle.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterCoatHyenhSweater
+  name: comfy sweater
+  description: It's comfy.
+  components:
+    - type: Sprite
+      sprite: Nyanotrasen/Clothing/OuterClothing/WinterCoats/hyenh.rsi
+    - type: Clothing
+      sprite: Nyanotrasen/Clothing/OuterClothing/WinterCoats/hyenh.rsi
+    - type: TemperatureProtection
+      coolingCoefficient: 0.1
+
+- type: entity
+  parent: [ ClothingOuterStorageBase ]
+  id: ClothingOuterCoatLettermanBlue
+  name: nyano blue letterman jacket
+  suffix: Nyanotrasen
+  description: It's a blue highschool jacket with a big '14' stitched onto the back.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/OuterClothing/Misc/letterman_jacket_blue.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/OuterClothing/Misc/letterman_jacket_blue.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 0.4 # Frontier
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterCoatLettermanRed
+  name: nyano red letterman jacket
+  suffix: Nyanotrasen
+  description: It's a red highschool jacket with a big '14' stitched onto the back.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/OuterClothing/Misc/letterman_jacket_red.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/OuterClothing/Misc/letterman_jacket_red.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 0.4 # Frontier
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterCoatMNKBlackJacket
+  name: MNK black jacket
+  description: A light MNK black jacket.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/OuterClothing/Misc/black_jacket.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/OuterClothing/Misc/black_jacket.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 0.2 # Frontier
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterCoatMNKBlackTopCoat
+  name: MNK black top coat
+  description: A sturdy MNK black top coat.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/OuterClothing/Misc/black_top_coat.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/OuterClothing/Misc/black_top_coat.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 0.4 # Frontier
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterCoatMNKWhiteHoodie
+  name: MNK white hoodie
+  description: A classic MNK produced white hoodie.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/OuterClothing/Misc/hoodie_white.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/OuterClothing/Misc/hoodie_white.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 0.4 # Frontier
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterCoatVictorian
+  name: black victorian coat
+  description: A fancy Victorian-style coat.
+  components:
+  - type: Sprite
+    sprite: _EE/Clothing/OuterClothing/Coats/victorian_coat.rsi
+  - type: Clothing
+    sprite: _EE/Clothing/OuterClothing/Coats/victorian_coat.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterCoatVictorianRed
+  name: red victorian coat
+  description: A fancy Victorian-style coat in a red hue.
+  components:
+  - type: Sprite
+    sprite: _EE/Clothing/OuterClothing/Coats/victorian_coat_red.rsi
+  - type: Clothing
+    sprite: _EE/Clothing/OuterClothing/Coats/victorian_coat_red.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterVestValet
+  name: valet vest
+  description: A goofy red vest almost certainly designed with the sole purpose of being demeaning.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/OuterClothing/Vests/valet.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/OuterClothing/Vests/valet.rsi
+
+- type: entity
+  parent: [ BaseC1Contraband, ClothingOuterStorageBase, AllowSuitStorageClothing] #web vest so it should have some pockets for ammo # Frontier: ClothingOuterVestWeb < "ClothingOuterStorageBase, AllowSuitStorageClothing"
+  id: ClothingOuterVestWebMercenary # Frontier: Merc<Mercenary
+  name: mercenary web vest
+  description: A high-quality armored vest made from a hard synthetic material. It's surprisingly flexible and light, despite formidable armor plating.
+  components:
+  - type: Sprite
+    sprite: Clothing/OuterClothing/Vests/mercwebvest.rsi
+  - type: Clothing
+    sprite: Clothing/OuterClothing/Vests/mercwebvest.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.7 #slightly better overall protection but slightly worse than bulletproof armor against bullets seems sensible
+        Slash: 0.7
+        Piercing: 0.7
+        Heat: 0.8 # Frontier: 0.9<0.8
+        Caustic: 0.9 # Frontier
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+
+
+# Armor covering multiple body parts including limbs
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: ClothingOuterWinterCoatLong
+  name: long winter coat
+  description: Even your legs will be warm with this stylish coat.
+  components:
+    - type: Sprite
+      sprite: Nyanotrasen/Clothing/OuterClothing/WinterCoats/long_winter_coat.rsi
+    - type: Clothing
+      sprite: Nyanotrasen/Clothing/OuterClothing/WinterCoats/long_winter_coat.rsi
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: ClothingOuterWinterCoatPlaid
+  name: plaid winter coat
+  description: It might be made out of actual wool.
+  components:
+    - type: Sprite
+      sprite: Nyanotrasen/Clothing/OuterClothing/WinterCoats/plaid_winter_coat.rsi
+    - type: Clothing
+      sprite: Nyanotrasen/Clothing/OuterClothing/WinterCoats/plaid_winter_coat.rsi
+
+- type: entity
+  parent: [ClothingShoesMilitaryBase, BaseC1Contraband] # Frontier: removed BaseRestrictedContraband added BaseC1Contraband
+  id: ClothingShoesBootsMercenary # Frontier: Merc to Mercenary
+  name: mercenary boots
+  description: Boots that have gone through many conflicts and that have proven their combat reliability.
+  components:
+  - type: Sprite
+    sprite: Clothing/Shoes/Boots/mercboots.rsi
+  - type: Clothing
+    sprite: Clothing/Shoes/Boots/mercboots.rsi
+  - type: ClothingSlowOnDamageModifier # Frontier
+    modifier: 0.25 # Frontier
+
+- type: entity
+  parent: ClothingShoesBootsMercenary # Frontier - Merc to Mercenary
+  id: ClothingShoesBootsMercenaryFilled # Frontier - Merc to Mercenary
+  suffix: Filled
+  components:
+  - type: ContainerFill
+    containers:
+      item:
+      - KukriKnife
+
+- type: entity
+  parent: ClothingShoesBaseWinterBoots
+  id: ClothingShoesBootsWinterAtmos
+  name: atmospherics winter boots
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsatmos.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsatmos.rsi
+
+- type: entity
+  parent: ClothingShoesBaseWinterBoots
+  id: ClothingShoesBootsWinterCMO
+  name: chief medical officer winter boots
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Shoes/Boots/winterbootscmo.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Shoes/Boots/winterbootscmo.rsi
+
+- type: entity
+  parent: ClothingShoesBaseWinterBoots
+  id: ClothingShoesBootsWinterCap
+  name: captain's winter boots
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Shoes/Boots/winterbootscap.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Shoes/Boots/winterbootscap.rsi
+
+- type: entity
+  parent: ClothingShoesBaseWinterBoots
+  id: ClothingShoesBootsWinterChef
+  name: chef winter boots
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Shoes/Boots/winterbootschef.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Shoes/Boots/winterbootschef.rsi
+
+- type: entity
+  parent: ClothingShoesBaseWinterBoots
+  id: ClothingShoesBootsWinterChem
+  name: chemist winter boots
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Shoes/Boots/winterbootschem.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Shoes/Boots/winterbootschem.rsi
+
+- type: entity
+  parent: ClothingShoesBaseWinterBoots
+  id: ClothingShoesBootsWinterChiefEngineer
+  name: chief engineer's winter boots
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsce.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsce.rsi
+
+- type: entity
+  parent: ClothingShoesBaseWinterBoots
+  id: ClothingShoesBootsWinterClown
+  name: clown winter boots
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsclown.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsclown.rsi
+
+- type: entity
+  parent: ClothingShoesBaseWinterBoots
+  id: ClothingShoesBootsWinterGenetics
+  name: genetics winter boots
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsgen.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsgen.rsi
+
+- type: entity
+  parent: ClothingShoesBaseWinterBoots
+  id: ClothingShoesBootsWinterHydro
+  name: botanist winter boots
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Shoes/Boots/winterbootshydro.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Shoes/Boots/winterbootshydro.rsi
+
+- type: entity
+  parent: ClothingShoesBaseWinterBoots
+  id: ClothingShoesBootsWinterMime
+  name: mime winter boots
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsmime.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsmime.rsi
+
+- type: entity
+  parent: ClothingShoesBaseWinterBoots
+  id: ClothingShoesBootsWinterMiner
+  name: miner winter boots
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsminer.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsminer.rsi
+
+- type: entity
+  parent: ClothingShoesBaseWinterBoots
+  id: ClothingShoesBootsWinterParamedic
+  name: paramedic winter boots
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsparamed.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsparamed.rsi
+
+- type: entity
+  parent: ClothingShoesBaseWinterBoots
+  id: ClothingShoesBootsWinterQM
+  name: quartermaster's winter boots
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsqm.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsqm.rsi
+
+- type: entity
+  parent: ClothingShoesBaseWinterBoots
+  id: ClothingShoesBootsWinterRD
+  name: research director's winter boots
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsrd.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsrd.rsi
+
+- type: entity
+  parent: ClothingShoesBaseWinterBoots
+  id: ClothingShoesBootsWinterRobo
+  name: robotics winter boots
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsrobo.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsrobo.rsi
+
+- type: entity
+  parent: ClothingShoesBaseWinterBoots
+  id: ClothingShoesBootsWinterViro
+  name: virology winter boots
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsviro.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Shoes/Boots/winterbootsviro.rsi
+
+- type: entity
+  parent: ClothingUniformSkirtBase
+  id: ClothingUniformJumpskirtMailCarrier
+  name: mail carrier's jumpskirt
+  description: Enemy of dogs everywhere.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Uniforms/Jumpskirt/mailman.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Uniforms/Jumpskirt/mailman.rsi
+
+- type: entity
+  parent: ClothingUniformSkirtBase
+  id: ClothingUniformJumpskirtNurse
+  name: nurse skirt
+  description: Time to carry the medical department.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/nurse.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/nurse.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitKilt
+  name: kilt
+  description: A fine bit o' garb for the lad an' lasses.
+  components:
+  - type: Sprite
+    sprite: _DV/Clothing/Uniforms/Jumpsuit/kilt.rsi
+  - type: Clothing
+    sprite: _DV/Clothing/Uniforms/Jumpsuit/kilt.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitMailCarrier
+  name: mail carrier's jumpsuit
+  description: Enemy of dogs everywhere.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Uniforms/Jumpsuit/mailman.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Uniforms/Jumpsuit/mailman.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitPrisonGuard
+  name: prison guard's uniform
+  description: A comfortable, durable, waterproof uniform made to keep prison staff comfortable and safe.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Uniforms/Jumpsuit/prisonguard.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Uniforms/Jumpsuit/prisonguard.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitTshirtJeans
+  name: white t-shirt and jeans
+  description: Even in space, this combo is still in style.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Uniforms/Jumpsuit/tshirtjeans.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Uniforms/Jumpsuit/tshirtjeans.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitTshirtJeansGray
+  name: gray t-shirt and jeans
+  description: Even though there are no forests in space, this combo is still practical.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Uniforms/Jumpsuit/tshirtjeansgray.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Uniforms/Jumpsuit/tshirtjeansgray.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitTshirtJeansPeach
+  name: peach t-shirt and jeans
+  description: Even though your favorite emo clothing store is back at home, this combo is still edgy.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Uniforms/Jumpsuit/tshirtjeanspeach.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Uniforms/Jumpsuit/tshirtjeanspeach.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformMNKBlackOveralls
+  name: MNK black overalls
+  description: A comfy undershirt and thick black MNK overalls.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/black_overall.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/black_overall.rsi
+    # femaleMask: NoMask
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformMNKBlackShoulder
+  name: MNK exposed shoulders
+  description: A MNK outfit with exposed shoulders.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/exposed_shoulder.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/exposed_shoulder.rsi
+    # femaleMask: UniformTop
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformMNKDressBlack
+  name: MNK black dress
+  description: A sleek black dress sporting a MNK window.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/black_dress.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/black_dress.rsi
+    # femaleMask: UniformTop
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformMNKGymBra
+  name: MNK gym bra
+  description: Maximum performance with MNK sweat blockers.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/gym_bra.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/gym_bra.rsi
+    # femaleMask: NoMask
+
+- type: entity
+  parent: ClothingUniformSkirtBase
+  id: ClothingUniformMNKOfficeSkirt
+  name: MNK office skirt
+  description: An MNK outfit within office dress code.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/office_skirt.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/office_skirt.rsi
+    # femaleMask: NoMask
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformMNKTracksuitBlack
+  name: MNK black tracksuit
+  description: A set of light MNK athletic clothing.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/tracksuit.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/tracksuit.rsi
+    # femaleMask: NoMask
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformMNKUnderGarment
+  name: MNK under garment
+  description: MNK ensured comfort for the important bits.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/under_garments.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/under_garments.rsi
+
+- type: entity
+  parent: IDCardStandard
+  id: CourierIDCard
+  name: mail carrier ID card # Frontier: courier<mail carrier
+  components:
+  - type: Sprite
+    layers:
+    - state: default
+    - sprite: _NF/Objects/Misc/id_cards.rsi # Frontier - _DV/Objects/Misc/id_cards.rsi<_NF/Objects/Misc/id_cards.rsi
+      state: idmailcarrier # Frontier - nyanomailcarrier<idmailcarrier
+  - type: PresetIdCard
+    job: MailCarrier # Frontier - Courier<MailCarrier
+
+- type: entity
+  parent: BasePDA
+  id: CourierPDA
+  name: mail carrier PDA # Frontier: courier PDA<mail carrier PDA
+  description: Smells like unopened letters.
+  components:
+  - type: Sprite
+    sprite: _NF/Objects/Devices/pda.rsi
+  - type: Pda
+    id: CourierIDCard
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-mailcarrier
+  - type: PdaBorderColor
+    borderColor: "#e39751"
+    accentVColor: "#050c4d"
+  - type: Icon
+    sprite: _NF/Objects/Devices/pda.rsi
+    state: pda-mailcarrier
+  # - type: CartridgeLoader # DeltaV - Courier Performance # Frontier - pushed to cartridge loadouts
+    # preinstalled:
+      # - CrewManifestCartridge
+      # - NotekeeperCartridge
+      # - NewsReaderCartridge
+      # - MailMetricsCartridge
+
+- type: entity
+  id: CrateMaterialUranium
+  parent: CrateUranium
+  name: uranium crate
+  description: 90 sheets of uranium.
+  components:
+  - type: StorageFill
+    contents:
+      - id: SheetUranium
+        amount: 3
+
+- type: entity
+  id: CrateNPCSpaceKoi
+  parent: CrateLivestock
+  name: space koi crate
+  description: A crate containing five space koi.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: MobRedBlackKoi
+        - id: MobGoldBlackKoi
+        - id: MobRedCircleKoi
+        - id: MobBloodSkeletonKoi
+        - id: MobSpaceGlowKoi
+
+- type: entity
+  id: CrateVendingMachineRestockPrideFilled
+  parent: CratePlasticBiodegradable # Frontier: CratePlastic<CratePlasticBiodegradable
+  components:
+  - type: StorageFill
+    contents:
+      - id: VendingMachineRestockPride
+        amount: 2
+
+- type: entity
+  id: CrateVendingMachineRestockSalvageEquipmentFilled
+  parent: CratePlasticBiodegradable # Frontier: CratePlastic<CratePlasticBiodegradable
+  name: Salvage restock crate
+  description: Contains a restock box for the salvage vendor.
+  components:
+  - type: StorageFill
+    contents: []
+
+- type: entity
+  id: DeepFryerMachineCircuitboard
+  parent: BaseMachineCircuitboard
+  name: deep fryer machine board
+  components:
+    - type: Sprite
+      state: service
+    - type: MachineBoard
+      prototype: KitchenDeepFryer
+      requirements: # Frontier
+        Capacitor: 1 # Frontier stackRequirements<requirements
+        MatterBin: 1 # Frontier stackRequirements<requirements
+      stackRequirements:
+        Steel: 4
+        Glass: 2
+        Cable: 5
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkBubbleTeaGlass
+  name: bubble tea glass
+  description: Big straw not included.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: BubbleTea
+          Quantity: 30
+  - type: Icon
+    sprite: Nyanotrasen/Objects/Consumable/Drinks/bubbletea.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkPinkDrinkGlass
+  name: pink drink glass
+  description: Entire civilizations have crumbled trying to decide if this drink really tastes like pink...
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: PinkDrink
+          Quantity: 30
+  - type: Icon
+    sprite: Nyanotrasen/Objects/Consumable/Drinks/pinkdrink.rsi
+    state: icon
+
+- type: entity
+  name: Prize Figurine Spawner
+  id: FigureSpawner
+  parent: MarkerBase
+  components:
+    - type: Sprite
+      layers:
+        - state: red
+        - sprite: Objects/Fun/mech_figurines.rsi
+          state: ripley
+    - type: RandomSpawner
+      prototypes:
+        - ToyAi
+        - ToyNuke
+        - ToyFigurinePassenger
+        - ToyGriffin
+        - ToyHonk
+        - ToyIan
+        - ToyMarauder
+        - ToyMauler
+        - ToyGygax
+        - ToyOdysseus
+        - ToyOwlman
+        - ToyDeathRipley
+        - ToyPhazon
+        - ToyFireRipley
+        - ToyReticence
+        - ToyRipley
+        - ToySeraph
+        - ToyDurand
+        - ToySkeleton
+        - MysteryFigureBox
+      chance: 0.5
+      offset: 0.2
+
+- type: entity
+  name: moldy loaf
+  parent: FoodBreadBase
+  id: FoodBreadMoldy
+  description: It's still good enough to eat, just eat around the moldy bits.
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _Asbestos/FrontierUpstream/Objects/Consumable/Food/Baked/bread.rsi
+      state: moldy
+  - type: SliceableFood
+    slice: FoodBreadMoldySlice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 60
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 20
+        - ReagentId: Mold
+          Quantity: 28
+
+- type: entity
+  name: cheese curds
+  parent: FoodBakingBase
+  id: FoodCheeseCurds
+  description: Not to be mistaken for curd cheese. Tasty deep fried.
+  components:
+  - type: FlavorProfile
+    flavors:
+      - cheesy
+  - type: Sprite
+    sprite: Nyanotrasen/Objects/Consumable/Food/cheese.rsi
+    state: cheesecurds
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 3
+        reagents:
+        - ReagentId: Protein
+          Quantity: 3
+
+# Mozzarella
+
+- type: entity
+  parent: FoodMealOmelette
+  id: FoodMealCheeseOmelette # NF: FoodMealCheeseOmelette < FoodMealOmelette
+  name: cheese omelette
+  description: Cheesy.
+  components:
+  - type: Item
+    storedOffset: 0,-1
+  - type: FlavorProfile
+    flavors:
+      - egg
+      - cheesy
+  - type: Sprite
+    sprite: Objects/Consumable/Food/meals.rsi
+    state: omelette
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 9
+        - ReagentId: Flavorol
+          Quantity: 5
+# Tastes like egg, cheese.
+
+- type: entity
+  name: cotton salad
+  parent: FoodBowlBase
+  id: FoodMothCottonSalad
+  description: A salad with added cotton and a basic dressing. Presumably moths are around.
+  components:
+  - type: FlavorProfile
+    flavors:
+      - cheesy
+      - leafy
+      - bread
+  - type: Sprite
+    sprite: Nyanotrasen/Objects/Consumable/Food/moth.rsi
+    state: cottonsalad
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 6
+  - type: Edible
+    requiresSpecialDigestion: true
+  - type: MothFood # Frontier
+#Tastes like cheese, salad and bread
+
+- type: entity
+  name: cotton soup
+  parent: FoodBowlBase
+  id: FoodMothCottonSoup
+  description: A soup made from raw cotton in a flavourful vegetable broth. Enjoyed only by moths and the criminally tasteless.
+  components:
+  - type: FlavorProfile
+    flavors:
+      - cotton
+  - type: Sprite
+    sprite: Nyanotrasen/Objects/Consumable/Food/moth.rsi
+    state: cottonsoup
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 6
+        - ReagentId: Water
+          Quantity: 4
+  - type: Edible
+    requiresSpecialDigestion: true
+  - type: MothFood # Frontier
+#Tastes like cotton and broth
+
+- type: entity
+  name: moffin
+  parent: FoodBakedBase
+  id: FoodMothMoffin
+  description: A delicious, spongy and dusty little cake.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Objects/Consumable/Food/moth.rsi
+    layers:
+      - state: moffin
+        map: [ "enum.DamageStateVisualLayers.Base" ]
+    netsync: false
+  - type: RandomSprite
+    available:
+      - enum.DamageStateVisualLayers.Base:
+          moffin: ""
+      - enum.DamageStateVisualLayers.Base:
+          moffin2: ""
+      - enum.DamageStateVisualLayers.Base:
+          moffin3: ""
+  - type: FlavorProfile
+    flavors:
+      - muffin
+      - cotton
+      - fiber
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 7
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: MothFood # Frontier
+  - type: Edible
+    requiresSpecialDigestion: true
+
+#Tastes like muffin, dust and lint
+
+- type: entity
+  name: mothmallow tray
+  parent: FoodBakedBase
+  id: FoodMothMothmallow
+  description: A light and fluffy vegan marshmallow flavoured with vanilla and rum. These are known to the moths as cloud squares.
+  components:
+  - type: FlavorProfile
+    flavors:
+      - vanilla
+      - sweet
+      - sublime
+  - type: SliceableFood
+    count: 5
+    slice: FoodMothMothmallowSlice
+  - type: Sprite
+    sprite: Nyanotrasen/Objects/Consumable/Food/moth.rsi
+    state: mothmallow
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Sugar
+          Quantity: 10
+  - type: MothFood # Frontier
+  # Frontier: edible without special requirements
+  # - type: Edible
+  #   requiresSpecialDigestion: true
+  # End Frontier
+#Tastes like vanilla and clouds.
+
+- type: entity
+  name: mothmallow slice
+  parent: FoodBakedBase
+  id: FoodMothMothmallowSlice
+  description: Fluffy little clouds of joy- in a strangely moth-like form and colour.
+  components:
+  - type: FlavorProfile
+    flavors:
+      - vanilla
+      - sweet
+      - sublime
+  - type: Sprite
+    sprite: Nyanotrasen/Objects/Consumable/Food/moth.rsi
+    state: mothmallow-slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 7
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Sugar
+          Quantity: 2
+  - type: MothFood # Frontier
+  # Frontier: edible without special requirements
+  # - type: Edible
+  #   requiresSpecialDigestion: true
+  # End Frontier
+#Tastes like vanilla and clouds.
+
+- type: entity
+  name: cheese cotton pizza
+  parent: FoodPizzaBase
+  id: FoodMothPizzaCotton
+  description: A crime to some, a delicious pizza to others. Cotton and cheese.
+  components:
+  - type: FlavorProfile
+    flavors:
+      - bread
+      - cotton
+      - cheesy
+  - type: SliceableFood
+    slice: FoodMothPizzaCottonSlice
+  - type: Sprite
+    sprite: Nyanotrasen/Objects/Consumable/Food/moth.rsi
+    state: pizza-cotton
+  - type: Edible
+    requiresSpecialDigestion: true
+  - type: MothFood # Frontier
+
+- type: entity
+  name: slice of cheese cotton pizza
+  parent: FoodPizzaSliceBase
+  id: FoodMothPizzaCottonSlice
+  description: White as a sheet of paper.
+  components:
+  - type: FlavorProfile
+    flavors:
+      - bread
+      - cotton
+      - cheesy
+  - type: Sprite
+    sprite: Nyanotrasen/Objects/Consumable/Food/moth.rsi
+    state: pizza-cotton-slice
+  - type: Edible
+    requiresSpecialDigestion: true
+  - type: MothFood # Frontier
+# Tastes like crust, cotton, cheese
+
+# Sweets
+
+- type: entity
+  name: prepacked sustenance bar
+  parent: BaseItem
+  id: FoodPSB
+  description: The PSB is a densely packed, nutrient-rich, artificially flavored and colored food bar specifically made to accomodate all species during food shortages.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Objects/Consumable/Food/ration.rsi
+    state: psb
+  - type: Item
+    size: Tiny
+  - type: SpawnItemsOnUse
+    items:
+      - id: FoodPSBTrash
+      - id: FoodPSBBarSoy
+        prob: 0.3
+        orGroup: PSB
+      - id: FoodPSBBarCheese
+        prob: 0.3
+        orGroup: PSB
+      - id: FoodPSBBarMeat
+        prob: 0.3
+        orGroup: PSB
+      - id: FoodPSBBarVegetable
+        prob: 0.3
+        orGroup: PSB
+      - id: FoodPSBBarMint
+        prob: 0.2
+        orGroup: PSB
+      - id: FoodPSBBarNeapolitan
+        prob: 0.2
+        orGroup: PSB
+      - id: FoodPSBBarBrownie
+        prob: 0.2
+        orGroup: PSB
+      - id: FoodPSBBarBanana
+        prob: 0.1
+        orGroup: PSB
+      - id: FoodPSBBarWonka
+        prob: 0.1
+        orGroup: PSB
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+
+- type: entity
+  name: banana sustenance bar
+  parent: FoodPSBBase
+  id: FoodPSBBarBanana
+  description: "A densely packed, nutrient-rich sustenance bar. This one is banana milkshake flavored: banana and milk."
+  components:
+  - type: FlavorProfile
+    flavors:
+      - banana
+      - milk
+  - type: Sprite
+    state: psb-bar-banana
+  - type: Item
+
+- type: entity
+  name: brownie sustenance bar
+  parent: FoodPSBBase
+  id: FoodPSBBarBrownie
+  description: A densely packed, nutrient-rich sustenance bar. This one is brownie flavored.
+  components:
+  - type: FlavorProfile
+    flavors:
+      - mrebrownie
+  - type: Sprite
+    state: psb-bar-brownie
+  - type: Item
+
+- type: entity
+  name: cheese sustenance bar
+  parent: FoodPSBBase
+  id: FoodPSBBarCheese
+  description: "A densely packed, nutrient-rich sustenance bar. This one is three-cheese flavored: parmesan, mozzarella, and cheddar."
+  components:
+  - type: FlavorProfile
+    flavors:
+      - cheesy
+  - type: Sprite
+    state: psb-bar-cheese
+  - type: Item
+
+- type: entity
+  name: meat sustenance bar
+  parent: FoodPSBBase
+  id: FoodPSBBarMeat
+  description: A densely packed, nutrient-rich sustenance bar. This one is meat and pepper flavored.
+  components:
+  - type: FlavorProfile
+    flavors:
+      - meaty
+      - peppery
+  - type: Sprite
+    state: psb-bar-meat
+  - type: Item
+
+- type: entity
+  name: mint sustenance bar
+  parent: FoodPSBBase
+  id: FoodPSBBarMint
+  description: "A densely packed, nutrient-rich sustenance bar. This one is mint choco chip flavored: peppermint, dark chocolate, and potato chips."
+  components:
+  - type: FlavorProfile
+    flavors:
+      - chocolate
+      - salty
+      - minty
+  - type: Sprite
+    state: psb-bar-mint
+  - type: Item
+
+- type: entity
+  name: neapolitan sustenance bar
+  parent: FoodPSBBase
+  id: FoodPSBBarNeapolitan
+  description: "A densely packed, nutrient-rich sustenance bar. This one is neapolitan flavored: strawberry, vanilla, and chocolate."
+  components:
+  - type: FlavorProfile
+    flavors:
+      - sweet
+      - vanilla
+      - chocolate
+  - type: Sprite
+    state: psb-bar-neapolitan
+  - type: Item
+
+- type: entity
+  name: soy sustenance bar
+  parent: FoodPSBBase
+  id: FoodPSBBarSoy
+  description: A densely packed, nutrient-rich sustenance bar. This one is mixed-herb flavored.
+  components:
+  - type: FlavorProfile
+    flavors:
+      - fiber
+  - type: Sprite
+    state: psb-bar-soy
+  - type: Item
+
+- type: entity
+  name: vegetable sustenance bar
+  parent: FoodPSBBase
+  id: FoodPSBBarVegetable
+  description: "A densely packed, nutrient-rich sustenance bar. This one is vegetable flavored: lettuce, carrots and potato."
+  components:
+  - type: FlavorProfile
+    flavors:
+      - water
+      - carrot
+      - potato
+  - type: Sprite
+    state: psb-bar-vegetable
+  - type: Item
+
+- type: entity
+  name: wonka sustenance bar
+  parent: FoodPSBBase
+  id: FoodPSBBarWonka
+  description: "A densely packed, nutrient-rich sustenance bar. This one is split into three flavors, making up a typical meal: tomato soup, roast pumpkin, and blueberry pie."
+  components:
+  - type: FlavorProfile
+    flavors:
+      - tomato
+      - sweet
+      - savory
+  - type: Sprite
+    state: psb-bar-wonka
+  - type: Item
+
+- type: entity
+  parent: FoodSnackBase
+  id: FoodPSBBase
+  abstract: true
+  components:
+  - type: Item
+  - type: Sprite
+    sprite: Nyanotrasen/Objects/Consumable/Food/ration.rsi
+    netsync: false
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15 # Too compacted for anything more
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 15
+  - type: Tag
+    tags:
+    - Meat
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: FoodPacketTrash
+  id: FoodPSBTrash
+  name: psb wrapper
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Objects/Consumable/Food/ration.rsi
+    state: psb-trash
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: BaseItem
+  id: Gavel
+  name: gavel
+  description: A hardwood mallet made to keep order in the court.
+  components:
+    - type: Sprite
+      sprite: _DV/Objects/Specific/Justice/gavel.rsi
+      layers:
+        - state: icon
+    - type: MeleeWeapon
+      wideAnimationRotation: -90
+      damage:
+        types:
+          Blunt: 2
+    - type: Item
+      size: Small
+      sprite: _DV/Objects/Specific/Justice/gavel.rsi
+    - type: Tag
+      tags:
+        - Gavel
+
+- type: entity
+  parent: BaseItem
+  id: GavelBlock
+  name: gavel block
+  description: A hardwood block that, when hit with a gavel, emits an aura of authority.
+  components:
+    - type: Sprite
+      sprite: _DV/Objects/Specific/Justice/gavelblock.rsi
+      layers:
+        - state: icon
+    - type: Item
+      size: Small
+    - type: Clickable
+    - type: EmitSoundOnInteractUsing
+      sound:
+        # path: /Audio/_DV/Items/gavel.ogg # Frontier
+        collection: NFGavel # Frontier
+      whitelist:
+        tags:
+          - Gavel
+
+- type: entity
+  id: HandheldHealthAnalyzerEmpty
+  parent: HandheldHealthAnalyzer
+  suffix: Empty
+  components:
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+
+- type: entity
+  id: HandheldHealthAnalyzerUnpowered
+  parent: [BaseItem, RecyclableItemDeviceSmall] # Frontier: added RecyclableItemDeviceSmall
+  name: health analyzer
+  suffix: Always Powered
+  description: A hand-held body scanner capable of distinguishing vital signs of the subject.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/healthanalyzer.rsi
+    state: icon
+    layers:
+      - state: icon
+      - state: analyzer
+        shader: unshaded
+        visible: true
+        map: [ "enum.PowerDeviceVisualLayers.Powered" ]
+  - type: Item
+    heldPrefix: analyzer
+    storedRotation: -90
+  - type: ActivatableUI
+    key: enum.HealthAnalyzerUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.HealthAnalyzerUiKey.Key:
+        type: HealthAnalyzerBoundUserInterface
+  - type: ItemToggle
+    onUse: false
+  - type: HealthAnalyzer
+    scanningEndSound:
+      path: "/Audio/Items/Medical/healthscanner.ogg"
+  - type: Tag
+    tags:
+      - DiscreteHealthAnalyzer
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerCellSlotVisuals.Enabled:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false }
+  - type: GuideHelp
+    guides:
+    - MedicalDoctor
+  - type: StaticPrice # Frontier
+    price: 30 # Frontier
+
+- type: entity
+  parent: HolofanProjector
+  id: HolofanProjectorBorg
+  name: integrated holofan
+  description: Stops idiots from causing more crew harm during atmospheric emergencies. Installed directly into an engineering cyborg, it recharges over time.
+  components:
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+        startingItem: PowerCellMicroreactor
+        disableEject: true
+        swap: false
+
+- type: entity
+  parent: EnergySwordDouble
+  id: HyperEutacticBlade
+  name: hypereutactic-blade
+  description: A supermassive weapon envisioned to cleave the very fabric of space and time itself in twain, the hypereutactic blade dynamically flash-forges a hypereutactic crystaline nanostructure capable of passing through most known forms of matter like a hot knife through butter.
+  components:
+  - type: MeleeWeapon
+    wideAnimationRotation: 180
+    attackRate: 0.8 #0.7 and below is too slow
+    angle: 100
+    range: 2.0
+    damage:
+      types:
+        Blunt: 4.5
+  - type: ItemToggleMeleeWeapon
+    activatedSoundOnSwing:
+      path: /Audio/Weapons/eblademiss.ogg
+      params:
+        volume: -3
+        variation: 0.250
+    activatedDamage:
+      types:
+        Slash: 20
+        Heat: 20
+        Structural: 20
+  - type: MeleeRequiresWield
+  - type: HeldSpeedModifier #slowdown is what balances this compared to a dsword
+    walkModifier: 0.6
+    sprintModifier: 0.6
+  - type: UseDelay
+    delay: 1.5
+  - type: Sprite
+    sprite: Objects/Weapons/Melee/hypereutactic_blade.rsi
+    layers:
+    - state: hypereutactic
+    - state: hypereutactic_blade
+      color: "#FFFFFF"
+      visible: false
+      shader: unshaded
+      map: [ "blade" ]
+    - state: hypereutactic_gem
+      color: "#FFFFFF"
+      visible: false
+      shader: unshaded
+      map: [ "gem" ]
+  - type: Item
+    size: Small
+    sprite: Objects/Weapons/Melee/hypereutactic_blade_inhands.rsi
+  - type: Reflect
+    reflectProb: .75 #Frontier: 1 < 0.75, total reflection is too OP, already changed on upstream
+    spread: 75
+
+# Borgs
+
+- type: entity
+  parent: BaseIdChip
+  id: IdChipBasic
+  suffix: Basic
+  components:
+  - type: Access
+    tags:
+    - Maintenance
+    - External # Frontier - no need for Research or Robotics, but we want external
+
+- type: entity
+  parent: BaseIdChip
+  id: IdChipPirate
+  name: bootleg identification chip
+  suffix: Pirate
+  description: An identification circuit printed on... wood? Seems like a jerry-rigged solution, but does the job.
+  components:
+  - type: Sprite
+    sprite: _DV/Objects/Specific/Robotics/pirate_id_chip.rsi
+  - type: Access
+    tags:
+    - Maintenance
+    - External 
+    - Pirate
+  - type: IdCard
+    fullName: Freelancer Cyborg
+    nameLocId: pirate-borg-id-chip-owner-name-job-title-text
+    fullNameLocId: pirate-borg-id-chip-owner-full-name-job-title-text
+
+# Xorg Chips - Frontier
+
+- type: entity
+  parent: BaseIdChip
+  id: IdChipSyndie
+  name: syndicate identification chip
+  suffix: Syndie, Copying
+  description: A sinister looking ID chip for nefarious cyborgs. # description
+  components:
+  - type: Sprite
+    sprite: _DV/Objects/Specific/Robotics/syndie_id_chip.rsi
+  - type: Access
+    tags:
+    - SyndicateAgent
+    - NuclearOperative
+  # Frontier begin
+  - type: IdCard
+    fullName: Syndicate Cyborg
+    nameLocId: syndicate-borg-id-chip-owner-name-job-title-text
+    fullNameLocId: syndicate-borg-id-chip-owner-full-name-job-title-text
+  # Frontier end
+  - type: AgentIDCard
+  - type: ActivatableUI
+    key: enum.AgentIDCardUiKey.Key
+    inHandsOnly: true
+  - type: UserInterface
+    interfaces:
+      enum.AgentIDCardUiKey.Key:
+        type: AgentIDCardBoundUserInterface
+
+# Pirate Chips - Frontier
+
+- type: entity
+  name: kanabou
+  parent: [BaseC2Contraband, BaseItem] # Frontier: added BaseC2Contraband
+  id: Kanabou
+  description: The classic oni weapon, for those that forgo subtlety.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Objects/Weapons/Melee/kanabou.rsi
+    state: icon
+  - type: Item
+    size: Normal
+  - type: MeleeWeapon
+    attackRate: 0.75
+    range: 1.75
+    damage:
+      types:
+        Blunt: 16
+    soundHit:
+      path: /Audio/Nyanotrasen/Weapons/club.ogg
+    bluntStaminaDamageFactor: 1.60 # 25.6 stamina damage
+#  - type: MeleeStaminaCost
+#    swing: 10
+#    wieldCoefficient: 0.35 #if wielded you will only consume 3.5 stam its a weapon after all
+  - type: Wieldable
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Blunt: 14
+  - type: Clothing
+    sprite: Nyanotrasen/Objects/Weapons/Melee/kanabou.rsi
+    quickEquip: false
+    slots:
+    - back
+
+- type: entity
+  name: katana
+  suffix: Dulled
+  parent: BaseItem
+  id: KatanaDulled
+  description: Ancient craftwork made with not so ancient plasteel. This one has been dulled.
+  components:
+  - type: Tag
+    tags:
+    - Katana
+  - type: Sprite
+    sprite: Objects/Weapons/Melee/katana.rsi
+    state: icon
+  - type: MeleeWeapon
+    wideAnimationRotation: -135 #Frontier
+    attackRate: 1.25 #Frontier: Changed to match non-dull version
+    damage:
+      types:
+        Blunt: 5
+        Slash: 1
+  - type: Item
+    size: Normal
+    sprite: Objects/Weapons/Melee/katana.rsi
+
+- type: entity
+  id: KitchenDeepFryer
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  name: deep fryer
+  description: An industrial deep fryer. A big hit at state fairs!
+  components:
+  - type: Transform
+    noRot: false
+  - type: Sprite
+    netsync: false
+    sprite: Nyanotrasen/Structures/Machines/deep_fryer.rsi
+    layers:
+      - state: off-0
+      - map: ["enum.SolutionContainerLayers.Fill"]
+        state: off-1
+  - type: AmbientSound
+    volume: -4
+    range: 5
+    enabled: false
+    sound:
+      path: /Audio/Nyanotrasen/Ambience/Objects/deepfryer_sizzling.ogg
+  - type: SolutionContainerVisuals
+    maxFillLevels: 8
+    fillBaseName: off-
+  - type: Anchorable
+  - type: Pullable
+  - type: Rotatable
+    rotateWhilePulling: false
+  - type: Physics
+    bodyType: Static
+  - type: Climbable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.30,-0.25,0.30,0.45"
+        density: 600
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+
+  - type: SolutionContainerManager
+    solutions:
+      vat_oil:
+        maxVol: 100
+  - type: DrainableSolution
+    solution: vat_oil
+  - type: ExaminableSolution
+    solution: vat_oil
+  - type: InjectableSolution
+    solution: vat_oil
+  - type: RefillableSolution
+    solution: vat_oil
+  - type: Edible
+    edible: Drink
+    solution: vat_oil
+    destroyOnEmpty: false
+    utensil: Spoon #Frontier added
+  - type: Appearance
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpillBehavior
+        solution: vat_oil
+      - !type:ChangeConstructionNodeBehavior # Delta-V
+        node: machineFrame # Delta-V
+  - type: ApcPowerReceiver
+    powerLoad: 300
+  - type: Machine
+    board: DeepFryerMachineCircuitboard
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - vat_entities
+  - type: ContainerContainer
+    containers:
+      vat_entities: !type:Container
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: PowerSwitch
+
+# Frontier: Halloween special
+
+- type: entity
+  id: KitchenDeepFryerCauldron
+  parent: KitchenDeepFryer
+  name: cauldron
+  description: A mysterious and mystical cauldron, sputtering with magical energy. Or is that oil?
+  suffix: Holiday Special
+  components:
+  - type: Sprite
+    sprite: _NF/Structures/Machines/cauldron.rsi
+    snapCardinals: true
+  - type: SolutionContainerVisuals
+    maxFillLevels: 8
+# End Frontier
+
+- type: entity
+  name: syringe gun
+  parent: BaseStorageItem
+  id: LauncherSyringe
+  description: Load full of poisoned syringes for optimal fun.
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Cannons/syringe_gun.rsi
+    layers:
+    - state: syringe_gun
+  - type: Storage
+    maxItemSize: Normal
+    grid:
+    - 0,0,2,0
+    whitelist:
+      tags:
+      - SyringeGunAmmo
+  - type: Gun
+    fireRate: 1
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    - FullAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/syringe_gun.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/Empty/empty.ogg
+    clumsyProof: true
+  - type: ContainerAmmoProvider
+    container: storagebase
+  - type: Item
+    size: Large
+    shape:
+    - 0,0,2,1
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        ents: []
+
+# shoots bullets instead of throwing them, no other changes
+
+- type: entity
+  parent: NFBasePDACartridge
+  id: MailMetricsCartridge
+  name: mail metrics cartridge
+  description: A cartridge that tracks statistics related to mail deliveries.
+  components:
+  - type: Sprite
+    sprite: _DV/Objects/Devices/cartridge.rsi
+    state: cart-mail
+  - type: Icon
+    sprite: _DV/Objects/Devices/cartridge.rsi
+    state: cart-mail
+  - type: Cartridge
+    programName: mail-metrics-program-name
+    icon:
+      sprite: Nyanotrasen/Objects/Specific/Mail/mail.rsi
+      state: icon
+    readonly: true # Frontier
+
+- type: entity
+  id: MailTeleporter
+  parent: BaseStructureDynamic
+  name: mail teleporter
+  suffix: Frontier
+  description: Teleports mail addressed to the crew of this station.
+  components:
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Sprite
+    netsync: false
+    sprite: Nyanotrasen/Structures/mailbox.rsi
+    layers:
+    - state: icon
+    - state: unlit
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 0
+  - type: ApcPowerReceiver
+    powerLoad: 1000 # TODO if we keep this make it spike power draw when teleporting
+    powerDisabled: false # Frontier - true<false Start on
+  - type: ExtensionCableReceiver
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: {visible: true}
+          False: {visible: false}
+  - type: PowerSwitch
+  - type: ShipyardSellCondition # Frontier
+    blockSale: true # Frontier
+    reason: shipyard-console-station-resources # Frontier
+    allowedShipyardTypes: # Frontier: mail profits removed, sector in shambles
+    - Syndicate # Frontier
+    - BlackMarket # Frontier
+
+- type: entity
+  name: mail trolley
+  id: MailTrolley
+  parent: [BaseStructureDynamic, StructureWheeled]
+  description: Perfect for all your package delivery needs.
+  components:
+    - type: Sprite
+      noRot: true
+      sprite: _Starlight/Objects/Specific/Cargo/mail_cart.rsi
+      layers:
+      - state: cart
+      - map: [ "enum.StorageContainerVisualLayers.Fill" ]
+        visible: false
+    - type: Rotatable
+    - type: InteractionOutline
+    - type: Storage
+      maxItemSize: Ginormous
+      grid:
+      - 0,0,17,7
+      quickInsert: true
+      whitelist:
+        components:
+        - Delivery
+        - WrappedParcel
+      blacklist:
+        sizes:
+        - Normal
+        - Small
+        - Tiny
+    - type: StorageContainerVisuals
+      maxFillLevels: 3
+      fillBaseName: cart_boxes
+    - type: Fixtures
+      fixtures:
+        fix1:
+          shape:
+            !type:PhysShapeCircle
+            radius: 0.3
+          density: 250
+          layer:
+          - MobLayer
+          mask:
+          - MobMask
+    - type: Damageable
+      damageContainer: Inorganic
+      damageModifierSet: Metallic
+    - type: Destructible
+      thresholds:
+        - trigger:
+            !type:DamageTrigger
+            damage: 400
+          behaviors:
+            - !type:DoActsBehavior
+              acts: [ "Destruction" ]
+        - trigger:
+            !type:DamageTrigger
+            damage: 200
+          behaviors:
+            - !type:EmptyAllContainersBehaviour
+            - !type:DoActsBehavior
+              acts: ["Destruction"]
+            - !type:PlaySoundBehavior
+              sound:
+                collection: MetalBreak
+    - type: Appearance
+    - type: UserInterface
+      interfaces:
+        enum.StorageUiKey.Key:
+          type: StorageBoundUserInterface
+    - type: ContainerContainer
+      containers:
+        storagebase: !type:Container
+          ents: []
+    - type: DnaSubstanceTrace
+
+- type: entity
+  parent: BaseFlatpack
+  id: MailTrolleyFlatpack
+  name: mail trolley flatpack
+  description: A flatpack used for constructing a mail trolley.
+  components:
+  - type: Flatpack
+    entity: MailTrolley
+  - type: StaticPrice
+    price: 500 # 0.96 * base value of input materials
+
+- type: entity
+  parent: MaterialBase
+  id: MaterialBluespace
+  suffix: Full
+  name: bluespace crystal
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Objects/Materials/materials.rsi
+    layers:
+      - state: bluespace_3
+        map: ["base"]
+  - type: Appearance
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      Bluespace: 100
+  - type: Tag
+    tags:
+      - BluespaceCrystal
+      - RawMaterial
+  - type: Stack
+    stackType: Bluespace
+    baseLayer: base
+    layerStates:
+      - bluespace
+      - bluespace_2
+      - bluespace_3
+    count: 5
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: MaterialBluespace
+  id: MaterialBluespace1
+  suffix: 1
+  components:
+  - type: Sprite
+    layers:
+    - state: bluespace
+      map: ["base"]
+  - type: Stack
+    count: 1
+
+- type: entity
+  id: McServiceTechFabCircuitboard
+  parent: ServiceTechFabCircuitboard
+  name: mcservice techfab machine board
+  description: A machine printed circuit board for a mcservice techfab
+  components:
+    - type: MachineBoard
+      prototype: McServiceTechFab
+
+- type: entity
+  parent: PosterBase
+  id: MemorialDisplay
+  name: Memorial Display
+  description: "A running list of those who have held back nothing and given everything in the expansion of the Frontier."
+  components:
+  - type: Sprite
+    sprite: _NF/Structures/Wallmounts/memorial_sign.rsi
+    state: memorial
+
+- type: entity
+  name: mini syringe
+  parent: Syringe
+  description: A regular syringe, reshaped to fit inside of a gun.
+  id: MiniSyringe
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Chemistry/syringe.rsi
+    layers:
+      - state: minisyringe1
+        map: ["enum.SolutionContainerLayers.Fill"]
+        visible: false
+      - state: syringeproj
+  - type: SolutionContainerManager
+    solutions:
+      injector:
+        maxVol: 5
+  - type: Injector
+    minTransferAmount: 1
+    maxTransferAmount: 5
+    transferAmount: 5
+  - type: SolutionContainerVisuals
+    maxFillLevels: 3
+    fillBaseName: minisyringe
+    inHandsMaxFillLevels: 3
+    inHandsFillBaseName: -fill-
+  - type: EmbeddableProjectile
+    offset: "0,-0.1"
+    minimumSpeed: 3
+    removalTime: 0.25
+    embedOnThrow: false
+  - type: SolutionInjectWhileEmbedded
+    transferAmount: 0.5 # Frontier: 1 < 0.5
+    solution: injector
+    updateInterval: 2
+  - type: SolutionInjectOnEmbed
+    transferAmount: 0.5 # Frontier: 1 < 0.5
+    solution: injector
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.2
+        density: 5
+        mask:
+        - ItemMask
+        restitution: 0.3
+        friction: 0.2
+      projectile:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.1,-0.3,0.1,0.3"
+        hard: false
+        mask:
+        - Impassable
+        - BulletImpassable
+  - type: Projectile
+    deleteOnCollide: false
+    onlyCollideWhenShot: true
+    damage:
+      types:
+        Piercing: 5
+  - type: Tag
+    tags:
+    - Syringe
+    - Trash
+    - SyringeGunAmmo
+
+- type: entity
+  parent: BaseMobKoi
+  id: MobBloodSkeletonKoi
+  suffix: Blood Skeleton
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Starlight/Mobs/Aliens/Kois/blood_skeleton.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: alive
+
+- type: entity
+  parent: BaseMobKoi
+  id: MobGoldBlackKoi
+  suffix: Gold Black
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Starlight/Mobs/Aliens/Kois/gold_black.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: alive
+
+- type: entity
+  parent: SimpleMobBase
+  id: MobPibble
+  name: pitbull
+  description: Nanny dog. Or a lab mix depending on who is asking.
+  components:
+  - type: MeleeWeapon
+    hidden: true
+    soundHit:
+        path: /Audio/Effects/bite.ogg
+    angle: 0
+    animation: WeaponArcBite
+    damage:
+      types:
+        Slash: 4
+        Piercing: 8
+        Blunt: 1
+        Structural: 4
+  - type: MobState
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Nyanotrasen/Mobs/Pets/pitbull.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: pibble
+  - type: Physics
+  - type: Appearance
+  - type: Inventory
+    speciesId: pitbull
+    templateId: pet
+  - type: InventorySlots
+  - type: Strippable
+  - type: UserInterface
+    interfaces:
+      enum.StrippingUiKey.Key:
+        type: StrippableBoundUserInterface
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: pibble
+      Critical:
+        Base: pibble_dead
+      Dead:
+        Base: pibble_dead
+  - type: Butcherable
+    spawned:
+    - id: FoodMeat
+      amount: 3
+  - type: ReplacementAccent
+    accent: dog
+  - type: InteractionPopup
+    successChance: 0.7
+    interactSuccessString: petting-success-dog
+    interactFailureString: petting-failure-pibble
+    interactSuccessSound:
+      path: /Audio/Animals/small_dog_bark_happy.ogg
+  - type: DogVision
+  - type: NPCRetaliation
+  - type: FactionException
+  - type: NpcFactionMember
+    factions:
+      - PetsNT
+      - Pibble
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+  # Frontier
+#    blackboard:
+#      NavSmash: !type:Bool
+#        true
+  # End Frontier
+  - type: Grammar
+    attributes:
+      proper: true
+  - type: RandomMetadata
+    nameSegments: [NamesDogPitbull]
+
+- type: entity
+  parent: BaseMobKoi
+  id: MobRedBlackKoi
+  suffix: Red Black
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Starlight/Mobs/Aliens/Kois/red_black.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: alive
+
+- type: entity
+  parent: BaseMobKoi
+  id: MobRedCircleKoi
+  suffix: Red Circle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Starlight/Mobs/Aliens/Kois/red_circle.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: alive
+
+- type: entity
+  parent: BaseMobKoi
+  id: MobSpaceGlowKoi
+  suffix: Space Glow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Starlight/Mobs/Aliens/Kois/space_glow.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: alive
+    - map: [ "enum.DamageStateVisualLayers.BaseUnshaded" ]
+      state: unshaded
+      shader: unshaded
+  - type: PointLight
+    radius: 1.2
+    energy: 2
+    color: "#4faffb"
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: alive
+        BaseUnshaded: unshaded
+      Dead:
+        Base: dead
+
+- type: entity
+  name: mail bag
+  id: NFMailBag # Frontier: add NF prefix
+  parent: NFBaseClothingBeltStorageBag # Frontier: BaseStorageItem<NFBaseClothingBeltStorageBag
+  suffix: Frontier
+  description: Here's the mail, it never fails...
+  components:
+  # Frontier: layered sprite
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Belt/mailbag.rsi
+    layers:
+    - state: icon
+    - state: icon-on
+      visible: false
+      map: [ "enum.ToggleableVisuals.Layer" ]
+  - type: GenericVisualizer
+    visuals:
+      enum.ToggleableVisuals.Enabled:
+        enum.ToggleableVisuals.Layer:
+          True: { visible: true }
+          False: { visible: false }
+  # End Frontier: layered sprite
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Belt/mailbag.rsi
+    quickEquip: false
+    slots:
+        - belt
+  - type: Item
+    size: Large
+  - type: Storage
+    grid:
+      - 0,0,5,3
+    quickInsert: true
+    areaInsert: true
+    whitelist:
+      components:
+        - Delivery
+        - Envelope
+      tags: # Frontier
+        - MailCapsule # Frontier
+        - Paper
+        - Book
+  - type: MagnetPickup # Frontier
+    magnetEnabled: false
+    magnetCanBeEnabled: false
+  # Frontier: port toggle from White Dream
+  - type: ItemToggle
+    soundActivate: &soundActivate
+      collection: sparks
+      params:
+        variation: 0.25
+    soundDeactivate: *soundActivate
+    onUse: false
+    onAltUse: true
+    onActivate: false
+  - type: Appearance
+  # End Frontier
+
+- type: entity
+  parent: IDCardStandard
+  id: NFPrisonerIDCard # Frontier: move to NF
+  name: prisoner ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: orange
+    - sprite: _DV/Objects/Misc/id_cards.rsi
+      state: nyanoprisoner
+  - type: PresetIdCard
+    job: Prisoner
+
+- type: entity
+  parent: BasePDA
+  id: NFPrisonerPDA # Frontier: add NF prefix
+  name: prisoner PDA
+  description: Clear, so you can make sure there's nothing being smuggled inside.
+  components:
+  - type: Pda
+    id: NFPrisonerIDCard # Frontier: PrisonerIDCard < NFPrisonerIDCard
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-clear
+  - type: Icon
+    state: pda-clear
+
+- type: entity
+  parent: BaseOilJar
+  id: OilJarCorn
+  name: jar of vegetable oil # Frontier: corn<vegetable
+  description: A large tinted glass jar with a simple label of a corn stalk on it.
+  components:
+  - type: Sprite
+    layers:
+      - state: icon
+        map: ["enum.OpenableVisuals.Layer"]
+      - state: corn
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 100
+        reagents:
+        - ReagentId: Cornoil
+          Quantity: 100
+
+- type: entity
+  parent: BaseOilJar
+  id: OilJarGhee
+  name: jar of ghee
+  description: A large tinted glass jar with a simple label of butter sticks on it.
+  components:
+  - type: Sprite
+    layers:
+      - state: icon
+        map: ["enum.OpenableVisuals.Layer"]
+      - state: butter
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 100
+        reagents:
+        - ReagentId: OilGhee
+          Quantity: 100
+
+- type: entity
+  parent: BaseOilJar
+  id: OilJarOlive
+  name: jar of olive oil
+  description: A large tinted glass jar with a simple label of olives on it.
+  components:
+  - type: Sprite
+    layers:
+      - state: icon
+        map: ["enum.OpenableVisuals.Layer"]
+      - state: olives
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 100
+        reagents:
+        - ReagentId: OilOlive
+          Quantity: 100
+
+- type: entity
+  id: PartVulpkanin
+  parent: [BaseItem, BasePart] # Frontier: add BasePart, consistency with upstream
+  name: "vulpkanin body part"
+  abstract: true
+  components:
+  # Frontier: commented out lines below, inherited from BasePart
+  # - type: Damageable
+  #   damageContainer: Biological
+  # - type: BodyPart
+  # - type: ContainerContainer
+  #   containers:
+  #     bodypart: !type:Container
+  #       ents: []
+  # - type: StaticPrice #DynamicPrice
+  #   price: 100
+  # - type: Tag
+  #   tags:
+  #     - Trash
+  # End Frontier: inherited from BasePart
+  # Frontier: added lines below, consistency with upstream
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: Fat
+        Quantity: 3
+      - ReagentId: Blood
+        Quantity: 10
+  # End Frontier: consistency with upstream
+
+- type: entity
+  parent: PosterBase
+  id: PosterContrabandBreadLies
+  name: "Bread Lies"
+  description: "You have been lied to. There is no \"Big Bread.\" It is not real. Please stop looking for it."
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Structures/Wallmounts/Posters/Huvy.rsi
+    state: BreadLies
+
+- type: entity
+  parent: PosterBase
+  id: PosterContrabandSafetyMothSyndie
+  name: Syndie Moth - Nuclear Operation
+  description: Syndie Moth™ tells the viewer to keep the nuclear authentication disk unsecured. "Peace was never an option!"
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Structures/Wallmounts/Posters/safetymoth.rsi
+    state: safetymoth_0
+
+- type: entity
+  parent: PosterBase
+  id: PosterLegitBarDrinks
+  name: "Bar Poster"
+  description: "The Bartender is always there to hear your woes and get you plastered all at the same time. Go have a visit!"
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Structures/Wallmounts/Posters/Huvy.rsi
+    state: BAR
+
+- type: entity
+  parent: PosterBase
+  id: PosterLegitBotanyFood
+  name: "Fruit Basket"
+  description: "Botany is always hard at work! Stop by and enjoy the best they can offer!"
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Structures/Wallmounts/Posters/Huvy.rsi
+    state: BotanyFood
+
+- type: entity
+  parent: PosterBase
+  id: PosterLegitDejaVu
+  name: "Deja Vu Area"
+  description: "This is your first time here. If this station feels familiar, immediately alert a NanoTrasen employee."
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Structures/Wallmounts/Posters/Vordenburg.rsi
+    state: poster_dejavu
+
+- type: entity
+  parent: PosterBase
+  id: PosterLegitDontPanic
+  name: "Don't Panic"
+  description: "If there was ever something so soothing enough to keep me from panicking, it was a green blob floating through space with a pair of hands, a shiny red tongue, and big round teeth."
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Structures/Wallmounts/Posters/Vordenburg.rsi
+    state: poster_dontpanic
+
+- type: entity
+  parent: PosterBase
+  id: PosterLegitEatMeat
+  name: "Eat Meat!"
+  description: "Who needs fruit or veggies? EAT MEAT! Build those muscles and go fight in the arena to show them gains!"
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Structures/Wallmounts/Posters/Huvy.rsi
+    state: EATMEAT
+
+- type: entity
+  parent: PosterBase
+  id: PosterLegitHotDonkExplosion
+  name: "Donk!"
+  description: "Bite into a blast of flavour with any of our #1 rated fattening and unhealthy products for your enjoyment! DONK!"
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Structures/Wallmounts/Posters/Huvy.rsi
+    state: DONK
+
+- type: entity
+  parent: PosterBase
+  id: PosterLegitMedicate
+  name: "Take Your Meds"
+  description: "Possible side effects may include: nausea, upset stomach, inflammation, swelling of the face/throat, rash, fever, headache, dizziness, vomiting and/or diarrhea, easy bruising, seizures, insuppressible yawning, general feeling of discomfort or illness, hives, loss of voice, bleeding gums and/or eyeballs, loss of appetite, increased appetite, sudden onset of explosive crying, x-ray vision, slurred speech, impromptu levitation, incontinence, abrupt uncontrollable outburst of yodeling, insomnia, narcolepsy, leprosy, spontaneous growth of new limbs/genitalia, unstoppable back hair growth, weight loss, weight gain, shrinkage, colorblindness, rectal numbness, acute ability to taste colors, unquenchable bloodlust, restless fingernails, light-sensitivity, compulsion to wear schoolgirl uniforms, scurvy, eagerness to pursue mercenary life, violent craving for goat's blood, insurgent desire to develop a gambling addiction, itchy bumhole. Call your doctor for medical advice about these or any other side effects you may experience." #credit Chris Zappa
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Structures/Wallmounts/Posters/Velcroboy.rsi
+    state: poster_medicate
+
+- type: entity
+  parent: PosterBase
+  id: PosterLegitMoreBread
+  name: "More Bread!"
+  description: "There is not enough bread! MAKE MORE!"
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Structures/Wallmounts/Posters/Huvy.rsi
+    state: MoreBread
+
+- type: entity
+  parent: PosterBase
+  id: PosterLegitNoTouching
+  name: "No Touching"
+  description: "No touching!"
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Structures/Wallmounts/Posters/Velcroboy.rsi
+    state: poster_notouching
+
+- type: entity
+  parent: PosterBase
+  id: PosterLegitPieSlice
+  name: "Pie Poster"
+  description: "Pies are healthy and delicious! Beg your chef to start making some."
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Structures/Wallmounts/Posters/Huvy.rsi
+    state: PIE
+
+- type: entity
+  parent: PosterBase
+  id: PosterLegitPizzaHope
+  name: "Pizza Hope"
+  description: "In the darkest of times there is only one hope, PIZZA! Harass your local Quartermaster to order an emergency crate of pizza now!"
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Structures/Wallmounts/Posters/Huvy.rsi
+    state: PIZZA
+
+- type: entity
+  parent: PosterBase
+  id: PosterLegitSafetyMothBoH
+  name: Safety Moth - Bag of Holding
+  description: Safety Moth™ informs the viewer of the dangers of Bags of Holding. "Remember! Bags of Holding may be pretty, but they're also pretty dangerous! Never put one inside another!"
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Structures/Wallmounts/Posters/safetymoth.rsi
+    state: safetymoth_2
+
+- type: entity
+  parent: PosterBase
+  id: PosterLegitSafetyMothFires
+  name: Safety Moth - Fires
+  description: Safety Moth™ promotes safe handling of plasma and to keep firefighting equipment within hand reach.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Structures/Wallmounts/Posters/safetymoth.rsi
+    state: safetymoth_4
+
+- type: entity
+  parent: PosterBase
+  id: PosterLegitSafetyMothPills
+  name: Safety Moth - Pill Bottles
+  description: Safety Moth™ informs the viewer that leaving pills unsupervised on tables could lead to unforeseen consequences. "Hungry critters love to eat everything! Keep your pills safe in crates and pill bottles!"
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Structures/Wallmounts/Posters/safetymoth.rsi
+    state: safetymoth_9
+
+- type: entity
+  parent: PosterBase
+  id: PosterLegitSafetyMothPoisoning
+  name: Safety Moth - Poisoning
+  description: Safety Moth™ tells the viewer not to poison the station donuts.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Structures/Wallmounts/Posters/safetymoth.rsi
+    state: safetymoth_1
+
+- type: entity
+  parent: IDCardStandard
+  id: PrisonGuardIDCard
+  name: prison guard ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: default
+    - sprite: _DV/Objects/Misc/id_cards.rsi
+      state: nyanoprisonguard
+  - type: PresetIdCard
+    job: PrisonGuard
+
+- type: entity
+  parent: BaseSecurityPDA
+  id: PrisonGuardPDA
+  name: prison guard PDA
+  description: Red to hide the stains of prisoner blood.
+  components:
+  - type: Pda
+    id: PrisonGuardIDCard
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-security
+  - type: PdaBorderColor
+    borderColor: "#A32D26"
+    accentVColor: "#DFDFDF"
+#  - type: Icon
+#    state: pda-guard
+
+- type: entity
+  parent: Rickenbacker4003Instrument
+  id: Rickenbacker4001Instrument
+  name: Rickenbacker
+  suffix: Antag
+  description: It's the climax!
+  components:
+  - type: MeleeWeapon
+    soundHit:
+      path: /Audio/_DV/Weapons/electricguitarhit.ogg
+    bluntStaminaDamageFactor: 4.5
+    attackRate: 1.25
+    range: 1.85
+    damage:
+      types:
+        Blunt: 7
+  - type: Wieldable
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Blunt: 7
+        Shock: 2
+
+- type: entity
+  parent: BaseHandheldInstrument
+  id: Rickenbacker4003Instrument
+  name: Rickenbacker
+  description: Just a regular bass guitar.
+  components:
+  - type: Instrument
+    program: 33
+  - type: SwappableInstrument
+    instrumentList:
+      "Fingered": {33: 0}
+      "Pick": {34: 0}
+      "Slap": {36: 0}
+      "Slap (XTra Funky)": {37: 0}
+  - type: Sprite
+    sprite: _DV/Objects/Fun/Instruments/rickenbacker.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _DV/Objects/Fun/Instruments/rickenbacker.rsi
+  # - type: MeleeStaminaCost
+  #   swing: 10
+  #   wieldCoefficient: 0.40
+  - type: Tag
+    tags:
+    - StringInstrument
+  - type: MeleeWeapon
+    soundHit:
+      path: /Audio/_DV/Weapons/electricguitarhit.ogg
+    damage:
+      types:
+        Blunt: 7
+    bluntStaminaDamageFactor: 1.50 #13.5 stamina damage
+
+- type: entity
+  name: breaching hammer
+  parent: [BaseC2ContrabandUnredeemable, BaseItem] # Frontier: added BaseC2ContrabandUnredeemable
+  id: SecBreachingHammer
+  description: A large, heavy hammer with a long handle, used for breaking stones or other heavy material such as the skulls of violent criminals, also perfect for forcing your way through airlocks.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Objects/Weapons/Melee/breaching_hammer.rsi
+    state: icon
+  - type: Item
+    size: Huge
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    attackRate: 0.4
+    range: 1.70
+    damage:
+      types:
+        Blunt: 10
+        Piercing: 3
+        Structural: 15 #Frontier: 10<15
+    soundHit:
+      path: /Audio/Nyanotrasen/Weapons/club.ogg
+    bluntStaminaDamageFactor: 1.50 # 15 stamina damage
+#  - type: MeleeStaminaCost
+#    swing: 10
+#    wieldCoefficient: 0.5 #if wielded you will only consume 5
+  - type: Wieldable
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Blunt: 20
+        Piercing: 2
+        Structural: 85 #Frontier: 20<85
+  - type: Tool
+    qualities:
+      - Prying
+    speedModifier: 0.8
+  - type: Prying
+    pryPowered: !type:Bool
+      true
+    force: !type:Bool
+      true
+    useSound: /Audio/Items/jaws_pry.ogg
+  - type: Clothing
+    sprite: Nyanotrasen/Objects/Weapons/Melee/breaching_hammer.rsi
+    quickEquip: false
+    slots:
+    - back
+    - suitStorage # Frontier - Same as axe
+
+- type: entity
+  name: shinai
+  parent: BaseItem
+  id: Shinai
+  description: A bamboo sword, commonly used in kendo. Made some time after the realization that wooden swords hurt a lot.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Objects/Weapons/Melee/shinai.rsi
+    state: icon
+  - type: MeleeWeapon
+    attackRate: 1.25
+    range: 1.75
+    bluntStaminaDamageFactor: 2.0
+    damage:
+      types:
+        Blunt: 4
+    soundHit:
+      collection: WoodDestroy
+#  - type: MeleeStaminaCost
+#    swing: 5
+  - type: StaminaDamageOnHit
+    damage: 10
+  - type: Item
+    size: Normal
+    sprite: Nyanotrasen/Objects/Weapons/Melee/shinai.rsi
+  - type: DisarmMalus
+
+- type: entity
+  parent: BaseSign
+  id: SignConspiracyBoard
+  name: conspiracy board
+  description: Perfect for tracking the multiple layers of criminal activities.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Structures/Wallmounts/conspiracy_board.rsi
+    state: icon
+    offset: "0.5,0"
+    snapCardinals: false # Frontier
+
+- type: entity
+  parent: BaseSign
+  id: SignLastIdiot
+  name: Zero Days Since Last Idiot
+  description: Must be an engineering joke.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Structures/Wallmounts/last_idiot.rsi
+    state: icon
+    offset: "0.5,0"
+    snapCardinals: false # Frontier
+
+- type: entity
+  id: SpawnPointMailCarrier
+  parent: SpawnPointJobBase
+  name: mailcarrier
+  components:
+  - type: SpawnPoint
+    job_id: MailCarrier
+  - type: Sprite
+    layers:
+      - state: green
+      - sprite: _Asbestos/FrontierUpstream/Markers/jobs.rsi
+        state: mailcarrier
+
+- type: entity
+  id: SpawnPointPrisonGuard
+  parent: SpawnPointJobBase
+  name: prison guard
+  components:
+  - type: SpawnPoint
+    job_id: PrisonGuard
+  - type: Sprite
+    layers:
+      - state: green
+      - sprite: _Asbestos/FrontierUpstream/Markers/jobs.rsi
+        state: prisonguard
+
+- type: entity
+  id: SpawnPointPrisoner
+  parent: SpawnPointJobBase
+  name: prisoner
+  components:
+  - type: SpawnPoint
+    job_id: Prisoner
+  - type: Sprite
+    layers:
+      - state: green
+      - state: prisoner
+
+- type: entity
+  id: SpawnPointValet
+  parent: SpawnPointJobBase
+  name: valet
+  components:
+  - type: SpawnPoint
+    job_id: Valet
+  - type: Sprite
+    layers:
+      - state: green
+      - state: passenger
+
+- type: entity
+  id: TableWoodReinforced
+  parent: TableBase
+  name: reinforced wood table
+  description: A classic wooden table. Extra robust.
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Structures/Furniture/Tables/rwood.rsi
+  - type: Icon
+    sprite: Nyanotrasen/Structures/Furniture/Tables/rwood.rsi
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors: #excess damage (nuke?). avoid computational cost of spawning entities.
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 75
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank:
+            min: 2
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Tag
+    tags:
+    - Wooden
+  - type: Bonkable
+    # Reinforced tables are extra tough
+    bonkDamage:
+      types:
+        Blunt: 8
+    bonkTime: 3
+
+- type: entity
+  id: TorsoVulpkanin
+  name: "vulpkanin torso"
+  parent: [PartVulpkanin, BaseTorso] # Frontier: add BaseTorso
+  components:
+  - type: Sprite
+    netsync: false
+    sprite: _Asbestos/FrontierUpstream/_DV/Mobs/Species/Vulpkanin/parts.rsi
+    state: "torso_m"
+  - type: Icon
+    sprite: _Asbestos/FrontierUpstream/_DV/Mobs/Species/Vulpkanin/parts.rsi
+    state: "torso_m"
+  # - type: BodyPart # Frontier: inherited from BaseTorso
+  #   partType: Chest # Frontier: inherited from BaseTorso
+  # Frontier: added lines below, consistency with upstream
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: Fat
+        Quantity: 10
+      - ReagentId: Blood
+        Quantity: 20
+  # End Frontier: consistency with upstream
+
+- type: entity
+  parent: BaseFigurine
+  id: ToyGriffin
+  name: griffin figure
+  description: An action figure modeled after 'The Griffin', criminal mastermind.
+  components:
+  - type: Sprite
+    sprite: _Asbestos/FrontierUpstream/Objects/Fun/figurines.rsi
+    state: griffinprize
+
+- type: entity
+  parent: BaseFigurine
+  id: ToyOwlman
+  name: owl figure
+  description: An action figure modeled after 'The Owl', defender of justice.
+  components:
+  - type: Sprite
+    sprite: _Asbestos/FrontierUpstream/Objects/Fun/figurines.rsi
+    state: owlprize
+
+- type: entity
+  parent: BaseFigurine
+  id: ToySkeleton
+  name: skeleton figure
+  description: Spooked ya!
+  components:
+  - type: Sprite
+    sprite: _Asbestos/FrontierUpstream/Objects/Fun/figurines.rsi
+    state: skeletonprize
+
+- type: entity
+  name: Toy Spawner
+  id: ToySpawner
+  parent: MarkerBase
+  components:
+    - type: Sprite
+      layers:
+        - state: red
+        - sprite: Objects/Fun/Plushies/bee.rsi
+          state: icon
+    - type: RandomSpawner
+      rarePrototypes:
+        - FoamBlade
+        - PlushieGhost
+      rareChance: 0.03
+      prototypes:
+        - PlushieBee
+        - PlushieAtmosian
+        - PlushieNuke
+        - PlushieLizard
+        - PlushieNar
+        - PlushieCarp
+        - PlushieSlime
+        - PlushieSnake
+        - PlushieVox
+        - PlushieRatvar
+        - PlushieSpaceLizard
+        - PlushieRouny
+        - PlushieLamp
+        - PlushieSharkBlue
+        - PlushieSharkPink
+        - PlushieSharkGrey
+        - ToyAmongPequeno
+        - ToyMouse
+        - PlushieDiona
+        - PlushieArachind
+      chance: 0.5
+      offset: 0.2
+
+- type: entity
+  id: TrialTimer
+  parent: SignalTimer
+  name: trial timer
+  description: A fancy timer with a screen, designed to keep trials within their time limit.
+  components:
+  - type: SignalTimer
+    canEditLabel: true
+  - type: TextScreenVisuals
+    color: "#fffaf0" # Frontier: b03060<fffaf0 for readability
+    textOffset: 1,8
+    timerOffset: 1,8
+    rows: 1
+  - type: Sprite
+    drawdepth: SmallObjects
+    sprite: _DV/Objects/Specific/Justice/trialtimer.rsi
+    state: trialtimer
+    noRot: true
+  - type: Construction
+    graph: Timer
+    node: screen
+
+- type: entity
+  parent: UniformSchoolgirlRed
+  id: UniformSchoolgirlBlue
+  name: blue schoolgirl uniform
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/Schoolgirl/blue.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/Schoolgirl/blue.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: UniformSchoolgirlRed
+  name: red schoolgirl uniform
+  description: Ready for school!
+  components:
+  - type: Sprite
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/Schoolgirl/red.rsi
+  - type: Clothing
+    sprite: Nyanotrasen/Clothing/Uniforms/Costume/Schoolgirl/red.rsi
+
+- type: entity
+  parent: IDCardStandard
+  id: ValetIDCard
+  categories: [ HideSpawnMenu ] # Frontier
+  name: valet ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: default
+    - state: idintern-service
+  - type: PresetIdCard
+    job: Valet
+
+- type: entity
+  parent: BasePDA
+  id: ValetPDA
+  name: valet PDA
+  description: Why isn't it gray?
+  components:
+  - type: Sprite
+    sprite: _NF/Objects/Devices/pda.rsi
+  - type: Pda
+    id: ValetNFIDCard # Frontier: ValetIDCard<ValetNFIDCard
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-valet
+  - type: PdaBorderColor
+    borderColor: "#860000"
+    accentVColor: "#F2F2F2"
+  - type: Icon
+    sprite: _NF/Objects/Devices/pda.rsi
+    state: pda-valet
+
+- type: entity
+  parent: VendingMachine
+  id: VendingMachineBoxingDrobe
+  name: Boxing Drobe
+  description: Always short on stock.
+  components:
+  - type: VendingMachine
+    pack: BoxingDrobeInventory
+  - type: Sprite
+    sprite: Nyanotrasen/Structures/Machines/VendingMachines/boxingdrobe.rsi
+    layers:
+    - state: off
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: normal-unshaded
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+
+- type: entity
+  parent: VendingMachine
+  id: VendingMachineMNKDrobe
+  name: MNK Drobe
+  description: Quality garments provided by MoNoKrome.
+  components:
+  - type: VendingMachine
+    pack: MNKDrobeInventory
+    offState: off
+    brokenState: broken
+  - type: Sprite
+    sprite: Nyanotrasen/Structures/Machines/VendingMachines/mnkdrobe.rsi
+    layers:
+    - state: off
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+
+- type: entity
+  parent: VendingMachine
+  id: VendingMachineMailDrobe
+  name: MailDrobe
+  description: Neither solar flares nor meteors nor plasma fire nor void of space stays these couriers from the swift completion of their appointed rounds.
+  components:
+  - type: VendingMachine
+    pack: MailDrobeInventory
+    offState: off
+    brokenState: broken
+    normalState: normal-unshaded
+    # ejectState: eject-unshaded  No sprite, see chefvend/dinnerware/BODA/etc for expamples
+  - type: DatasetVocalizer
+    dataset: MailDrobeAds
+  - type: Sprite
+    sprite: Nyanotrasen/Structures/Machines/VendingMachines/maildrobe.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#4b93ad"
+  - type: AccessReader # Frontier
+    access: [["Mail"]] # Frontier
+
+- type: entity
+  parent: VendingMachine
+  id: VendingMachineRepDrobe
+  name: RepDrobe
+  description: A machine for all your reporting needs, as long as you need clothes.
+  components:
+  - type: VendingMachine
+    pack: RepDrobeInventory
+  - type: DatasetVocalizer
+    dataset: DetDrobeAds
+  - type: Sprite
+    sprite: Structures/Machines/VendingMachines/detdrobe.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: WiresVisuals
+
+- type: entity
+  parent: BaseVendingMachineRestock
+  id: VendingMachineRestockPride
+  name: Pride-O-Mat restock box
+  description: The station needs more plushie sharks and you know it. A label reads "THE BOX IS TAMPER-PROOF AND WILL DESTROY ITS CONTENT ON HARM."
+  components:
+  - type: VendingMachineRestock
+    canRestock:
+    - PrideDrobeInventory
+  - type: Sprite
+    sprite: _DV/Objects/Specific/Service/vending_machine_restock.rsi
+    layers:
+    - state: base
+    - state: green_bit
+      shader: unshaded
+    - state: refill_pride
+
+- type: entity
+  name: wakizashi
+  parent: BaseItem
+  id: Wakizashi
+  description: A short, multi-purpose sword of plasteel construction.
+  components:
+  - type: Tag
+    tags:
+    - Wakizashi # DeltaV - differentiate between Katana and Wakizashi
+  - type: Sharp
+  - type: Utensil
+    types:
+      - Knife
+  - type: Sprite
+    sprite: Nyanotrasen/Objects/Weapons/Melee/wakizashi.rsi
+    state: icon
+  - type: MeleeWeapon
+    wideAnimationRotation: -135 # Frontier, adjusted for new melee animations
+    attackRate: 1.25
+    damage:
+      types:
+        Slash: 12
+    soundHit:
+        path: /Audio/Weapons/bladeslice.ogg
+  - type: Item
+    size: Normal
+    sprite: Nyanotrasen/Objects/Weapons/Melee/wakizashi.rsi
+  - type: Tool
+    qualities:
+      - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
+  - type: DisarmMalus
+
+# Nyanotrasen has a "MeleeBloodletter" and different components for the Wakizashi, so for now, using DeltaV's.
+
+- type: entity
+  name: BB Gun
+  parent: [BaseItem, BaseGunWieldable] # Frontier
+  id: WeaponRifleBB
+  description: The classic Red Ryder BB gun. Don't shoot your eye out.
+  components:
+  - type: Sprite
+    netsync: false
+    sprite: _DV/Objects/Weapons/Guns/Rifles/bbgun.rsi
+    layers:
+      - state: base
+        map: ["enum.GunVisualLayers.Base"]
+  - type: Clothing
+    sprite: _DV/Objects/Weapons/Guns/Rifles/bbgun.rsi ##
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: AmmoCounter
+  - type: Gun
+    selectedMode: SemiAuto
+    availableModes:
+      - SemiAuto
+    fireRate: 2
+    soundGunshot:
+      path: /Audio/Weapons/click.ogg
+  - type: BallisticAmmoProvider
+    cycleable: false
+    proto: BulletBB
+    whitelist:
+      tags:
+        - BulletBB
+    soundInsert:
+      path: /Audio/Weapons/drawbow2.ogg #here
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+        ents: []
+  - type: Appearance
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: WindoorSecure
+  id: WindoorSecureMailLocked
+  suffix: Mail, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsMailCarrier ] # Frontier - Service<Mail
+
+- type: entity
+  parent: CrateGeneric
+  id: WoodenBarrel
+  name: wooden barrel
+  description: A musty old wooden barrel.
+  components:
+  - type: Sprite
+    sprite: _DV/Objects/Storage/barrel.rsi
+    layers:
+    - state: base
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: closed
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: paper # Frontier
+      map: ["enum.PaperLabelVisuals.Layer"] # Frontier
+      visible: false # Frontier
+  - type: Icon
+    sprite: _DV/Objects/Storage/barrel.rsi
+    state: base
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1:
+            min: 1
+            max: 4
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Construction
+    graph: WoodenBarrel
+    node: woodenbarrel
+    containers:
+    - entity_storage
+  - type: StaticPrice
+    price: 50
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.3,0.2,0.4"
+        density: 150
+        mask:
+        - SmallMobMask #this is so they can go under plastic flaps
+        layer:
+        - MachineLayer
+  - type: Climbable
+  # Frontier: visualizer
+  - type: GenericVisualizer
+    visuals:
+      enum.PaperLabelVisuals.HasLabel:
+        enum.PaperLabelVisuals.Layer:
+          True: { visible: true }
+          False: { visible: false }
+      enum.PaperLabelVisuals.LabelType:
+        enum.PaperLabelVisuals.Layer:
+          Paper: { state: paper }
+          Bounty: { state: paper }
+          CaptainsPaper: { state: paper }
+          Invoice: { state: paper }
+  # End Frontier
+
+- type: entity
+  parent: StorageTank
+  id: WoodenKeg
+  name: wooden keg
+  description: A musty old wooden keg, with a tap attached to the front.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      tank:
+        maxVol: 1000 # Frontier 500<1000
+  - type: ExaminableSolution
+    solution: tank
+  - type: UserInterface
+    interfaces:
+      enum.TransferAmountUiKey.Key:
+        type: TransferAmountBoundUserInterface
+  - type: DrawableSolution
+    solution: tank
+  - type: InjectableSolution
+    solution: tank
+  - type: Edible
+    edible: Drink
+    solution: tank
+    destroyOnEmpty: false
+    utensil: Spoon #Frontier added
+  - type: Spillable
+    solution: tank
+  - type: DumpableSolution
+    solution: tank
+  - type: Sprite
+    sprite: _DV/Objects/Storage/keg.rsi
+    layers:
+    - state: base
+      map: ["enum.StorageVisualLayers.Base"]
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: StaticPrice
+    price: 50
+  - type: Construction
+    graph: WoodenKeg
+    node: woodenkeg
+    containers:
+    - entity_storage
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.3,0.2,0.4"
+        density: 200
+        mask:
+        - SmallMobMask #this is so they can go under plastic flaps
+        layer:
+        - MachineLayer
+  - type: Transform
+    noRot: false
+
+- type: entity
+  parent: WoodenKeg
+  name: beer keg
+  description: A musty old wooden keg, with a tap attached to the front. Smells like beer.
+  id: WoodenKegBeer
+  components:
+  - type: Label
+    currentLabel: reagent-name-beer
+  - type: SolutionContainerManager
+    solutions:
+      tank:
+        reagents:
+        - ReagentId: Beer
+          Quantity: 1000 # Frontier 500<1000
+
+- type: entity
+  parent: WoodenKeg
+  name: root beer keg
+  description: A musty old wooden keg, with a tap attached to the front. Smells like root beer.
+  id: WoodenKegRootBeer
+  components:
+  - type: Label
+    currentLabel: reagent-name-root-beer
+  - type: SolutionContainerManager
+    solutions:
+      tank:
+        reagents:
+        - ReagentId: RootBeer
+          Quantity: 1000 # Frontier 500<1000
+
+- type: entity
+  parent: WoodenKeg
+  name: wine keg
+  description: A musty old wooden keg, with a tap attached to the front. Smells like wine.
+  id: WoodenKegWine
+  components:
+  - type: Label
+    currentLabel: reagent-name-wine
+  - type: SolutionContainerManager
+    solutions:
+      tank:
+        reagents:
+        - ReagentId: Wine
+          Quantity: 1000 # Frontier 500<1000
+
+- type: entity
+  name: xenoborg heavy laser gun
+  parent: [WeaponAdvancedLaser, BaseXenoborgContraband]
+  id: XenoborgHeavyLaserGun
+  components:
+  - type: BatteryAmmoProvider
+    proto: NFRedHeavyLaser # Frontier: use NF variant
+
+- type: entity
+  name: xenoborg laser gun
+  parent: [WeaponAdvancedLaser, BaseXenoborgContraband]
+  id: XenoborgLaserGun
+
+- type: entity
+  parent: IDCardStandard
+  id: ZookeeperIDCard
+  name: zookeeper ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: default
+    - state: idzookeeper
+  - type: PresetIdCard
+    job: Zookeeper
+
+- type: entity
+  parent: BasePDA
+  id: ZookeeperPDA
+  name: zookeeper PDA
+  description: Made with genuine synthetic leather. Crikey!
+  components:
+  - type: Pda
+    id: ZookeeperIDCard
+  - type: Appearance
+    appearanceDataInit:
+     enum.PdaVisuals.PdaType:
+       !type:String
+       pda-zookeeper
+  - type: PdaBorderColor
+    borderColor: "#ffe685"
+  - type: Icon
+    state: pda-zookeeper
+
+- type: entity
+  id: tatamibase
+  parent: BaseStructure
+  abstract: true
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    netsync: false
+    sprite: Nyanotrasen/Structures/Furniture/tatami.rsi
+  - type: Tag
+    tags: [ Carpet ]
+  - type: Physics
+    canCollide: false
+  - type: Fixtures
+
+- type: entity
+  id: tatamimat
+  parent: tatamibase
+  name: tatami mat
+  description: It's a portion of a tatami mat.
+  components:
+  - type: Sprite
+    state: tatami_1x1P
+  - type: Construction
+    graph: tatami
+    node: tatamiPart
+
+- type: entity
+  id: tatamisingle
+  parent: tatamibase
+  name: tatami square
+  description: It's tatami, but a square.
+  components:
+  - type: Sprite
+    state: tatami_1x1
+  - type: Construction
+    graph: tatami
+    node: tatamiSquare

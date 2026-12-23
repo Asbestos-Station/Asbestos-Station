@@ -1,0 +1,4 @@
+- type: loadout
+  id: ColorBlackGloves
+  equipment:
+    gloves: ClothingHandsGlovesColorBlack

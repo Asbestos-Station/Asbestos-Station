@@ -1,0 +1,523 @@
+# Frontier reagents without their (incompatible) effects.
+
+- type: reagent
+  parent: Blood
+  id: GoblinBlood
+  name: reagent-name-goblin-blood
+  group: Biological
+  desc: reagent-desc-goblin-blood
+  flavor: bitter
+  color: "#364500"
+  recognizable: true
+  physicalDesc: reagent-physical-desc-pungent
+  footstepSound:
+    collection: FootstepBlood
+    params:
+      volume: 6
+
+- type: reagent
+  id: Primatine
+  name: reagent-name-primatine
+  desc: reagent-desc-primatine
+  flavor: hairy
+  physicalDesc: reagent-physical-desc-thick
+  color: "#7c3d00"
+
+- type: reagent
+  id: CucumberWater
+  name: reagent-name-cucumber-water
+  parent: BaseDrink
+  desc: reagent-desc-cucumber-water
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: cucumber
+  color: "#b1ceb0"
+  metamorphicSprite:
+    sprite: _NF/Objects/Consumable/Drinks/cucumberwater.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 5
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+
+- type: reagent
+  id: HoneyIcedTea
+  name: reagent-name-honey-iced-tea
+  parent: BaseDrink
+  desc: reagent-desc-honey-iced-tea
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: honey
+  color: "#E79A3F"
+  metamorphicSprite:
+    sprite: _NF/Objects/Consumable/Drinks/honeyicedtea.rsi
+    state: icon
+
+- type: reagent
+  id: WassailMulledAle
+  name: reagent-name-wassail
+  parent: BaseAlcohol
+  desc: reagent-desc-wassail
+  physicalDesc: reagent-physical-desc-spicy
+  flavor: wassail
+  color: "#AD2D00"
+  metamorphicSprite:
+    sprite: _NF/Objects/Consumable/Drinks/wassail.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+
+- type: reagent
+  id: TheMadgob
+  name: reagent-name-the-madgob
+  parent: BaseDrink
+  desc: reagent-desc-the-madgob
+  physicalDesc: reagent-physical-desc-thick
+  flavor: creative
+  color: "#81b42f"
+  metamorphicSprite:
+    sprite: _NF/Objects/Consumable/Drinks/themadgob.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 3
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+# Alcoholic Drinks
+
+- type: reagent
+  parent: BaseDrink
+  id: NFBaseDrinkNanocaf
+  abstract: true
+  recognizable: true
+  metamorphicSprite:
+    sprite: _NF/Objects/Consumable/Drinks/genericcoffeecup.rsi
+    state: icon
+
+- type: reagent
+  id: Nanocaf
+  name: reagent-name-nanocaf
+  parent: NFBaseDrinkNanocaf
+  desc: reagent-desc-nanocaf
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: nanocaf
+  color: "#664c00"
+
+- type: reagent
+  id: NanoColdBrew
+  name: reagent-name-nanocoldbrew
+  parent: NFBaseDrinkNanocaf
+  desc: reagent-desc-nanocoldbrew
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: nanocoldbrew
+  color: "#8e6d4c"
+
+- type: reagent
+  id: NanoDepresso
+  name: reagent-name-nanodepresso
+  parent: NFBaseDrinkNanocaf
+  desc: reagent-desc-nanodepresso
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: nanodepresso
+  color: "#6d6d6d"
+
+- type: reagent
+  id: NanoCoftea
+  name: reagent-name-coftea
+  parent: NFBaseDrinkNanocaf
+  desc: reagent-desc-coftea
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: nanocoftea
+  color: "#353E2E"
+  # Coffee drinks
+
+- type: reagent
+  id: PumpkinSpiceLatte
+  name: reagent-name-pumpkin-spice-latte
+  parent: BaseDrink
+  desc: reagent-desc-pumpkin-spice-latte
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: basic
+  color: "#a45c08"
+  metamorphicSprite:
+    sprite: _NF/Objects/Consumable/Drinks/pumpkinspicelatte.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 2
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+
+- type: reagent
+  id: JuicePear
+  name: reagent-name-juice-pear
+  parent: BaseJuice
+  desc: reagent-desc-juice-pear
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: pear
+  color: "#F8E08E"
+  recognizable: true
+
+- type: reagent
+  id: JuicePomegranate
+  name: reagent-name-juice-pomegranate
+  parent: BaseJuice
+  desc: reagent-desc-juice-pomegranate
+  physicalDesc: reagent-physical-desc-crisp
+  flavor: pomegranate
+  color: "#A8151A"
+  recognizable: true
+
+- type: reagent
+  id: Flavorol #something magical a chef adds to a dish to make it better tm. Again, not doing a super in depth simulator just adding this to some of the higher end cooked meals to make it 'worth it' to seek out a chef.
+  name: reagent-name-flavorol
+  group: Foods
+  desc: reagent-desc-flavorol
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: nutriment
+  color: "#775441"
+  pricePerUnit: 10
+
+- type: reagent
+  id: Raisins
+  name: reagent-name-raisins
+  group: Foods
+  desc: reagent-desc-raisins
+  physicalDesc: reagent-physical-desc-clumpy # ew
+  flavor: raisins
+  color: "#3f1d04"
+  recognizable: true
+
+- type: reagent
+  id: Gravy # groovy
+  name: reagent-name-gravy
+  group: Foods
+  desc: reagent-desc-gravy
+  physicalDesc: reagent-physical-desc-saucey # yum
+  flavor: meaty
+  color: "#835021"
+  recognizable: true
+
+- type: reagent
+  id: CoffeeGrounds
+  name: reagent-name-coffeegrounds
+  group: Foods
+  desc: reagent-desc-coffeegrounds
+  flavor: bitter
+  color: "#4B382A"
+  physicalDesc: reagent-physical-desc-powdery
+  recognizable: true # "Waiter, there seems to be grounds in my coffee."
+
+- type: reagent
+  id: Honey
+  name: reagent-name-honey
+  group: Foods
+  desc: reagent-desc-honey
+  physicalDesc: reagent-physical-desc-gloopy
+  flavor: honey
+  flavorMinimum: 0.05
+  color: "#E79A3F"
+  viscosity: 0.5
+  recognizable: true
+  footstepSound:
+    collection: FootstepSticky
+    params:
+      volume: 6
+
+- type: reagent
+  id: Everyspice
+  name: reagent-name-everyspice
+  group: Foods
+  desc: reagent-desc-everyspice
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: spices
+  flavorMinimum: 0.05
+  color: "#7a481f"
+  recognizable: true
+
+- type: reagent
+  id: Respiron
+  name: reagent-name-respiron
+  desc: reagent-desc-respiron
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#fcc4ff"
+
+- type: reagent
+  id: Helium
+  name: reagent-name-helium
+  desc: reagent-desc-helium
+  physicalDesc: reagent-physical-desc-nondescript
+  flavor: bitter
+  color: "#D8D9C8"
+
+- type: reagent
+  id : Traumoxadone
+  name: reagent-name-traumoxadone
+  group: Medicine
+  desc: reagent-desc-traumoxadone
+  physicalDesc: reagent-physical-desc-soothing
+  flavor: medicine
+  color: "#880077"
+  worksOnTheDead: true
+
+- type: reagent
+  id: Stelloxadone
+  name: reagent-name-stelloxadone
+  group: Medicine
+  desc: reagent-desc-stelloxadone
+  physicalDesc: reagent-physical-desc-soothing
+  flavor: medicine
+  color: "#FFA861"
+  worksOnTheDead: true
+
+- type: reagent
+  id: Caramexinin
+  name: reagent-name-caramexinin
+  desc: reagent-desc-caramexinin
+  physicalDesc: reagent-physical-desc-grainy
+  flavor: sweet
+  color: "#bdfff3"
+  recognizable: true
+
+- type: reagent
+  id: FineRockDust
+  name: reagent-name-rock-dust
+  group: Narcotics
+  desc: reagent-desc-rock-dust
+  physicalDesc: reagent-physical-desc-rocky
+  flavor: salty
+  color: "#794c00"
+
+- type: reagent
+  id: ShroomMix
+  name: reagent-name-shroom-mix
+  group: Narcotics
+  desc: reagent-desc-shroom-mix
+  physicalDesc: reagent-physical-desc-murky
+  flavor: bitter
+  color: "#383351"
+
+- type: reagent
+  id: AntiSepticFluid
+  parent: BaseDrink
+  name: reagent-name-antiseptic
+  group: Toxins
+  desc: reagent-desc-antiseptic
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: antiseptic
+  color: "#457c7d"
+  recognizable: true
+  boilingPoint: 100.0
+  meltingPoint: 0.0
+  slipData:
+    requiredSlipSpeed: 3.5
+
+- type: reagent
+  id: NFZombieBiteToxin
+  name: reagent-name-zombie-bite-toxin
+  group: Toxins
+  desc: reagent-desc-zombie-bite-toxin
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: bitter
+  color: "#6c805c"
+
+- type: reagent
+  id: Soju
+  name: reagent-name-soju
+  parent: BaseAlcohol
+  desc: reagent-desc-soju
+  physicalDesc: reagent-physical-desc-strong-smelling
+  color: "#DDDDDD"
+  metamorphicSprite:
+    sprite: Nyanotrasen/Objects/Consumable/Drinks/sojuglass.rsi
+    state: icon
+
+- type: reagent
+  id: OrangeCreamice
+  name: reagent-name-orange-creamcicle
+  parent: BaseAlcohol
+  desc: reagent-desc-orange-creamcicle
+  physicalDesc: reagent-physical-desc-creamy
+  color: "#efaa16"
+  metamorphicSprite:
+    sprite: Nyanotrasen/Objects/Consumable/Drinks/orangecreamcicle.rsi
+    state: icon
+
+- type: reagent
+  id: Silverjack
+  name: reagent-name-silverjack
+  parent: BaseAlcohol
+  desc: reagent-desc-silverjack
+  physicalDesc: reagent-physical-desc-translucent
+  color: "#978647"
+  metamorphicSprite:
+    sprite: Nyanotrasen/Objects/Consumable/Drinks/silverjack.rsi
+    state: icon
+
+- type: reagent
+  id: Brainbomb
+  name: reagent-name-brainbomb
+  parent: BaseAlcohol
+  desc: reagent-desc-brainbomb
+  physicalDesc: reagent-physical-desc-abrasive
+  color: "#6f7a2c"
+  metamorphicSprite:
+    sprite: Nyanotrasen/Objects/Consumable/Drinks/brainbomb.rsi
+    state: icon
+
+- type: reagent
+  id: ClownBlood
+  name: reagent-name-clownblood
+  parent: BaseAlcohol
+  desc: reagent-desc-clownblood
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: funny
+  color: "#94001c"
+  metamorphicSprite:
+    sprite: Nyanotrasen/Objects/Consumable/Drinks/clownblood.rsi
+    state: icon
+
+- type: reagent
+  id: CircusJuice
+  name: reagent-name-circusjuice
+  parent: BaseAlcohol
+  desc: reagent-desc-circusjuice
+  physicalDesc: reagent-physical-desc-glittery
+  color: "#c47872"
+  metamorphicSprite:
+    sprite: Nyanotrasen/Objects/Consumable/Drinks/circusjuice.rsi
+    state: icon
+
+- type: reagent
+  id: SapoPicante
+  name: reagent-name-sapopicante
+  parent: BaseAlcohol
+  desc: reagent-desc-sapopicante
+  physicalDesc: reagent-physical-desc-oily
+  color: "#c0501a"
+  metamorphicSprite:
+    sprite: Nyanotrasen/Objects/Consumable/Drinks/sapopicante.rsi
+    state: icon
+
+- type: reagent
+  id: Graveyard
+  name: reagent-name-graveyard
+  parent: BaseAlcohol
+  desc: reagent-desc-graveyard
+  physicalDesc: reagent-physical-desc-dark-red
+  color: "#4f1b1b"
+  metamorphicSprite:
+    sprite: Nyanotrasen/Objects/Consumable/Drinks/graveyard.rsi
+    state: icon
+
+- type: reagent
+  id: AtomicPunch
+  name: reagent-name-atomicpunch
+  parent: BaseDrink
+  desc: reagent-desc-atomicpunch
+  physicalDesc: reagent-physical-desc-volatile
+  color: "#d04949"
+  metamorphicSprite:
+    sprite: Nyanotrasen/Objects/Consumable/Drinks/atomicpunch.rsi
+    state: icon
+
+- type: reagent
+  id: PinkDrink
+  name: reagent-name-pinkdrink
+  parent: BaseDrink
+  desc: reagent-desc-pinkdrink
+  physicalDesc: reagent-physical-desc-glowing
+  color: "#d04949"
+  metamorphicSprite:
+    sprite: Nyanotrasen/Objects/Consumable/Drinks/pinkdrink.rsi
+    state: icon
+
+- type: reagent
+  id: BubbleTea
+  name: reagent-name-bubbletea
+  parent: BaseDrink
+  desc: reagent-desc-bubbletea
+  physicalDesc: reagent-physical-desc-bubbly
+  color: "#d2b18c"
+  metamorphicSprite:
+    sprite: Nyanotrasen/Objects/Consumable/Drinks/bubbletea.rsi
+    state: icon
+
+- type: reagent
+  id: Lean
+  name: reagent-name-lean
+  parent: BaseAlcohol
+  desc: reagent-desc-lean
+  physicalDesc: reagent-physical-desc-strong-smelling
+  color: "#9400D3"
+  metamorphicSprite:
+    sprite: Objects/Consumable/Drinks/lean.rsi
+    state: icon
+
+- type: reagent
+  id: TomatoSauce
+  name: reagent-name-tomatosauce
+  group: Foods
+  desc: reagent-desc-tomatosauce
+  physicalDesc: reagent-physical-desc-dark-red
+  flavor: tomato
+  color: "#a61600"
+  recognizable: true
+
+- type: reagent
+  id: Pesto
+  name: reagent-name-pesto
+  group: Foods
+  desc: reagent-desc-pesto
+  physicalDesc: reagent-physical-desc-oily
+  flavor: nutty
+  color: "#5c8400"
+  recognizable: true
+
+- type: reagent
+  id: Bechamel
+  name: reagent-name-bechamel
+  group: Foods
+  desc: reagent-desc-bechamel
+  physicalDesc: reagent-physical-desc-creamy
+  flavor: creamy
+  color: "#fffbc7"
+  recognizable: true
+
+- type: reagent
+  id: OilGhee
+  name: reagent-name-oil-ghee
+  group: Foods
+  desc: reagent-desc-oil-ghee
+  physicalDesc: reagent-physical-desc-oily
+  flavor: butter
+  color: gold
+  recognizable: true
+  friction: 0.20 #Frontier
+  slipData: #Frontier
+    requiredSlipSpeed: 1 #Frontier
+
+- type: reagent
+  id: IrishSlammer
+  name: reagent-name-irish-slammer
+  parent: BaseAlcohol
+  desc: reagent-desc-irish-slammer
+  physicalDesc: reagent-physical-desc-bubbly
+  color: "#2E6671"
+  metamorphicSprite:
+    sprite: Objects/Consumable/Drinks/irishslammer.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 6
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+
+- type: reagent
+  id: KiraSpecial
+  name: reagent-name-kira-special
+  parent: BaseDrink
+  desc: reagent-desc-kira-special
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: sweet
+  color: "#CCCC99"
+  metamorphicSprite:
+    sprite: Objects/Consumable/Drinks/kiraspecial.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 3
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  fizziness: 0.3

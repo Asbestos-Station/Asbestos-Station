@@ -1,0 +1,9 @@
+# Upstream prototypes that Frontier content depends on.
+# Prototypes Frontier defines in its upstream YAML that ported _NF content needs.
+
+- type: stealTargetGroup
+  id: HandheldCrewMonitor
+  name: steal-target-groups-handheld-crew-monitor
+  sprite:
+    sprite: Objects/Specific/Medical/handheldcrewmonitor.rsi
+    state: scanner

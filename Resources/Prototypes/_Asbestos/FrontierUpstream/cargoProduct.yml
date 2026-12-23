@@ -1,0 +1,13 @@
+# Upstream prototypes that Frontier content depends on.
+# Prototypes Frontier defines in its upstream YAML that ported _NF content needs.
+
+- type: cargoProduct
+  id: Material
+#  abstract: true # Frontier
+  icon:
+    sprite: Objects/Materials/Sheets/metal.rsi
+    state: brass_3
+  product: CrateMaterialBrass
+  cost: 5000 # Frontier: 3000<5000
+  category: cargoproduct-category-name-materials
+  group: sectormarket

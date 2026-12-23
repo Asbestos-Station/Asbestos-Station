@@ -1,0 +1,49 @@
+﻿- type: body
+  id: Sheleg
+  name: "sheleg"
+  root: torso
+  slots:
+    head:
+      part: HeadSheleg
+      connections:
+      - torso
+      organs:
+        brain: OrganShelegBrain
+        eyes: OrganShelegEyes
+    torso:
+      part: TorsoSheleg
+      connections:
+      - right arm
+      - left arm
+      - right leg
+      - left leg
+      organs:
+        heart: OrganShelegHeart
+        lungs: OrganShelegLungs
+        stomach: OrganShelegStomach
+        liver: OrganShelegLiver
+        kidneys: OrganShelegKidneys
+    right arm:
+      part: RightArmSheleg
+      connections:
+      - right hand
+    left arm:
+      part: LeftArmSheleg
+      connections:
+      - left hand
+    right hand:
+      part: RightHandSheleg
+    left hand:
+      part: LeftHandSheleg
+    right leg:
+      part: RightLegSheleg
+      connections:
+      - right foot
+    left leg:
+      part: LeftLegSheleg
+      connections:
+      - left foot
+    right foot:
+      part: RightFootSheleg
+    left foot:
+      part: LeftFootSheleg

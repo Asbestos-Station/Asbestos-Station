@@ -1,0 +1,50 @@
+# Upstream prototypes that Frontier content depends on.
+# Prototypes Frontier defines in its upstream YAML that ported _NF content needs.
+
+- type: Tag
+  id: BeltSlotNotBelt #not a 'belt'
+
+- type: Tag
+  id: BluespaceCrystal
+
+- type: Tag
+  id: BulletBB
+
+- type: Tag
+  id: DeathAcidifier
+
+- type: Tag
+  id: DrinkGlass
+
+- type: Tag
+  id: DrinkSpaceGlue
+
+- type: Tag
+  id: Gavel
+
+- type: Tag
+  id: HandLabeler
+
+#- type: Tag # Frontier - This was replaced with HarpyHideWings comp
+#  id: HidesHarpyWings # Frontier - This was replaced with HarpyHideWings comp
+
+- type: Tag
+  id: Ingredient
+
+- type: Tag
+  id: Katana
+
+- type: Tag
+  id: PlantAnalyzer
+
+- type: Tag
+  id: RodMetal1
+
+- type: Tag
+  id: Shovel
+
+- type: Tag
+  id: Wakizashi
+
+- type: Tag
+  id: Wringer

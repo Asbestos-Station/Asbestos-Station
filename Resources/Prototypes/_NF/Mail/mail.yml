@@ -1,0 +1,593 @@
+# Altered Nyano mail tables
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFAlcohol
+  suffix: alcohol, extended
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFBible
+  suffix: bible, extended
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFWeejurnum
+  suffix: weejurnum
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFBikeHorn
+  suffix: bike horn, random
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFCake
+  suffix: cake, extended
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFCosplayWizard
+  suffix: cosplay-wizard, extended
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFCosplayMaid
+  suffix: cosplay-maid, extended
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFCosplayNurse
+  suffix: cosplay-nurse, extended
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFPowerTool
+  suffix: power tool
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFCheese
+  suffix: cheese, extended
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFCigarettes
+  suffix: cigs, random
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFGoldCigars
+  suffix: cigars, premium
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFCookies
+  suffix: cookies, random
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFKnife
+  suffix: knife, extended
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFSword
+  suffix: sword
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFMoney
+  suffix: money, extended
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFMuffins
+  suffix: muffins, random
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFPAI
+  suffix: PAI, extended
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFPlushie
+  suffix: plushie, extended
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFSkub
+  suffix: skub, extended
+
+# Random snacks, replaces MailChocolate (lousy animal organs)
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFSnacks
+  suffix: snacks, random
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFVagueThreat
+  suffix: vague-threat
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailSecurityNFSpaceLaw
+  suffix: spacelaw, extended
+
+# Frontier Mail (Pony Express?)
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFSmoke
+  suffix: smoke
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFEMP
+  suffix: emp
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFT2ComponentBox
+  suffix: T2 components
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFT3ComponentBox
+  suffix: T3 components
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFT4ComponentBox
+  suffix: T4 components
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFDonkPockets
+  suffix: donk pockets, random
+
+# Needs a buff?
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFSodaPwrGame
+  suffix: Pwrgame
+
+# Needs a buff?
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFSodaRedBool
+  suffix: Red Bool
+
+# Needs a buff?
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFSodaSpaceCola
+  suffix: Space Cola
+
+# Needs a buff?
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFSodaSpaceMountainWind
+  suffix: Space Mountain Wind
+
+# Needs a buff?
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFSodaSpaceUp
+  suffix: Space Up
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFJoints
+  suffix: joints
+
+# Catchalls for food that only exist in random spawners
+# Mmm, mail food
+# Needs a buff?
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFUnusualFood
+  suffix: unusual food
+
+# Needs a buff?
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFBakedGoods
+  suffix: baked goods
+
+# Needs a buff?
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFUnusualProduce
+  suffix: unusual produce
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFSoaps
+  suffix: soap sampler
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFSoapsOmega
+  suffix: soap sampler, omega
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailSecurityNFMusket
+  suffix: musket
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailSecurityNFHudNfsdMed
+  suffix: nfsd med hud
+
+# Could add spessman battle rules here
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFFigurineBulk
+  suffix: figurine, bulk
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFPen
+  suffix: fancy pen
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFGladiator
+  suffix: gladiator
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFConscript
+  suffix: conscript
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFBoxer
+  suffix: boxer
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFIFFBoard
+  suffix: IFF board
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFThrongler
+  suffix: throngler
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFEmotionalRPG
+  suffix: RPG
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFVulpCannon
+  suffix: vulp cannon
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFPlushieCannon
+  suffix: plushie cannon
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFRGBBGun
+  suffix: RGBB gun
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFDAW
+  suffix: DAW
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFInstrumentSmall
+  suffix: instrument, expanded
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFInstrumentLarge
+  suffix: instrument, large
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFInstrumentFlatpack
+  suffix: instrument, flatpack
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFCircuitboardIndustrial
+  suffix: industrial circuitboard
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFCircuitboardService
+  suffix: service circuitboard
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFUnusualClothing
+  suffix: unusual clothing
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFUnicycle
+  suffix: unicycle
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFCritter
+  suffix: critter
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFPowerCell
+  suffix: power cell
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailCommandNFStationPet
+  suffix: station pet
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFMedkit
+  suffix: medkit
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFCognizine
+  suffix: cognizine syringe
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFNecrosol # Not sure about keeping this, but its probably fine
+  suffix: necrosol bottle
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNFOmnizine
+  suffix: omnizine bottle
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailCommandNFPipebombIntern
+  suffix: pipe and bomb
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailCommandNFWristwatchGold
+  suffix: gold wristwatch
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailStationRepNFNukeDisk
+  suffix: nuke disk
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFBuildABuddy
+  suffix: Build-a-Buddy
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFTacticalMaid
+  suffix: tactical maid
+
+# These could use separate sprites.  That would be a nice touch.
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailCommandNFPremiumAlcohol
+  suffix: premium alcohol
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailCommandNFPlatinumCigars
+  suffix: cigars, ultra-premium
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFATV
+  suffix: ATV
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFSkeletonMotorcycle
+  suffix: Skeleton Motorcycle
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFHoverchair
+  suffix: Hoverchair
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFKendoKit
+  suffix: kendo kit
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailStationRepNFClurger
+  suffix: clurger
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMailLarge
+  id: MailNFMime
+  suffix: mime
+
+# Base Nyano mail
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailSake
+  suffix: osake
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailBlockGameDIY
+  suffix: blockgamediy
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailCigars
+  suffix: Cigars
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailCosplayArc
+  suffix: cosplay-arc
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailCosplayGeisha
+  suffix: cosplay-geisha
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailCosplaySchoolgirl
+  suffix: cosplay-schoolgirl
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailFlowers
+  suffix: flowers
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailNoir
+  suffix: noir
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailRestraints
+  suffix: restraints
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailSpaceVillainDIY
+  suffix: spacevilliandiy
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailSunglasses
+  suffix: Sunglasses
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailWinterCoat
+  suffix: wintercoat
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailSecurityNonlethalsKit
+  suffix: nonlethalskit
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailLizardWallet
+  suffix: lizard wallet
+
+# TODO: make this more interesting
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseMail
+  id: MailSecurityDonuts
+  suffix: donuts
