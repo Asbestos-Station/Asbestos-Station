@@ -1,7 +1,0 @@
-# Upstream prototypes that Frontier content depends on.
-# Prototypes Frontier defines in its upstream YAML that ported _NF content needs.
-
-- type: guideEntry
-  id: Felinid
-  name: species-name-felinid
-  text: "/ServerInfo/Guidebook/Mobs/_DV/Felinid.xml"

@@ -1811,15 +1811,6 @@
         amount: 2
 
 - type: entity
-  id: CrateVendingMachineRestockSalvageEquipmentFilled
-  parent: CratePlasticBiodegradable # Frontier: CratePlastic<CratePlasticBiodegradable
-  name: Salvage restock crate
-  description: Contains a restock box for the salvage vendor.
-  components:
-  - type: StorageFill
-    contents: []
-
-- type: entity
   id: DeepFryerMachineCircuitboard
   parent: BaseMachineCircuitboard
   name: deep fryer machine board
