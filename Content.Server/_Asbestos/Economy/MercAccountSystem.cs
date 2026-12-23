@@ -1,3 +1,5 @@
+using Content.Server.PDA;
+using Content.Shared.PDA;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading.Tasks;
@@ -123,6 +125,7 @@ public sealed class MercAccountSystem : EntitySystem
             comp.Loaded = true;
             var ev = new MercAccountUpdatedEvent(_balances[id]);
             RaiseLocalEvent(mob, ref ev);
+            RefreshPdas(mob);
         }
         catch (Exception e)
         {
@@ -229,6 +232,19 @@ public sealed class MercAccountSystem : EntitySystem
 
             var ev = new MercAccountUpdatedEvent(balance);
             RaiseLocalEvent(uid, ref ev);
+            RefreshPdas(uid);
+        }
+    }
+
+    /// <summary>pdas show their owner's balance</summary>
+    private void RefreshPdas(EntityUid owner)
+    {
+        var pdas = EntityManager.System<PdaSystem>();
+        var query = EntityQueryEnumerator<PdaComponent>();
+        while (query.MoveNext(out var uid, out var pda))
+        {
+            if (pda.PdaOwner == owner)
+                pdas.UpdatePdaUi(uid, pda);
         }
     }
 

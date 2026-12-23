@@ -34,3 +34,8 @@ asbestos-exchange-cap-reached = You have reached this shift's exchange limit.
 asbestos-exchange-invalid-amount = Invalid amount.
 asbestos-exchange-insufficient = Insufficient marks.
 asbestos-exchange-denied = Transaction denied.
+
+asbestos-pda-marks = Marks: [color=white]{ $marks }[/color]
+asbestos-cargo-marks-pool = Marks from vending: [color=white]{ $marks }[/color]
+asbestos-cargo-marks-payout = Pay out as spesos
+asbestos-cargo-marks-paid = Paid { $amount } marks into the budget as spesos.

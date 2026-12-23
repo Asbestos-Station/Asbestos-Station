@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Server._Asbestos.Economy; // Asbestos
 using Content.Server.Access.Systems;
 using Content.Server.AlertLevel;
 using Content.Server.CartridgeLoader;
@@ -39,6 +40,7 @@ namespace Content.Server.PDA
         [Dependency] private readonly UnpoweredFlashlightSystem _unpoweredFlashlight = default!;
         [Dependency] private readonly ContainerSystem _containerSystem = default!;
         [Dependency] private readonly IdCardSystem _idCard = default!;
+        [Dependency] private readonly MercAccountSystem _merc = default!; // Asbestos
 
         public override void Initialize()
         {
@@ -220,6 +222,8 @@ namespace Content.Server.PDA
                 showUplink,
                 hasInstrument,
                 address);
+            if (pda.PdaOwner is { } pdaOwner && _merc.TryGetBalance(pdaOwner, out var marks)) // Asbestos
+                state.Marks = marks;
 
             _ui.SetUiState(uid, PdaUiKey.Key, state);
         }

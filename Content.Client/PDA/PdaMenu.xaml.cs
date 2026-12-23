@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.GameTicking.Managers;
+using Content.Shared._Asbestos.Economy; // Asbestos
 using Content.Shared.PDA;
 using Robust.Shared.Utility;
 using Content.Shared.CartridgeLoader;
@@ -173,6 +174,11 @@ namespace Content.Client.PDA
 
             StationTimeLabel.SetMarkup(Loc.GetString("comp-pda-ui-station-time",
                 ("time", stationTime.ToString("hh\\:mm\\:ss"))));
+
+            // Asbestos: the owner's marks
+            MarksButton.Visible = state.Marks != null;
+            if (state.Marks is { } marks)
+                MarksLabel.SetMarkup(Loc.GetString("asbestos-pda-marks", ("marks", MercCurrency.Format(marks))));
 
             var alertLevel = state.PdaOwnerInfo.StationAlertLevel;
             var alertColor = state.PdaOwnerInfo.StationAlertColor;
