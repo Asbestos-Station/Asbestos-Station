@@ -20,7 +20,7 @@
     hideLayersOnEquip:
     - Hair
   - type: Hunger
-    baseDecayRate: 0.02
+    baseDecayRate: 0.01
     starvingSlowdownModifier: 0.75
   - type: Thirst
   - type: Puller
@@ -126,8 +126,8 @@
       bloodRefreshAmount: 0.3
       hungerCostPerUnit: 0.5
   - type: SynthBattery
-    drawRate: 0.4
-    nutrimentChargeMultiplier: 2.4
+    drawRate: 0.2
+    nutrimentChargeMultiplier: 3
     batteryLowText: synth-battery-low
     batteryDeadText: synth-battery-dead
     warningPercentages: [ 20, 10 ]

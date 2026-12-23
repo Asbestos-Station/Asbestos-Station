@@ -290,3 +290,13 @@
         - map: ["pocket1"]
         - map: ["pocket2"]
         - map: ["enum.HumanoidVisualLayers.Tail"]
+
+# Asbestos - the normal dummy does not size well in guidebook
+- type: entity
+  id: MobShadowkinGuidebookDummy
+  parent: BaseMob
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi
+    state: full
