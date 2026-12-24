@@ -51,3 +51,13 @@ Entries:
       message: ahelp will notify Admins on discord
   id: 6
   time: '2026-12-23T23:20:59.0000000+00:00'
+- author: BodenPflanze
+  changes:
+    - type: Add
+      message: >-
+        Subtle and Subtle OCC which can only be heared up to 1.5 tile range.
+        Normal player ghosts will not be able to hear it at all, even in range.
+    - type: Tweak
+      message: Aghosts have more items in their bag.
+  id: 7
+  time: '2026-12-24T15:03:12.0000000+00:00'
