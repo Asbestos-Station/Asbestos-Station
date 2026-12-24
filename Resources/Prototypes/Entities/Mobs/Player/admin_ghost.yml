@@ -23,6 +23,7 @@
     context: "aghost"
   - type: Ghost
     canInteract: true
+    toggleSubtleHearingAction: ActionToggleAdminSubtleHearing # Asbestos
   - type: GhostHearing
   - type: Hands
     hands:
@@ -137,7 +138,7 @@
     icon: { sprite: Structures/Machines/parts.rsi, state: box_0 }
     iconOn: { sprite: Structures/Machines/parts.rsi, state: box_2 }
     keywords: [ "AI", "console", "interface" ]
-    priority: -10
+    priority: 10 # Asbestos - move Solar & Cargo below ghost toggles
 
 - type: entity
   parent: BaseAGhostAction
@@ -212,3 +213,17 @@
     priority: -7
   - type: InstantAction
     event: !type:ToggleIntrinsicUIEvent { key: enum.GeneralStationRecordConsoleKey.Key }
+
+# Asbestos
+- type: entity
+  parent: BaseAction
+  id: ActionToggleAdminSubtleHearing
+  name: Toggle Global Subtle Hearing
+  description: Toggle between hearing subtle and subtle OOC messages over all distances or only in range.
+  components:
+  - type: Action
+    icon: { sprite: _Asbestos\Interface\Actions\subtlehearing.rsi, state: subtlehearingtoggled }
+    iconOn: { sprite: _Asbestos\Interface\Actions\subtlehearing.rsi, state: subtlehearing }
+    checkCanInteract: false
+  - type: InstantAction
+    event: !type:ToggleSubtleHearingActionEvent

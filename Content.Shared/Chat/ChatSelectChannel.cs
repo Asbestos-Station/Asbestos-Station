@@ -43,6 +43,16 @@ namespace Content.Shared.Chat
         /// </summary>
         Emotes = ChatChannel.Emotes,
 
+        /// <summary>
+        ///     Subtle - Floofstation
+        /// </summary>
+        Subtle = ChatChannel.Subtle,
+
+        /// <summary>
+        ///     Subtle - Floofstation
+        /// </summary>
+        SubtleOOC = ChatChannel.SubtleOOC,
+
         // Goobstation - Starlight collective mind port
         /// <summary>
         ///     CollectiveMind

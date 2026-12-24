@@ -115,6 +115,7 @@ namespace Content.Server.Ghost
 
             SubscribeLocalEvent<GhostComponent, BooActionEvent>(OnActionPerform);
             SubscribeLocalEvent<GhostComponent, ToggleGhostHearingActionEvent>(OnGhostHearingAction);
+            SubscribeLocalEvent<GhostComponent, ToggleSubtleHearingActionEvent>(OnSubtleHearingAction); // Asbestos
             SubscribeLocalEvent<GhostComponent, InsertIntoEntityStorageAttemptEvent>(OnEntityStorageInsertAttempt);
 
             SubscribeLocalEvent<RoundEndTextAppendEvent>(_ => MakeVisible(true));
@@ -157,6 +158,31 @@ namespace Content.Server.Ghost
             Popup.PopupEntity(str, uid, uid);
             Dirty(uid, component);
         }
+
+        // Asbestos start
+        private void OnSubtleHearingAction(EntityUid uid, GhostComponent component, ToggleSubtleHearingActionEvent args)
+        {
+            args.Handled = true;
+
+            if (HasComp<AdminSubtleHearingComponent>(uid))
+            {
+                RemComp<AdminSubtleHearingComponent>(uid);
+                _actions.SetToggled(component.ToggleSubtleHearingActionEntity, false);
+            }
+            else
+            {
+                AddComp<AdminSubtleHearingComponent>(uid);
+                _actions.SetToggled(component.ToggleSubtleHearingActionEntity, true);
+            }
+
+            var str = HasComp<AdminSubtleHearingComponent>(uid)
+                ? Loc.GetString("ghost-gui-toggle-subtle-hearing-popup-on")
+                : Loc.GetString("ghost-gui-toggle-subtle-hearing-popup-off");
+
+            Popup.PopupEntity(str, uid, uid);
+            Dirty(uid, component);
+        }
+        // Asbestos end
 
         private void OnActionPerform(EntityUid uid, GhostComponent component, BooActionEvent args)
         {
@@ -241,12 +267,15 @@ namespace Content.Server.Ghost
             // Entity can't see ghosts anymore.
             _eye.RefreshVisibilityMask(uid);
             _actions.RemoveAction(uid, component.BooActionEntity);
+            _actions.RemoveAction(uid, component.ToggleSubtleHearingActionEntity);
         }
 
         private void OnMapInit(EntityUid uid, GhostComponent component, MapInitEvent args)
         {
             _actions.AddAction(uid, ref component.BooActionEntity, component.BooAction);
             _actions.AddAction(uid, ref component.ToggleGhostHearingActionEntity, component.ToggleGhostHearingAction);
+            if (component.ToggleSubtleHearingAction != null)
+                _actions.AddAction(uid, ref component.ToggleSubtleHearingActionEntity, component.ToggleSubtleHearingAction);
             _actions.AddAction(uid, ref component.ToggleLightingActionEntity, component.ToggleLightingAction);
             _actions.AddAction(uid, ref component.ToggleFoVActionEntity, component.ToggleFoVAction);
             _actions.AddAction(uid, ref component.ToggleGhostsActionEntity, component.ToggleGhostsAction);

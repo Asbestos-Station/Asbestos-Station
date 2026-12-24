@@ -63,6 +63,11 @@ chat-manager-entity-whisper-wrap-message = [font size=11][italic][BubbleHeader][
 chat-manager-entity-whisper-unknown-wrap-message = [font size=11][italic][BubbleHeader]Someone[/BubbleHeader] whispers, "[BubbleContent][color={$color}][font="{$fontType}"]{$message}[/color][/font][/BubbleContent][font size=11]"[/italic][/font]
 # Einstein Engines - Language end
 
+# Asbestos - Language start
+chat-manager-entity-subtle-wrap-message = [font size=15][italic][color=#ff9cde]{$entityName}[/color] {$message}[/italic][/font]
+chat-manager-entity-subtle-ooc-wrap-message = [font size=15]Subtle OOC: [bold]{$entityName}:[/bold] {$message}[/font]
+# Asbestos - Language end
+
 # chat-manager-language-prefix = ({ $language }){" "} - Removed so it doesn't show up, not wanted, but part of the language system.
 
 # THE() is not used here because the entity and its name can technically be disconnected if a nameOverride is passed...

@@ -33,6 +33,8 @@ public abstract partial class SharedChatSystem : EntitySystem
     public const char DeadPrefix = '\\';
     public const char LOOCPrefix = '(';
     public const char OOCPrefix = '[';
+    public const char SubtlePrefix = '-';
+    public const char SubtleOOCPrefix = ')';
     public const char EmotesPrefix = '@';
     public const char EmotesAltPrefix = '*';
     public const char AdminPrefix = ']';
@@ -589,6 +591,7 @@ public enum InGameICChatType : byte
     Speak,
     Emote,
     Whisper,
+    Subtle, // Floofstation
     Telepathic, // Goobstation Change
     CollectiveMind // Goobstation - Starlight collective mind port
 }
@@ -599,5 +602,6 @@ public enum InGameICChatType : byte
 public enum InGameOOCChatType : byte
 {
     Looc,
-    Dead
+    Dead,
+    SubtleOOC // Asbestos
 }
