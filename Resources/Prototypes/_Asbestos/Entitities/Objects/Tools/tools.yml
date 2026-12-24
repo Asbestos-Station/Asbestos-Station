@@ -1,0 +1,31 @@
+- type: entity
+  parent: LightReplacer
+  id: LightReplacerAdmeme
+  description: An item which uses magnets to easily replace broken lights. This one appears to be filled to the brim.
+  suffix: Admeme
+  components:
+  - type: Sprite
+    sprite: _Asbestos\Objects\Specific\Janitorial\light_replacer_admin.rsi
+    state: icon
+  - type: LightReplacer
+    contents:
+    - id: LightTube
+      amount: 999
+    - id: LightBulb
+      amount: 999
+
+- type: entity
+  parent: LightReplacer
+  id: LightReplacerLEDAdmeme
+  description: An item which uses magnets to easily replace broken lights. This one appears to be filled to the brim with LEDs.
+  suffix: LED, Admeme
+  components:
+  - type: Sprite
+    sprite: _Asbestos\Objects\Specific\Janitorial\light_replacer_admin.rsi
+    state: icon_led
+  - type: LightReplacer
+    contents:
+    - id: LedLightTube
+      amount: 999
+    - id: LedLightBulb
+      amount: 999
