@@ -99,9 +99,19 @@ namespace Content.Shared.Chat
         Telepathic = 1 << 16, // Goobstation - Starlight collective mind port
 
         /// <summary>
+        ///     Subtle - Floofstation
+        /// </summary>
+        Subtle = 1 << 17,
+
+        /// <summary>
+        ///     Subtle - Floofstation
+        /// </summary>
+        SubtleOOC = 1 << 18,
+
+        /// <summary>
         ///     Channels considered to be IC.
         /// </summary>
-        IC = Local | Whisper | Radio | Dead | Emotes | Damage | Visual | Telepathic | CollectiveMind | Notifications, // Goobstation - Starlight collective mind port
+        IC = Local | Whisper | Radio | Dead | Emotes | Subtle | Damage | Visual | Telepathic | CollectiveMind | Notifications, // Goobstation - Starlight collective mind port
 
         AdminRelated = Admin | AdminAlert | AdminChat,
     }

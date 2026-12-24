@@ -66,12 +66,12 @@
   parent: TrashBagBlue
   components:
   - type: Storage
-    maxItemSize: Huge
+    # maxItemSize: Huge # Asbestos: disabled so it can fit into bag of holding, it's an admeme item anyways
     grid:
     - 0,0,19,9
     quickInsert: true
     areaInsert: true
-    areaInsertRadius: 5
+    areaInsertRadius: 10 # Asbestos - bigger (5 to 10)
 
 - type: entity
   parent: TrashBag

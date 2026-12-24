@@ -87,6 +87,7 @@ public sealed partial class ChatSystem : SharedChatSystem
     [Dependency] private readonly LanguageSystem _language = default!; // Einstein Engines - Language
 
     public const int VoiceRange = 10; // how far voice goes in world units
+    public const float SubtleRange = 1.5f; // Asbestos: how far subtle works
     public const int WhisperClearRange = 2; // how far whisper goes while still being understandable, in world units
     public const int WhisperMuffledRange = 5; // how far whisper goes at all, in world units
     public static readonly SoundSpecifier DefaultAnnouncementSound
@@ -105,6 +106,9 @@ public sealed partial class ChatSystem : SharedChatSystem
     private bool _critLoocEnabled;
     private bool _DeadchatEnabled = true; // RMC14
     private readonly bool _adminLoocEnabled = true;
+
+    public const bool SubtleRespectsLOS = true; // Asbestos
+    public const bool SubtleOOCRespectsLOS = false; // Asbestos
 
     public override void Initialize()
     {
@@ -146,7 +150,7 @@ public sealed partial class ChatSystem : SharedChatSystem
             Loc.GetString(val ? "chat-manager-crit-looc-chat-enabled-message" : "chat-manager-crit-looc-chat-disabled-message"));
     }
 
-        private void OnDeadChatEnabledChanged(bool val)
+    private void OnDeadChatEnabledChanged(bool val)
     {
         if (_DeadchatEnabled == val)
             return;
@@ -256,7 +260,7 @@ public sealed partial class ChatSystem : SharedChatSystem
 
         var language = languageOverride ?? _language.GetLanguage(source); // Einstein Engines - Language
 
-        bool shouldCapitalize = (desiredType != InGameICChatType.Emote);
+        bool shouldCapitalize = desiredType != InGameICChatType.Emote && desiredType != InGameICChatType.Subtle; // Asbestos
         bool shouldPunctuate = _configurationManager.GetCVar(CCVars.ChatPunctuation);
         // Capitalizing the word I only happens in English, so we check language here
         bool shouldCapitalizeTheWordI = (!CultureInfo.CurrentCulture.IsNeutralCulture && CultureInfo.CurrentCulture.Parent.Name == "en")
@@ -265,7 +269,7 @@ public sealed partial class ChatSystem : SharedChatSystem
         message = SanitizeInGameICMessage(source, message, out var emoteStr, shouldCapitalize, shouldPunctuate, shouldCapitalizeTheWordI);
 
         // Was there an emote in the message? If so, send it.
-        if (player != null && emoteStr != message && emoteStr != null)
+        if (player != null && emoteStr != message && emoteStr != null && desiredType != InGameICChatType.Subtle) // Asbestos
         {
             SendEntityEmote(source, emoteStr, range, nameOverride, language, ignoreActionBlocker, forced: forced); // Einstein Engines - Language
         }
@@ -282,11 +286,11 @@ public sealed partial class ChatSystem : SharedChatSystem
         // Goobstation end
 
         // This is really terrible. I hate myself for doing this. [-] Einstein Engines - Languages
-        if (language.SpeechOverride.ChatTypeOverride is { } chatTypeOverride)
+        if (desiredType != InGameICChatType.Subtle && language.SpeechOverride.ChatTypeOverride is { } chatTypeOverride) // Asbestos
             desiredType = chatTypeOverride;
 
         // This message may have a radio prefix, and should then be whispered to the resolved radio channel
-        if (checkRadioPrefix)
+        if (checkRadioPrefix && desiredType != InGameICChatType.Subtle) // Asbestos
         {
             if (TryProcessRadioMessage(source, message, out var modMessage, out var channel))
             {
@@ -324,6 +328,9 @@ public sealed partial class ChatSystem : SharedChatSystem
                 break;
             case InGameICChatType.Emote:
                 SendEntityEmote(source, message, range, nameOverride, language, hideLog: hideLog, ignoreActionBlocker: ignoreActionBlocker, forced: forced); // Einstein Engines - Language
+                break;
+            case InGameICChatType.Subtle: // Asbestos
+                SendEntitySubtle(source, message, range, nameOverride, hideLog: hideLog, ignoreActionBlocker: ignoreActionBlocker, author: player?.UserId);
                 break;
             case InGameICChatType.Telepathic:
                 _telepath.SendTelepathicChat(source, message, range == ChatTransmitRange.HideChat);
@@ -381,6 +388,9 @@ public sealed partial class ChatSystem : SharedChatSystem
                 break;
             case InGameOOCChatType.Looc:
                 SendLOOC(source, player, message, hideChat);
+                break;
+            case InGameOOCChatType.SubtleOOC: // Asbestos
+                SendSubtleOOC(source, player, message, hideChat);
                 break;
         }
     }
@@ -828,6 +838,51 @@ public sealed partial class ChatSystem : SharedChatSystem
                 _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Emote from {source}: {action}");
     }
 
+    // Asbestos start
+    private void SendEntitySubtle(
+        EntityUid source,
+        string action,
+        ChatTransmitRange range,
+        string? nameOverride = null,
+        bool hideLog = false,
+        bool ignoreActionBlocker = false,
+        NetUserId? author = null)
+    {
+        if (!_actionBlocker.CanEmote(source) && !ignoreActionBlocker)
+            return;
+
+        var ent = Identity.Entity(source, EntityManager);
+        var name = FormattedMessage.EscapeText(nameOverride ?? Name(ent));
+        var sanitizedAction = FormattedMessage.EscapeText(FormattedMessage.RemoveMarkupPermissive(action));
+
+        var wrappedMessage = Loc.GetString("chat-manager-entity-subtle-wrap-message",
+            ("entityName", name),
+            ("entity", ent),
+            ("message", sanitizedAction));
+
+        var recipients = GetSubtleRecipients(source, SubtleRange, checkLOS: SubtleRespectsLOS)
+            .Select(p => p.Channel);
+
+        _chatManager.ChatMessageToMany(
+            ChatChannel.Subtle,
+            sanitizedAction,
+            wrappedMessage,
+            source,
+            range == ChatTransmitRange.HideChat,
+            recordReplay: true,
+            recipients,
+            author: author);
+
+        if (!hideLog)
+        {
+            if (name != Name(source))
+                _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Subtle from {source} as {name}: {action}");
+            else
+                _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Subtle from {source}: {action}");
+        }
+    }
+    // Asbestos end
+
     // ReSharper disable once InconsistentNaming
     private void SendLOOC(EntityUid source, ICommonSession player, string message, bool hideChat)
     {
@@ -864,6 +919,47 @@ public sealed partial class ChatSystem : SharedChatSystem
         _adminLogger.Add(LogType.Chat, LogImpact.Low, $"LOOC from {source}: {message}");
     }
 
+    // Asbestos start
+    // ReSharper disable once InconsistentNaming
+    private void SendSubtleOOC(EntityUid source, ICommonSession player, string message, bool hideChat)
+    {
+        if (HasComp<GhostComponent>(source))
+            return;
+
+        if (_adminManager.IsAdmin(player))
+        {
+            if (!_adminLoocEnabled)
+                return;
+        }
+        else if (!_loocEnabled)
+            return;
+
+        if (!_critLoocEnabled && _mobStateSystem.IsCritical(source))
+            return;
+
+        var name = FormattedMessage.EscapeText(Identity.Name(source, EntityManager));
+
+        var wrappedMessage = Loc.GetString("chat-manager-entity-subtle-ooc-wrap-message",
+            ("entityName", name),
+            ("message", message));
+
+        var recipients = GetSubtleRecipients(source, SubtleRange, checkLOS: SubtleOOCRespectsLOS)
+            .Select(p => p.Channel);
+
+        _chatManager.ChatMessageToMany(
+            ChatChannel.SubtleOOC,
+            message,
+            wrappedMessage,
+            source,
+            hideChat,
+            recordReplay: true,
+            recipients,
+            author: player.UserId);
+
+        _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Subtle OOC from {source}: {message}");
+    }
+    // Asbestos end
+
     private void SendDeadChat(EntityUid source, ICommonSession player, string message, bool hideChat)
     {
         var clients = GetDeadChatClients();
@@ -899,6 +995,65 @@ public sealed partial class ChatSystem : SharedChatSystem
     #endregion
 
     #region Utility
+
+    // Asbestos start
+    private List<ICommonSession> GetSubtleRecipients(EntityUid source, float range, bool checkLOS)
+    {
+        var recipients = new List<ICommonSession>();
+        var xforms = GetEntityQuery<TransformComponent>();
+        var ghosts = GetEntityQuery<GhostComponent>();
+        var globalSubtle = GetEntityQuery<AdminSubtleHearingComponent>();
+
+        var transformSource = xforms.GetComponent(source);
+        var sourceMapId = transformSource.MapID;
+        var sourceCoords = transformSource.Coordinates;
+
+        foreach (var player in _playerManager.Sessions)
+        {
+            if (player.AttachedEntity is not { Valid: true } playerEntity)
+                continue;
+
+            // Sender sieht seine eigene Nachricht immer
+            if (playerEntity == source)
+            {
+                recipients.Add(player);
+                continue;
+            }
+
+            var isGhost = ghosts.HasComponent(playerEntity);
+
+            if (isGhost)
+            {
+                // Normale Geister hören Subtle & SubtleOOC nie – auch nicht in Reichweite
+                if (!_adminManager.IsAdmin(player))
+                    continue;
+
+                // Admin-Geist mit aktivem Toggle hört über alle Distanzen
+                if (globalSubtle.HasComponent(playerEntity))
+                {
+                    recipients.Add(player);
+                    continue;
+                }
+            }
+
+            // Standard-Logik: gleiche Map + in Reichweite (Lebende & Admin-Geister ohne Toggle)
+            if (!xforms.TryGetComponent(playerEntity, out var transformEntity) ||
+                transformEntity.MapID != sourceMapId)
+                continue;
+
+            if (!sourceCoords.TryDistance(EntityManager, transformEntity.Coordinates, out var distance) ||
+                distance > range)
+                continue;
+
+            if (checkLOS && !isGhost && !_examineSystem.InRangeUnOccluded(source, playerEntity, range))
+                continue;
+
+            recipients.Add(player);
+        }
+
+        return recipients;
+    }
+    // Asbestos end
 
     private enum MessageRangeCheckResult
     {
@@ -1112,7 +1267,7 @@ public sealed partial class ChatSystem : SharedChatSystem
     }
 
     // Einstein Engines - Language begin
-       /// <summary>
+    /// <summary>
     ///     Wraps a message sent by the specified entity into an "x says y" string.
     /// </summary>
     public string WrapPublicMessage(EntityUid source, string name, string message, LanguagePrototype? language = null, Color? colorOverride = null)
