@@ -64,8 +64,8 @@ chat-manager-entity-whisper-unknown-wrap-message = [font size=11][italic][Bubble
 # Einstein Engines - Language end
 
 # Asbestos - Language start
-chat-manager-entity-subtle-wrap-message = [font size=15][italic][color=#ff9cde]{$entityName}[/color] {$message}[/italic][/font]
-chat-manager-entity-subtle-ooc-wrap-message = [font size=15]Subtle OOC: [bold]{$entityName}:[/bold] {$message}[/font]
+chat-manager-entity-subtle-wrap-message = [font size=12][bolditalic]{$entityName}[/bolditalic] {$message}[/italic][/font]
+chat-manager-entity-subtle-ooc-wrap-message = [font size=11]Subtle OOC: [bold]{$entityName}:[/bold] {$message}[/font]
 # Asbestos - Language end
 
 # chat-manager-language-prefix = ({ $language }){" "} - Removed so it doesn't show up, not wanted, but part of the language system.

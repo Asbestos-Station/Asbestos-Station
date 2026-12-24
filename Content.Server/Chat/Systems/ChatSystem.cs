@@ -330,7 +330,7 @@ public sealed partial class ChatSystem : SharedChatSystem
                 SendEntityEmote(source, message, range, nameOverride, language, hideLog: hideLog, ignoreActionBlocker: ignoreActionBlocker, forced: forced); // Einstein Engines - Language
                 break;
             case InGameICChatType.Subtle: // Asbestos
-                SendEntitySubtle(source, message, range, nameOverride, hideLog: hideLog, ignoreActionBlocker: ignoreActionBlocker, author: player?.UserId, colorOverride: colorOverride);
+                SendEntitySubtle(source, message, range, nameOverride, hideLog: hideLog, ignoreActionBlocker: ignoreActionBlocker, author: player?.UserId);
                 break;
             case InGameICChatType.Telepathic:
                 _telepath.SendTelepathicChat(source, message, range == ChatTransmitRange.HideChat);
@@ -846,8 +846,7 @@ public sealed partial class ChatSystem : SharedChatSystem
         string? nameOverride = null,
         bool hideLog = false,
         bool ignoreActionBlocker = false,
-        NetUserId? author = null,
-        Color? colorOverride = null)
+        NetUserId? author = null)
     {
         if (!_actionBlocker.CanEmote(source) && !ignoreActionBlocker)
             return;
@@ -872,7 +871,6 @@ public sealed partial class ChatSystem : SharedChatSystem
             range == ChatTransmitRange.HideChat,
             recordReplay: true,
             recipients,
-            colorOverride: colorOverride ?? Color.FromHex("#d3d3ff"),
             author: author);
 
         if (!hideLog)
@@ -956,7 +954,6 @@ public sealed partial class ChatSystem : SharedChatSystem
             hideChat,
             recordReplay: true,
             recipients,
-            colorOverride: Color.FromHex("#ff7782"),
             author: player.UserId);
 
         _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Subtle OOC from {source}: {message}");

@@ -13,8 +13,6 @@ namespace Content.Server.Chat.Commands
         public string Description => "Perform a subtle action.";
         public string Help => "subtle <text>";
 
-        private const string SubtleColor = "#d3d3ff";
-
         public void Execute(IConsoleShell shell, string argStr, string[] args)
         {
             if (shell.Player is not { } player)
@@ -47,8 +45,7 @@ namespace Content.Server.Chat.Commands
                     ChatTransmitRange.NoGhosts,
                     false,
                     shell,
-                    player,
-                    colorOverride: Color.FromHex(SubtleColor));
+                    player);
         }
     }
 }
