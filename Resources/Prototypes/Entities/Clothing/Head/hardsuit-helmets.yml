@@ -73,7 +73,6 @@
         Piercing: 0.9
         Heat: 0.8
         Radiation: 0.15
-  - type: EyeProtection # goob - do we even still use this suit
   - type: Tag
     tags:
     - CorgiWearable
@@ -101,7 +100,6 @@
         Shock: 0.5
         Caustic: 0.7
         Radiation: 0.05
-  - type: EyeProtection # goob
   - type: Tag
     tags:
     - CorgiWearable
@@ -477,7 +475,6 @@
         Heat: 0.4
         Radiation: 0.0
         Caustic: 0.7
-  - type: EyeProtection # goob
     # Goobstation end
   - type: Tag
     tags:
@@ -548,7 +545,6 @@
         Heat: 0.45
         Radiation: 0.05
         Caustic: 0.4
-  - type: EyeProtection #Goob
   - type: FlashImmunity #Goob
     # Goobstation end
   - type: Tag
@@ -978,7 +974,6 @@
     sprite: Clothing/Head/Hardsuits/ERThelmets/ertengineer.rsi
   - type: PointLight
     color: "#f4ffad"
-  - type: EyeProtection # goob
   - type: Armor
     modifiers:
       coefficients:

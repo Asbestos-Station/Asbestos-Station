@@ -422,7 +422,6 @@
         Slash: 0.9
         Heat: 0.8
         Cold: 0.8
-  - type: EyeProtection # goob
 
 #Chitinous Helmet
 - type: entity
