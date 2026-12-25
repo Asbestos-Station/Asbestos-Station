@@ -115,3 +115,11 @@ Entries:
       message: split custom amount works on money now
   id: 13
   time: '2026-12-25T21:22:31.0000000+00:00'
+- author: BodenPflanze
+  changes:
+    - type: Tweak
+      message: 2 new gamemodes are available for the players to pick from
+    - type: Fix
+      message: votes should now also work with the first round after server restart
+  id: 14
+  time: '2026-12-25T22:53:52.0000000+00:00'
