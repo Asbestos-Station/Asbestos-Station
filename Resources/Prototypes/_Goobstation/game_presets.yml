@@ -155,7 +155,7 @@
     - chaoticdynamic
   name: tempest-title
   description: tempest-description
-  showInVote: true
+  showInVote: false
   minPlayers: 40
   roundCooldown: 3
   rules:
@@ -182,7 +182,7 @@
     - turbulence
   name: secretplus-low-title
   description: secretplus-low-description
-  showInVote: true
+  showInVote: false
   rules:
     - SecretPlusLow
     - MeteorSwarmMildScheduler
@@ -195,7 +195,7 @@
     - entropy
   name: secretplus-mid-title
   description: secretplus-mid-description
-  showInVote: true
+  showInVote: false
   rules:
     - SecretPlusMid
     - MeteorSwarmScheduler
@@ -206,7 +206,7 @@
     - secretplushigh
   name: secretplus-high-title
   description: secretplus-high-description
-  showInVote: true
+  showInVote: false
   rules:
     - SecretPlusHigh
     - MeteorSwarmScheduler
@@ -232,7 +232,7 @@
     - survivalnew
   name: survivalplus-title
   description: survivalplus-description
-  showInVote: true
+  showInVote: false
   rules:
     - SecretPlusRampingMid
     - MeteorSwarmScheduler
@@ -275,7 +275,7 @@
     - Bare
   name: secretplus-lowpop-title
   description: secretplus-lowpop-description
-  showInVote: true
+  showInVote: false
   maxPlayers: 40
   rules:
     - SecretPlusLowpop

@@ -5,7 +5,7 @@
   suffix: Admeme
   components:
   - type: Sprite
-    sprite: _Asbestos\Objects\Specific\Janitorial\light_replacer_admin.rsi
+    sprite: _Asbestos/Objects/Specific/Janitorial/light_replacer_admin.rsi
     state: icon
   - type: LightReplacer
     contents:
@@ -21,7 +21,7 @@
   suffix: LED, Admeme
   components:
   - type: Sprite
-    sprite: _Asbestos\Objects\Specific\Janitorial\light_replacer_admin.rsi
+    sprite: _Asbestos/Objects/Specific/Janitorial/light_replacer_admin.rsi
     state: icon_led
   - type: LightReplacer
     contents:

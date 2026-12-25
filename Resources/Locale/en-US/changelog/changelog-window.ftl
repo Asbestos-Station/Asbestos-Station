@@ -27,5 +27,8 @@ changelog-tab-title-Admin = Admin
 changelog-tab-title-Maps = Maps
 changelog-tab-title-Rules = Rules
 
+# Asbestos
+changelog-tab-title-Asbestos = Asbestos
+
 cmd-changelog-desc = Opens the changelog.
 cmd-changelog-help = Usage: changelog

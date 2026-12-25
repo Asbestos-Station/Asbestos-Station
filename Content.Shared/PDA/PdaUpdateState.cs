@@ -18,7 +18,6 @@ namespace Content.Shared.PDA
         public bool HasUplink;
         public bool CanPlayMusic;
         public string? Address;
-        public int? Marks; // Asbestos: the owner's merc balance, null if their account isn't loaded
 
         public PdaUpdateState(
             List<NetEntity> programs,

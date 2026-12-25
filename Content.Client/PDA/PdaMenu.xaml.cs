@@ -12,6 +12,7 @@ using Robust.Client.Graphics;
 using Robust.Client.UserInterface.XAML;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Timing;
+using Content.Client._Asbestos.Economy;
 
 namespace Content.Client.PDA
 {
@@ -22,6 +23,7 @@ namespace Content.Client.PDA
         [Dependency] private readonly IGameTiming _gameTiming = default!;
         [Dependency] private readonly IEntitySystemManager _entitySystem = default!;
         private readonly ClientGameTicker _gameTicker;
+        private readonly ClientMercAccountSystem _mercAccount;
 
         public const int HomeView = 0;
         public const int ProgramListView = 1;
@@ -46,7 +48,11 @@ namespace Content.Client.PDA
         {
             IoCManager.InjectDependencies(this);
             _gameTicker = _entitySystem.GetEntitySystem<ClientGameTicker>();
+            _mercAccount = _entitySystem.GetEntitySystem<ClientMercAccountSystem>();
             RobustXamlLoader.Load(this);
+
+            _mercAccount.OnBalanceChanged += UpdateMarks;
+            UpdateMarks(_mercAccount.Balance);
 
             ViewContainer.OnChildAdded += control => control.Visible = false;
 
@@ -174,11 +180,6 @@ namespace Content.Client.PDA
 
             StationTimeLabel.SetMarkup(Loc.GetString("comp-pda-ui-station-time",
                 ("time", stationTime.ToString("hh\\:mm\\:ss"))));
-
-            // Asbestos: the owner's marks
-            MarksButton.Visible = state.Marks != null;
-            if (state.Marks is { } marks)
-                MarksLabel.SetMarkup(Loc.GetString("asbestos-pda-marks", ("marks", MercCurrency.Format(marks))));
 
             var alertLevel = state.PdaOwnerInfo.StationAlertLevel;
             var alertColor = state.PdaOwnerInfo.StationAlertColor;
@@ -353,6 +354,20 @@ namespace Content.Client.PDA
 
             StationTimeLabel.SetMarkup(Loc.GetString("comp-pda-ui-station-time",
                 ("time", stationTime.ToString("hh\\:mm\\:ss"))));
+        }
+
+        private void UpdateMarks(int? marks)
+        {
+            MarksButton.Visible = marks != null;
+            if (marks is { } value)
+                MarksLabel.SetMarkup(Loc.GetString("asbestos-pda-marks", ("marks", MercCurrency.Format(value))));
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            base.Dispose(disposing);
+            if (disposing)
+                _mercAccount.OnBalanceChanged -= UpdateMarks;
         }
     }
 }

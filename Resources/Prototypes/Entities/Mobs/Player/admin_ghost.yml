@@ -222,8 +222,8 @@
   description: Toggle between hearing subtle and subtle OOC messages over all distances or only in range.
   components:
   - type: Action
-    icon: { sprite: _Asbestos\Interface\Actions\subtlehearing.rsi, state: subtlehearingtoggled }
-    iconOn: { sprite: _Asbestos\Interface\Actions\subtlehearing.rsi, state: subtlehearing }
     checkCanInteract: false
+    icon: { sprite: _Asbestos/Interface/Actions/subtlehearing.rsi, state: subtlehearingtoggled }
+    iconOn: { sprite: _Asbestos/Interface/Actions/subtlehearing.rsi, state: subtlehearing }
   - type: InstantAction
     event: !type:ToggleSubtleHearingActionEvent

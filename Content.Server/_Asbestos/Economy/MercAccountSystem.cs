@@ -1,5 +1,3 @@
-using Content.Server.PDA;
-using Content.Shared.PDA;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading.Tasks;
@@ -12,6 +10,8 @@ using Content.Shared.Preferences;
 using Robust.Shared.Asynchronous;
 using Robust.Shared.Configuration;
 using Robust.Shared.Network;
+using Robust.Shared.Player;
+using Content.Shared._Asbestos.Economy;
 
 namespace Content.Server._Asbestos.Economy;
 
@@ -34,6 +34,8 @@ public sealed class MercAccountSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
+        SubscribeLocalEvent<PlayerAttachedEvent>(OnPlayerAttached);
+        SubscribeLocalEvent<PlayerDetachedEvent>(OnPlayerDetached);
     }
 
     public override void Shutdown()
@@ -125,7 +127,7 @@ public sealed class MercAccountSystem : EntitySystem
             comp.Loaded = true;
             var ev = new MercAccountUpdatedEvent(_balances[id]);
             RaiseLocalEvent(mob, ref ev);
-            RefreshPdas(mob);
+            SyncBalance(mob);
         }
         catch (Exception e)
         {
@@ -232,19 +234,7 @@ public sealed class MercAccountSystem : EntitySystem
 
             var ev = new MercAccountUpdatedEvent(balance);
             RaiseLocalEvent(uid, ref ev);
-            RefreshPdas(uid);
-        }
-    }
-
-    /// <summary>pdas show their owner's balance</summary>
-    private void RefreshPdas(EntityUid owner)
-    {
-        var pdas = EntityManager.System<PdaSystem>();
-        var query = EntityQueryEnumerator<PdaComponent>();
-        while (query.MoveNext(out var uid, out var pda))
-        {
-            if (pda.PdaOwner == owner)
-                pdas.UpdatePdaUi(uid, pda);
+            SyncBalance(uid);
         }
     }
 
@@ -252,6 +242,52 @@ public sealed class MercAccountSystem : EntitySystem
     {
         var previous = _writeChains.GetValueOrDefault(profileId) ?? Task.CompletedTask;
         _writeChains[profileId] = PersistAfter(previous, profileId, delta);
+    }
+
+    private void OnPlayerAttached(PlayerAttachedEvent ev)
+    {
+        if (HasComp<MercAccountComponent>(ev.Entity))
+        {
+            int? balance = TryGetBalance(ev.Entity, out var b) ? b : null;
+            RaiseNetworkEvent(new MercBalanceUpdatedEvent(balance), ev.Player);
+            return;
+        }
+
+        if (!_prefs.TryGetCachedPreferences(ev.Player.UserId, out var prefs))
+        {
+            RaiseNetworkEvent(new MercBalanceUpdatedEvent(null), ev.Player);
+            return;
+        }
+
+        var slot = prefs.SelectedCharacterIndex;
+         if (!prefs.Characters.ContainsKey(slot))
+          {
+             RaiseNetworkEvent(new MercBalanceUpdatedEvent(null), ev.Player);
+              return;
+          }
+
+          var comp = EnsureComp<MercAccountComponent>(ev.Entity);
+          comp.UserId = ev.Player.UserId;
+           comp.Loaded = false;
+
+          _ = LoadAccount(ev.Entity, ev.Player.UserId, slot);
+    }
+
+    private void OnPlayerDetached(PlayerDetachedEvent ev)
+    {
+        if (!ev.Player.Channel.IsConnected)
+            return;
+
+        RaiseNetworkEvent(new MercBalanceUpdatedEvent(null), ev.Player);
+    }
+
+    private void SyncBalance(EntityUid mob)
+    {
+        if (!TryComp<ActorComponent>(mob, out var actor) || !actor.PlayerSession.Channel.IsConnected)
+            return;
+
+        int? balance = TryGetBalance(mob, out var b) ? b : null;
+        RaiseNetworkEvent(new MercBalanceUpdatedEvent(balance), actor.PlayerSession);
     }
 
     private async Task PersistAfter(Task previous, int profileId, int delta)
