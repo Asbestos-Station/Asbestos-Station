@@ -45,8 +45,14 @@ public sealed class AutoVoteSystem : EntitySystem
 
     private void OnRunLevelChanged(GameRunLevelChangedEvent ev)
     {
-        if (ev.New != GameRunLevel.PostRound)
+        if (ev.New != GameRunLevel.PreRoundLobby)
             return;
+
+        if (_playerManager.PlayerCount == 0)
+        {
+            _initialVoteStarted = false;
+            return;
+        }
 
         _initialVoteStarted = true;
         StartAutoVotes();
