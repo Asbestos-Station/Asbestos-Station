@@ -1,11 +1,16 @@
 # adds the :cl: entries of a merged PR to Resources/Changelog/AsbestosChangelog.yml and posts them to discord
-# runs from master with master's script; the PR's own code is never checked out
+# runs on the merge commit landing on master (github blocks pull_request_target on public repos by default),
+# or by hand for a PR number to catch up on missed ones
 name: PR Changelogs
 
 on:
-  pull_request_target:
-    types: [closed]
+  push:
     branches: [master]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Number of a merged PR to add the changelog of
+        required: true
 
 permissions:
   contents: write
@@ -17,29 +22,50 @@ concurrency:
 
 jobs:
   changelog:
-    if: github.event.pull_request.merged == true
+    # our own changelog commits are pushed with GITHUB_TOKEN, which doesn't start workflows
     runs-on: ubuntu-latest
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       CHANGELOG_DIR: Resources/Changelog/AsbestosChangelog.yml
-      PR_NUMBER: ${{ github.event.number }}
       DISCORD_WEBHOOK_URL: ${{ secrets.CHANGELOG_DISCORD_WEBHOOK }}
     steps:
+      - name: Find the merged PR
+        id: pr
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            number="${{ inputs.pr }}"
+          else
+            # the PR this push merged, if it came from one
+            number=$(gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/pulls" --jq '[.[] | select(.merged_at != null)][0].number // empty')
+          fi
+          if [ -z "$number" ] || [ "$(gh api "repos/${{ github.repository }}/pulls/$number" --jq '.merged')" != "true" ]; then
+            echo "No merged PR for this push"
+            exit 0
+          fi
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+
       - name: Checkout master
+        if: steps.pr.outputs.number
         uses: actions/checkout@v4.2.2
         with:
           ref: master
 
       - name: Setup Node
+        if: steps.pr.outputs.number
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
       - name: Install dependencies
+        if: steps.pr.outputs.number
         working-directory: Tools/changelog
         run: npm install --no-audit --no-fund
 
       - name: Add changelog entry
+        if: steps.pr.outputs.number
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
