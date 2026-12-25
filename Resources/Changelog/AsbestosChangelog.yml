@@ -107,3 +107,11 @@ Entries:
       message: Game & Map autovote might work now
   id: 12
   time: '2026-12-25T19:18:21.0000000+00:00'
+- author: Meowlan
+  changes:
+    - type: Fix
+      message: Sprite scale now applies to interaction animation
+    - type: Fix
+      message: split custom amount works on money now
+  id: 13
+  time: '2026-12-25T21:22:31.0000000+00:00'
