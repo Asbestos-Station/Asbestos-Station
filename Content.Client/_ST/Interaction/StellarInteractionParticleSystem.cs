@@ -185,11 +185,12 @@ public sealed partial class StellarInteractionParticleSystem : EntitySystem
         var sprite = Comp<SpriteComponent>(particle);
         sprite.NoRotation = true;
         var spriteColor = sprite.Color;
+        var baseScale = sprite.Scale; // Asbestos - keep the item's own sprite scale
         var animation = type switch
         {
-            StellarInteractionParticleType.Use => GetUseAnimation(startPos, endPos, spriteColor),
+            StellarInteractionParticleType.Use => GetUseAnimation(startPos, endPos, spriteColor, baseScale),
             StellarInteractionParticleType.Pull => GetPullAnimation(startPos, endPos, spriteColor),
-            StellarInteractionParticleType.InHand => GetUseAnimation(Vector2.Zero, inHandDelta, spriteColor, true, _inHandScale),
+            StellarInteractionParticleType.InHand => GetUseAnimation(Vector2.Zero, inHandDelta, spriteColor, baseScale * _inHandScale, true),
             _ => throw new ArgumentOutOfRangeException(nameof(ev), $"Interaction particle event has unknown particle type {type}"),
         };
         _animation.Play(particle, animation, AnimateKey);
@@ -205,12 +206,12 @@ public sealed partial class StellarInteractionParticleSystem : EntitySystem
         return species.InteractionHandSprite;
     }
 
-    private Animation GetUseAnimation(Vector2 startPosition, Vector2 endPosition, Color color, bool spriteOffset = false, float scale = 1f)
+    private Animation GetUseAnimation(Vector2 startPosition, Vector2 endPosition, Color color, Vector2 scale, bool spriteOffset = false) // Asbestos - vector scale
     {
         var startRotation = _random.NextAngle(Angle.FromDegrees(-40), Angle.FromDegrees(40));
         var endRotation = Angle.Zero;
-        var startScale = new Vector2(0.3f, 0.3f) * scale;
-        var endScale = new Vector2(1f, 1f) * scale;
+        var startScale = 0.3f * scale;
+        var endScale = scale;
         var rotationLength = TimeSpan.FromMilliseconds(600);
 
         var offsetLength = TimeSpan.FromMilliseconds(250);
