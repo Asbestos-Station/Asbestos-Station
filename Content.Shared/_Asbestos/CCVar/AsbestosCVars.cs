@@ -134,4 +134,8 @@ public sealed class AsbestosCVars
     /// <summary>largest compressed save in bytes</summary>
     public static readonly CVarDef<int> ShipSaveMaxBytes =
         CVarDef.Create("asbestos.shipsave.max_bytes", 4 * 1024 * 1024, CVar.SERVERONLY);
+
+    /// <summary>seconds after dying before a ghost can go back to the lobby, 0 turns the button off</summary>
+    public static readonly CVarDef<float> RespawnTime =
+        CVarDef.Create("asbestos.respawn_time", 1800f, CVar.SERVER | CVar.REPLICATED);
 }
