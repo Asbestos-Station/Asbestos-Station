@@ -50,6 +50,8 @@ jobs:
         uses: actions/checkout@v4.2.2
         with:
           ref: master
+          # the master ruleset only lets deploy keys push past it, GITHUB_TOKEN gets refused
+          ssh-key: ${{ secrets.CHANGELOG_DEPLOY_KEY }}
 
       - name: Setup Node
         if: steps.pr.outputs.number
@@ -81,7 +83,8 @@ jobs:
             fi
 
             git add "$CHANGELOG_DIR"
-            git commit -m "Automated changelog update (#$PR_NUMBER)"
+            # deploy key pushes start workflows, skip ci so a changelog commit doesn't kick off a whole build
+            git commit -m "Automated changelog update (#$PR_NUMBER) [skip ci]"
 
             if git push origin HEAD:master; then
               (cd Tools/changelog && node discord.js)
