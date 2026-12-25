@@ -130,7 +130,7 @@
   name: sleeper-title
   description: sleeper-description
   showInVote: true
-  minPlayers: 5
+#  minPlayers: 5
   rules:
     - CalmDynamic
     - RareIonStormScheduler
@@ -143,7 +143,7 @@
   name: guide-title
   description: guide-description
   showInVote: true
-  minPlayers: 25
+#  minPlayers: 25
   rules:
     - CombatDynamic
     - IonStormScheduler
