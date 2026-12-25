@@ -4,6 +4,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds;
+using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
@@ -32,6 +33,13 @@ public sealed class WoundableVisualsSystem : VisualizerSystem<WoundableVisualsCo
     private const string BleedingSuffix = "Bleeding";
     private const string MinorSuffix = "Minor";
     #endregion
+
+    /// <summary>
+    /// parts waiting for a redraw. done in FrameUpdate once every state of the tick is in, a wound's bleed state can
+    /// arrive after the part's
+    /// </summary>
+    private readonly HashSet<EntityUid> _dirty = new();
+
     #region Initialization
     public override void Initialize()
     {
@@ -41,6 +49,7 @@ public sealed class WoundableVisualsSystem : VisualizerSystem<WoundableVisualsCo
         SubscribeLocalEvent<WoundableVisualsComponent, BodyPartRemovedEvent>(OnWoundableRemoved);
         SubscribeLocalEvent<WoundableVisualsComponent, BodyPartAddedEvent>(OnWoundableConnected);
         SubscribeLocalEvent<WoundableVisualsComponent, WoundableIntegrityChangedEvent>(OnWoundableIntegrityChanged);
+        SubscribeLocalEvent<BleedInflicterComponent, AfterAutoHandleStateEvent>(OnBleedingState);
     }
 
     private void InitializeEntity(Entity<WoundableVisualsComponent> ent, ref ComponentInit args)
@@ -72,10 +81,45 @@ public sealed class WoundableVisualsSystem : VisualizerSystem<WoundableVisualsCo
 
     private void OnAfterAutoHandleState(Entity<WoundableVisualsComponent> ent, ref AfterAutoHandleStateEvent args)
     {
-        if (!TryComp(ent, out SpriteComponent? partSprite))
+        _dirty.Add(ent);
+    }
+
+    // the wound list lives in appearance data, so this also covers wounds being added or removed
+    protected override void OnAppearanceChange(EntityUid uid, WoundableVisualsComponent component, ref AppearanceChangeEvent args)
+    {
+        _dirty.Add(uid);
+    }
+
+    // bleeding can stop without the part's integrity changing (bandages, tourniquets, clamps)
+    private void OnBleedingState(Entity<BleedInflicterComponent> ent, ref AfterAutoHandleStateEvent args)
+    {
+        if (TryComp<WoundComponent>(ent, out var wound) && wound.HoldingWoundable.IsValid())
+            _dirty.Add(wound.HoldingWoundable);
+    }
+
+    public override void FrameUpdate(float frameTime)
+    {
+        base.FrameUpdate(frameTime);
+        if (_dirty.Count == 0)
             return;
 
-        UpdateWoundableVisuals(ent, (ent, partSprite));
+        var dirty = _dirty.ToArray();
+        _dirty.Clear();
+        foreach (var uid in dirty)
+            Redraw(uid);
+    }
+
+    private void Redraw(EntityUid uid)
+    {
+        if (TerminatingOrDeleted(uid)
+            || !TryComp<WoundableVisualsComponent>(uid, out var visuals)
+            || !TryComp<BodyPartComponent>(uid, out var bodyPart))
+            return;
+
+        // drawn on the body while attached, on the part itself once it's off
+        var target = bodyPart.Body ?? uid;
+        if (TryComp(target, out SpriteComponent? sprite))
+            UpdateWoundableVisuals((uid, visuals), (target, sprite));
     }
 
     private void OnWoundableConnected(Entity<WoundableVisualsComponent> ent, ref BodyPartAddedEvent args)
@@ -126,17 +170,7 @@ public sealed class WoundableVisualsSystem : VisualizerSystem<WoundableVisualsCo
 
     private void OnWoundableIntegrityChanged(Entity<WoundableVisualsComponent> ent, ref WoundableIntegrityChangedEvent args)
     {
-        var bodyPart = Comp<BodyPartComponent>(ent);
-        if (!bodyPart.Body.HasValue)
-        {
-            if (TryComp(ent, out SpriteComponent? partSprite))
-                UpdateWoundableVisuals(ent, (ent, partSprite));
-
-            return;
-        }
-
-        if (TryComp(bodyPart.Body, out SpriteComponent? bodySprite))
-            UpdateWoundableVisuals(ent, (bodyPart.Body.Value, bodySprite));
+        _dirty.Add(ent);
     }
     #endregion
     #region Layer Management
@@ -207,69 +241,41 @@ public sealed class WoundableVisualsSystem : VisualizerSystem<WoundableVisualsCo
     }
     private void UpdateBleedingVisuals(Entity<WoundableVisualsComponent> ent, Entity<SpriteComponent?> sprite)
     {
-        if (!TryComp<BodyPartComponent>(ent, out var bodyPart))
-            return;
-
-        if (ent.Comp.BleedingOverlay is null)
+        if (ent.Comp.BleedingOverlay is not null)
         {
-            UpdateParentBleedingVisuals(ent, bodyPart, sprite);
+            UpdateOwnBleedingVisuals(ent, sprite);
             return;
         }
 
-        UpdateOwnBleedingVisuals(ent, sprite);
-    }
-
-    private void UpdateParentBleedingVisuals(
-        Entity<WoundableVisualsComponent> woundable,
-        BodyPartComponent bodyPart,
-        Entity<SpriteComponent?> sprite)
-    {
-        if (!_body.TryGetParentBodyPart(woundable, out var parentUid, out _))
-            return;
-
-        var partKey = GetLimbBleedingKey(bodyPart);
-        var layerKey = BuildLayerKey(partKey, BleedingSuffix);
-        var hasWounds = TryGetWoundData(woundable.Owner, out var wounds);
-        var hasParentWounds = TryGetWoundData(parentUid.Value, out var parentWounds);
-
-        if (!hasWounds && !hasParentWounds)
-        {
-            if (_sprite.LayerMapTryGet(sprite, layerKey, out var layer, false))
-                _sprite.LayerSetVisible(sprite, layer, false);
-            return;
-        }
-
-        var totalBleeds = FixedPoint2.Zero;
-        if (hasWounds)
-            totalBleeds += CalculateTotalBleeding(wounds);
-        if (hasParentWounds)
-            totalBleeds += CalculateTotalBleeding(parentWounds);
-
-        if (!_sprite.LayerMapTryGet(sprite, layerKey, out var bleedingLayer, false))
-            return;
-
-        var threshold = CalculateBleedingThreshold(totalBleeds, woundable.Comp);
-        UpdateBleedingLayerState(sprite, bleedingLayer, partKey, totalBleeds, threshold);
+        // hands and feet draw on their arm's or leg's layer, which counts their wounds too
+        if (_body.TryGetParentBodyPart(ent, out var parentUid, out _)
+            && TryComp<WoundableVisualsComponent>(parentUid, out var parentVisuals)
+            && parentVisuals.BleedingOverlay is not null)
+            UpdateOwnBleedingVisuals((parentUid.Value, parentVisuals), sprite);
     }
 
     private void UpdateOwnBleedingVisuals(Entity<WoundableVisualsComponent> woundable, Entity<SpriteComponent?> sprite)
     {
         var layerKey = BuildLayerKey(woundable.Comp.OccupiedLayer, BleedingSuffix);
-
-        if (!TryGetWoundData(woundable.Owner, out var wounds))
-        {
-            if (_sprite.LayerMapTryGet(sprite, layerKey, out var layer, false))
-                _sprite.LayerSetVisible(sprite, layer, false);
-            return;
-        }
-
-        var totalBleeds = CalculateTotalBleeding(wounds);
         if (!_sprite.LayerMapTryGet(sprite, layerKey, out var bleedingLayer, false))
             return;
+
+        // the part's own wounds plus those of children sharing the layer (an arm's hand, a leg's foot)
+        var groups = new List<WoundVisualizerGroupData?>();
+        if (TryGetWoundData(woundable.Owner, out var wounds))
+            groups.Add(wounds);
+        foreach (var child in _body.GetBodyPartChildren(woundable))
+        {
+            if (TryComp<WoundableVisualsComponent>(child.Id, out var childVisuals)
+                && childVisuals.BleedingOverlay is null
+                && TryGetWoundData((child.Id, childVisuals), out var childWounds))
+                groups.Add(childWounds);
+        }
+
+        var totalBleeds = CalculateTotalBleeding(groups.ToArray());
         var threshold = CalculateBleedingThreshold(totalBleeds, woundable.Comp);
         UpdateBleedingLayerState(sprite, bleedingLayer, woundable.Comp.OccupiedLayer.ToString(), totalBleeds, threshold);
     }
-
     #endregion
     #region Helper Methods
     private void SetLayerVisible(Entity<SpriteComponent?> sprite, int layer, bool visibility)
@@ -300,7 +306,8 @@ public sealed class WoundableVisualsSystem : VisualizerSystem<WoundableVisualsCo
 
             foreach (var wound in group.GroupList.Select(GetEntity))
             {
-                if (TryComp<BleedInflicterComponent>(wound, out var bleeds))
+                // tourniquets and clamps stop a wound without zeroing its amount
+                if (TryComp<BleedInflicterComponent>(wound, out var bleeds) && bleeds.IsBleeding)
                     total += bleeds.BleedingAmount;
             }
         }
@@ -360,6 +367,11 @@ public sealed class WoundableVisualsSystem : VisualizerSystem<WoundableVisualsCo
         var state = $"{statePrefix}_{threshold}";
         var altState = $"{state}_alt";
 
+        // redraws happen often, don't reroll the alt sprite if the severity didn't change
+        var currentState = _sprite.LayerGetRsiState(sprite, spriteLayer).Name;
+        if (currentState == state || currentState == altState)
+            return;
+
         if (_random.Prob(AltBleedingSpriteChance) && rsi.TryGetState(altState, out _))
             _sprite.LayerSetRsiState(sprite, spriteLayer, altState);
         else if (rsi.TryGetState(state, out _))
@@ -379,13 +391,6 @@ public sealed class WoundableVisualsSystem : VisualizerSystem<WoundableVisualsCo
                 _sprite.LayerSetVisible(sprite, spriteLayer, true);
             _sprite.LayerSetRsiState(sprite, spriteLayer, $"{statePrefix}_{threshold}");
         }
-    }
-
-    private static string GetLimbBleedingKey(BodyPartComponent bodyPart)
-    {
-        var symmetry = bodyPart.Symmetry == BodyPartSymmetry.Left ? "L" : "R";
-        var partType = bodyPart.PartType == BodyPartType.Foot ? "Leg" : "Arm";
-        return $"{symmetry}{partType}";
     }
 
 
