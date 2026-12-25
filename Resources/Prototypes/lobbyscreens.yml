@@ -166,5 +166,6 @@
 
 - type: lobbyBackground
   id: Pharmacy
-  name: Solbusaur
   background: /Textures/LobbyScreens/pharmacy.webp
+  name: Pharmacy
+  artist: Solbusaur
