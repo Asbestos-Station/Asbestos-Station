@@ -91,3 +91,13 @@ Entries:
       message: Ghosts now have a respawn button they can use after 30 minutes
   id: 10
   time: '2026-12-25T13:06:36.0000000+00:00'
+- author: BodenPflanze
+  changes:
+    - type: Add
+      message: Added custom Sprite for Mk
+    - type: Tweak
+      message: Changed Mk description
+    - type: Fix
+      message: Missing artist mention on a lobbyscreen
+  id: 11
+  time: '2026-12-25T18:46:22.0000000+00:00'
