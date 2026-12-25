@@ -22,11 +22,11 @@ public sealed partial class AsbestosCCVars
     /// MapAutovote
     /// </summary>
     public static readonly CVarDef<bool> MapAutoVoteEnabled =
-    CVarDef.Create("asbestos.vote.map_autovote_enabled", true, CVar.SERVERONLY);
+    CVarDef.Create("asbestos.vote.map_autovote_enabled", false, CVar.SERVERONLY);
 
     /// <summary>
     /// Preset autovote
     /// </summary>
     public static readonly CVarDef<bool> PresetAutoVoteEnabled =
-        CVarDef.Create("asbestos.vote.preset_autovote_enabled", true, CVar.SERVERONLY);
+        CVarDef.Create("asbestos.vote.preset_autovote_enabled", false, CVar.SERVERONLY);
 }
