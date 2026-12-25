@@ -17,4 +17,16 @@ public sealed partial class AsbestosCCVars
     /// </summary>
     public static readonly CVarDef<int> EvacAutoCallCountdownMinutes =
         CVarDef.Create("asbestos.shuttle.evac_auto_call_countdown_minutes", 15, CVar.SERVERONLY);
+
+    /// <summary>
+    /// MapAutovote
+    /// </summary>
+    public static readonly CVarDef<bool> MapAutoVoteEnabled =
+    CVarDef.Create("asbestos.vote.map_autovote_enabled", true, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Preset autovote
+    /// </summary>
+    public static readonly CVarDef<bool> PresetAutoVoteEnabled =
+        CVarDef.Create("asbestos.vote.preset_autovote_enabled", true, CVar.SERVERONLY);
 }
