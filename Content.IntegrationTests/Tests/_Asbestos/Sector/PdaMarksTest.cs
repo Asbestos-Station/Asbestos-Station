@@ -5,6 +5,7 @@ using Content.Shared.PDA;
 using Robust.Server.GameObjects;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects;
+using Content.Client._Asbestos.Economy;
 
 namespace Content.IntegrationTests.Tests._Asbestos.Sector;
 
@@ -43,7 +44,7 @@ public sealed class PdaMarksTest
             {
                 // cartridge programs share the key, so only the newest state counts
                 if (pda.PdaOwner == player && ui.TryGetUiState<BoundUserInterfaceState>(uid, PdaUiKey.Key, out var state))
-                    return (state as PdaUpdateState)?.Marks;
+                    return (state as ClientMercAccountSystem.Balance)?.Marks;
             }
             return null;
         }

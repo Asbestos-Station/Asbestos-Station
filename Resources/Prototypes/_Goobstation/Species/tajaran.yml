@@ -8,7 +8,7 @@
   sprites: MobTajaranSprites
   markingLimits: MobTajaranMarkingLimits
   dollPrototype: MobTajaranDummy
-  skinColoration: AnimalFur
+  skinColoration: Hues # Asbestos - why lock the spectrum with Hues to avoid cursed looks if moths also can look cursed? (changed AnimalFur to Hues)
   maleFirstNames: NamesTajaranFirst
   femaleFirstNames: NamesTajaranFirst
   lastNames: NamesTajaranLast
