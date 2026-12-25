@@ -30,7 +30,7 @@ If you want to host or create content for SS14, go to the [Space Station 14 repo
 
 ## Links
 
-[Asbestos Station Discord Server](https://discord.gg/MCkPx8aJGN) | [Asbestos Station Website](WIP)
+[Asbestos Station Discord Server](https://discord.gg/MCkPx8aJGN) | [Asbestos Station Website (WIP)]
 
 ## Contributing
 
