@@ -132,6 +132,7 @@ public sealed class GhostUIController : UIController, IOnSystemChanged<GhostSyst
         Gui.ReturnToBodyPressed += ReturnToBody;
         Gui.GhostRolesPressed += GhostRolesPressed;
         Gui.ThunderdomePressed += ThunderdomePressed; // Goobstation - Thunderdome
+        Gui.RespawnPressed += RespawnPressed; // Asbestos
         Gui.TargetWindow.WarpClicked += OnWarpClicked;
         Gui.TargetWindow.OnGhostnadoClicked += OnGhostnadoClicked;
 
@@ -147,9 +148,16 @@ public sealed class GhostUIController : UIController, IOnSystemChanged<GhostSyst
         Gui.ReturnToBodyPressed -= ReturnToBody;
         Gui.GhostRolesPressed -= GhostRolesPressed;
         Gui.ThunderdomePressed -= ThunderdomePressed; // Goobstation - Thunderdome
+        Gui.RespawnPressed -= RespawnPressed; // Asbestos
         Gui.TargetWindow.WarpClicked -= OnWarpClicked;
 
         Gui.Hide();
+    }
+
+    // Asbestos: back to the lobby once the respawn timer ran out
+    private void RespawnPressed()
+    {
+        _entManager.EntityNetManager?.SendSystemNetworkMessage(new Content.Shared._Asbestos.Respawn.RespawnRequestEvent());
     }
 
     private void ReturnToBody()
