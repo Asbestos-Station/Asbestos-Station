@@ -61,3 +61,33 @@ Entries:
       message: Aghosts have more items in their bag.
   id: 7
   time: '2026-12-24T15:03:12.0000000+00:00'
+- author: BodenPflanze
+  changes:
+    - type: Add
+      message: gamemode and map autovote
+    - type: Remove
+      message: Engi hardsuits no longer come with build in weld protection.
+    - type: Tweak
+      message: Tajaran now have all hues available for fur tones
+    - type: Tweak
+      message: Mesons are back to welding protection
+    - type: Tweak
+      message: PDA's now always show your balance
+    - type: Tweak
+      message: >-
+        Balance is more persistent, if characters don't have balance it uses
+        balance from your selected character.
+  id: 8
+  time: '2026-12-25T11:15:06.0000000+00:00'
+- author: Meowlan
+  changes:
+    - type: Fix
+      message: Fixed the bleeding effect going on forever even after bleeding stops
+  id: 9
+  time: '2026-12-25T12:49:21.0000000+00:00'
+- author: Meowlan
+  changes:
+    - type: Add
+      message: Ghosts now have a respawn button they can use after 30 minutes
+  id: 10
+  time: '2026-12-25T13:06:36.0000000+00:00'
