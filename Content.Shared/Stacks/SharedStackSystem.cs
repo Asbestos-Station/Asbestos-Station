@@ -239,7 +239,7 @@ public abstract partial class SharedStackSystem : EntitySystem
             Category = VerbCategory.Split,
             Act = () =>
             {
-                _ui.OpenUi(user, StackCustomSplitUiKey.Key, user);
+                _ui.OpenUi(ent.Owner, StackCustomSplitUiKey.Key, user); // Asbestos - open on the stack, not the user
             },
             Priority = priority - 1
         };
