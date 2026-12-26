@@ -120,9 +120,7 @@ public sealed class RoundNotificationsSystem : EntitySystem
             };
             if (!string.IsNullOrEmpty(_roleId) && ping)
             {
-                var mentions = new WebhookMentions();
-                mentions.Roles.Add(_roleId);
-                payload.AllowedMentions = mentions;
+                payload.AllowedMentions.Parse.Add("roles");
             }
 
             var request = await _discord.CreateMessage(_webhookIdentifier.Value, payload);
