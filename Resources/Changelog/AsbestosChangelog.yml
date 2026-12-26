@@ -137,3 +137,11 @@ Entries:
       message: Round Ping
   id: 16
   time: '2026-12-26T12:38:30.0000000+00:00'
+- author: BodenPflanze
+  changes:
+    - type: Add
+      message: Notification if the server is back online now also shows in discord
+    - type: Fix
+      message: First round after server restart now also pings in discord
+  id: 17
+  time: '2026-12-26T16:18:01.0000000+00:00'
