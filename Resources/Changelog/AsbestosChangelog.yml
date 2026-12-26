@@ -123,3 +123,11 @@ Entries:
       message: votes should now also work with the first round after server restart
   id: 14
   time: '2026-12-25T22:53:52.0000000+00:00'
+- author: BodenPflanze
+  changes:
+    - type: Tweak
+      message: >-
+        Autovotes now start when everyone returns to lobby instead of reaching
+        CC
+  id: 15
+  time: '2026-12-26T11:25:10.0000000+00:00'
