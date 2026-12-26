@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/20/2025 08:27:46
-  entityCount: 772
+  entityCount: 771
 maps: []
 grids:
 - 1
@@ -333,7 +333,7 @@ entities:
       - 674
       - 673
       - 667
-- proto: AirlockExternalGlassShuttleTransit
+- proto: AirlockExternalGlassStationAsbestosLink
   entities:
   - uid: 613
     components:
@@ -459,13 +459,6 @@ entities:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 12.5,31.5
-      parent: 1
-- proto: AsbestosSectorTeleporter
-  entities:
-  - uid: 558
-    components:
-    - type: Transform
-      pos: -3.5,15.5
       parent: 1
 - proto: AtmosDeviceFanDirectional
   entities:

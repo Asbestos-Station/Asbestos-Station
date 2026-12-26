@@ -17,4 +17,10 @@ public sealed partial class PriorityDockComponent : Component
     [ViewVariables(VVAccess.ReadWrite),
      DataField("tag")]
     public ProtoId<TagPrototype>? Tag;
+
+    /// <summary>
+    /// Asbestos: only shuttles asking for <see cref="Tag"/> may dock here, everyone else skips it
+    /// </summary>
+    [DataField]
+    public bool Exclusive;
 }

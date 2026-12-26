@@ -1,0 +1,25 @@
+# the shuttle line between the crew's station and the mercenary outpost. the outpost is the bus depot so it's always
+# the first stop, SectorShuttleLinkSystem adds the station as the second one
+- type: publicTransitRoute
+  id: AsbestosStationLink
+  routeNumber: 4 # frontier's routes use 1 to 3
+  dockTag: DockAsbestosLink
+  strictDocking: true # no tagged dock on the station means the bus waits beside it instead of taking any airlock
+  busVessels:
+  - Cheetah
+  liveryColor: "#c8a040"
+
+- type: Tag
+  id: DockAsbestosLink
+
+# where the station shuttle docks. reserved for it, other buses and ships never take the spot
+- type: entity
+  parent: AirlockGlassShuttle
+  id: AirlockExternalGlassStationAsbestosLink
+  suffix: Ext, Station Shuttle, Exclusive, Glass, Docking
+  components:
+  - type: PriorityDock
+    tag: DockAsbestosLink
+    exclusive: true
+  - type: Docking
+    dockType: Transit

@@ -1,5 +1,6 @@
 using Content.Shared.Maps; // Asbestos
 using Content.Shared.Chat; // Asbestos
+using Content.Shared._NF.Shuttles; // Asbestos
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
@@ -319,7 +320,7 @@ public sealed partial class PublicTransitSystem : EntitySystem
     /// </summary>
     private void OnStationStartup(Entity<StationTransitComponent> ent, ref ComponentStartup args)
     {
-        if (Transform(ent).MapID != _asbestosSector.SectorMap) // Asbestos: the sector has its own map
+        if (Transform(ent).MapID != _asbestosSector.SectorMap && Transform(ent).MapID != _ticker.DefaultMap) // Asbestos: the sector has its own map, the station link stops on the station's
             //best solution i could find because of componentinit/mapinit race conditions
             return;
 
@@ -472,7 +473,7 @@ public sealed partial class PublicTransitSystem : EntitySystem
 
             // FTL to next station if it exists.  Do this before the print.
             var hyperspaceTime = MathF.Max(0.0f, (float)route.Prototype.TravelTime.TotalSeconds - _shuttles.DefaultStartupTime);
-            _shuttles.FTLToDock(uid, shuttle, nextGrid.Value, startupTime: _shuttles.DefaultStartupTime, hyperspaceTime: hyperspaceTime, priorityTag: comp.DockTag); // TODO: Unhard code the priorityTag as it should be added from the system.
+            FTLToStop(uid, shuttle, nextGrid.Value, route.Prototype, _shuttles.DefaultStartupTime, hyperspaceTime, comp.DockTag); // Asbestos: strict docking
             comp.CurrentGrid = nextGrid.Value;
 
             if (!TryComp(nextGrid, out MetaDataComponent? metadata))
@@ -492,6 +493,54 @@ public sealed partial class PublicTransitSystem : EntitySystem
             }
         }
     }
+
+    // Asbestos start: station link
+    /// <summary>
+    /// puts a grid on a route as a stop, for grids that don't come with a <see cref="StationTransitComponent"/>
+    /// </summary>
+    public void AddStop(EntityUid grid, ProtoId<PublicTransitRoutePrototype> route, int index)
+    {
+        var comp = EnsureComp<StationTransitComponent>(grid);
+        comp.Routes[route] = index;
+        var args = new ComponentStartup();
+        OnStationStartup((grid, comp), ref args);
+    }
+    // Asbestos end
+
+    // Asbestos start: strict docking
+    /// <summary>
+    /// sends a bus to a stop. on a strict route a stop without a dock carrying the route's tag gets the bus parked
+    /// beside it instead of docked at whatever airlock fits
+    /// </summary>
+    private void FTLToStop(EntityUid bus, ShuttleComponent shuttle, EntityUid stop, PublicTransitRoutePrototype route,
+        float? startupTime, float hyperspaceTime, string? dockTag)
+    {
+        if (route.StrictDocking
+            && !HasTaggedDock(stop, dockTag)
+            && _shuttles.TryGetFTLProximityOnMap(bus, stop, out var coords, out var angle))
+        {
+            _shuttles.FTLToCoordinates(bus, shuttle, coords, angle, startupTime, hyperspaceTime);
+            return;
+        }
+
+        _shuttles.FTLToDock(bus, shuttle, stop, startupTime, hyperspaceTime, priorityTag: dockTag);
+    }
+
+    private bool HasTaggedDock(EntityUid grid, string? tag)
+    {
+        if (tag == null)
+            return false;
+
+        var query = EntityQueryEnumerator<PriorityDockComponent, DockingComponent, TransformComponent>();
+        while (query.MoveNext(out _, out var priority, out _, out var xform))
+        {
+            if (xform.GridUid == grid && priority.Tag == tag)
+                return true;
+        }
+
+        return false;
+    }
+    // Asbestos end
 
     /// <summary>
     /// Here is handling a simple CVAR change to enable/disable the system
@@ -622,6 +671,11 @@ public sealed partial class PublicTransitSystem : EntitySystem
 
                 EnsureComp<PreventPilotComponent>(shuttleEnt.Owner);
 
+                // Asbestos: our default ftl cooldown is longer than a stop, the bus would miss every departure
+                var drive = EnsureComp<FTLDriveComponent>(shuttleEnt.Owner);
+                drive.Data.CooldownTime = 0f;
+                Dirty(shuttleEnt.Owner, drive);
+
                 var shuttleName = Loc.GetString("public-transit-shuttle-name", ("number", route.Prototype.RouteNumber), ("suffix", busSuffix));
 
                 // Set both the bus grid and station name, adjust warp points
@@ -639,7 +693,7 @@ public sealed partial class PublicTransitSystem : EntitySystem
 
                 // We set up a default in case the second time we call it fails for some reason
                 var nextGrid = route.GridStops.GetValueAtIndex((int)relativeIndex);
-                _shuttles.FTLToDock(shuttleEnt, shuttleComp, nextGrid, hyperspaceTime: (float)initialHyperspaceTime.TotalSeconds, priorityTag: transitComp.DockTag);
+                FTLToStop(shuttleEnt, shuttleComp, nextGrid, route.Prototype, null, (float)initialHyperspaceTime.TotalSeconds, transitComp.DockTag); // Asbestos: strict docking
                 transitComp.CurrentGrid = nextGrid;
                 transitComp.NextTransfer = _timing.CurTime + route.Prototype.WaitTime + extraTime + initialHyperspaceTime;
 

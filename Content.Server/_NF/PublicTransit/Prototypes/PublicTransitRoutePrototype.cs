@@ -39,6 +39,10 @@ public sealed partial class PublicTransitRoutePrototype : IPrototype
     [DataField]
     public string? DockTag { get; private set; } = null;
 
+    // Asbestos: buses only dock at stops through docks with the route's tag, stops without one get parked beside
+    [DataField]
+    public bool StrictDocking { get; private set; } = false;
+
     /// <summary>
     /// The 
     /// </summary>

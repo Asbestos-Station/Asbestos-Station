@@ -15,10 +15,3 @@ public sealed partial class SectorStationComponent : Component;
 /// </summary>
 [RegisterComponent, NetworkedComponent]
 public sealed partial class SectorMapComponent : Component;
-
-/// <summary>
-/// marks one end of the portal between the crew's station and the sector's outpost
-/// the server links the two ends at round start
-/// </summary>
-[RegisterComponent, NetworkedComponent]
-public sealed partial class SectorTeleporterComponent : Component;
