@@ -1,24 +1,24 @@
 using Content.Server.Discord;
-using Content.Shared._NF.CCVar;
+using Content.Server.GameTicking;
 using Content.Server.Maps;
+using Content.Shared._NF.CCVar;
 using Content.Shared.GameTicking;
+using Robust.Server.Player;
 using Robust.Shared;
 using Robust.Shared.Configuration;
-using Content.Server._NF.RoundNotifications.Events;
 
 namespace Content.Server._NF.RoundNotifications.Systems;
 
 /// <summary>
 /// Listen for game events and send notifications to Discord.
 /// </summary>
-/// <remarks>
-/// Updated version of the old Nyanotrasen RoundNotificationsSystem
-/// </remarks>
 public sealed class RoundNotificationsSystem : EntitySystem
 {
     [Dependency] private readonly IConfigurationManager _config = default!;
     [Dependency] private readonly IGameMapManager _gameMapManager = default!;
     [Dependency] private readonly DiscordWebhook _discord = default!;
+    [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] private readonly GameTicker _gameTicker = default!;
 
     private ISawmill _sawmill = default!;
 
@@ -26,13 +26,14 @@ public sealed class RoundNotificationsSystem : EntitySystem
     private bool _roundStartOnly;
     private string _serverName = string.Empty;
     private WebhookIdentifier? _webhookIdentifier;
+    private bool _serverOnlineSent;
 
     /// <inheritdoc/>
     public override void Initialize()
     {
         base.Initialize();
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
-        SubscribeLocalEvent<RoundStartedEvent>(OnRoundStarted);
+        SubscribeLocalEvent<GameRunLevelChangedEvent>(OnRunLevelChanged);
         SubscribeLocalEvent<RoundEndMessageEvent>(OnRoundEnded);
 
         Subs.CVar(_config, CVars.GameHostName, value => _serverName = value, true);
@@ -41,9 +42,23 @@ public sealed class RoundNotificationsSystem : EntitySystem
         Subs.CVar(_config, NFCCVars.DiscordRoundWebhook, value =>
         {
             if (!string.IsNullOrWhiteSpace(value))
-                _discord.GetWebhook(value, data => _webhookIdentifier = data.ToIdentifier());
+            {
+                _discord.GetWebhook(value, data =>
+                {
+                    _webhookIdentifier = data.ToIdentifier();
+
+                    if (!_serverOnlineSent)
+                    {
+                        _serverOnlineSent = true;
+                        var text = Loc.GetString("discord-server-online");
+                        SendDiscordMessage(text, false, 0x5865F2);
+                    }
+                });
+            }
             else
+            {
                 _webhookIdentifier = null;
+            }
         }, true);
 
         _sawmill = Logger.GetSawmill("notifications");
@@ -51,23 +66,22 @@ public sealed class RoundNotificationsSystem : EntitySystem
 
     private void OnRoundRestart(RoundRestartCleanupEvent e)
     {
-        if (_webhookIdentifier == null)
+        if (_webhookIdentifier == null || _playerManager.PlayerCount == 0)
             return;
 
         var text = Loc.GetString("discord-round-new");
-
         SendDiscordMessage(text, true, 0x91B2C7);
     }
 
-    private void OnRoundStarted(RoundStartedEvent e)
+    private void OnRunLevelChanged(GameRunLevelChangedEvent e)
     {
-        if (_webhookIdentifier == null)
+        if (_webhookIdentifier == null || e.New != GameRunLevel.InRound)
             return;
 
         var map = _gameMapManager.GetSelectedMap();
         var mapName = map?.MapName ?? Loc.GetString("discord-round-unknown-map");
         var text = Loc.GetString("discord-round-start",
-            ("id", e.RoundId),
+            ("id", _gameTicker.RoundId),
             ("map", mapName));
 
         SendDiscordMessage(text, false);
@@ -118,6 +132,7 @@ public sealed class RoundNotificationsSystem : EntitySystem
                     },
                 },
             };
+
             if (!string.IsNullOrEmpty(_roleId) && ping)
             {
                 payload.AllowedMentions.Parse.Add("roles");
