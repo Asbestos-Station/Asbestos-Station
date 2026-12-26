@@ -1,9 +1,11 @@
 using Robust.Shared.Map.Components;
 using System.Linq;
 using Content.Server._Asbestos.Sector;
+using Content.Server._NF.PublicTransit.Components;
 using Content.Server._NF.SectorServices;
 using Content.Server._NF.Shipyard.Systems;
 using Content.Server.GameTicking;
+using Content.Server.Shuttles.Components;
 using Content.Server.Station.Components;
 using Content.Server.Station.Systems;
 using Content.Shared._Asbestos.CCVar;
@@ -18,6 +20,7 @@ using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 
 namespace Content.IntegrationTests.Tests._Asbestos.Sector;
 
@@ -45,6 +48,7 @@ public sealed class SectorTest
         var sector = entMan.System<SectorSystem>();
         var stations = entMan.System<StationSystem>();
         var maps = entMan.System<SharedMapSystem>();
+        var timing = server.ResolveDependency<IGameTiming>();
 
         await server.WaitPost(() =>
         {
@@ -125,27 +129,61 @@ public sealed class SectorTest
         });
         await pair.RunTicksSync(10);
 
-        // A teleporter links the station to the outpost and carries people across. The test station is one tile, too
-        // small for one to be placed automatically, so this one stands in for a mapped one
-        EntityUid walker = default;
+        // A shuttle runs between the outpost and the station
+        EntityUid bus = default;
         await server.WaitAssertion(() =>
         {
             var grid = entMan.GetComponent<StationDataComponent>(stations.GetStations()[0]).Grids.First();
-            var stationEnd = entMan.SpawnAttachedTo("AsbestosSectorTeleporter", new EntityCoordinates(grid, -0.5f, -0.5f));
-            var link = entMan.System<SectorTeleporterSystem>().Link(sector.SectorMap);
-            Assert.That(link, Is.Not.Null, "the outpost has a teleporter");
-            Assert.That(link!.Value.Station, Is.EqualTo(stationEnd));
-            Assert.That(entMan.GetComponent<TransformComponent>(link.Value.Outpost).MapID, Is.EqualTo(sector.SectorMap));
+            Assert.That(entMan.GetComponent<StationTransitComponent>(grid).Routes, Does.ContainKey(SectorShuttleLinkSystem.Route),
+                "the station is a stop on the shuttle line");
 
-            walker = entMan.SpawnAttachedTo("MobHuman", entMan.GetComponent<TransformComponent>(stationEnd).Coordinates);
+            var buses = entMan.AllEntityQueryEnumerator<TransitShuttleComponent>();
+            while (buses.MoveNext(out var uid, out var transit))
+            {
+                if (transit.RouteId == SectorShuttleLinkSystem.Route)
+                    bus = uid;
+            }
+            Assert.That(bus, Is.Not.EqualTo(EntityUid.Invalid), "the station shuttle spawned");
+            var first = entMan.GetComponent<TransitShuttleComponent>(bus).CurrentGrid;
+            Assert.That(entMan.GetComponent<TransformComponent>(first).MapID, Is.EqualTo(sector.SectorMap),
+                "it starts at the outpost");
         });
-        await pair.RunTicksSync(10);
-        await server.WaitAssertion(() =>
+
+        // wait for it to reach the outpost and leave again
+        var arrived = false;
+        var dockedAtLink = false;
+        EntityUid? target = null;
+        var timeout = timing.CurTime + TimeSpan.FromMinutes(5);
+        while (target == null && timing.CurTime < timeout)
         {
-            Assert.That(entMan.GetComponent<TransformComponent>(walker).MapID, Is.EqualTo(sector.SectorMap),
-                "stepping into the station's teleporter leads to the outpost");
-            entMan.DeleteEntity(walker);
-        });
+            await pair.RunTicksSync(30);
+            await server.WaitPost(() =>
+            {
+                if (!entMan.TryGetComponent<FTLComponent>(bus, out var ftl))
+                {
+                    if (entMan.GetComponent<TransformComponent>(bus).MapID != sector.SectorMap)
+                        return;
+
+                    arrived = true;
+                    var docks = entMan.AllEntityQueryEnumerator<DockingComponent, TransformComponent>();
+                    while (docks.MoveNext(out var dock, out var xform))
+                    {
+                        if (xform.GridUid == bus
+                            && dock.DockedWith is { } other
+                            && entMan.TryGetComponent<PriorityDockComponent>(other, out var priority)
+                            && priority.Tag == "DockAsbestosLink")
+                            dockedAtLink = true;
+                    }
+                }
+                else if (arrived)
+                    target = ftl.TargetCoordinates.EntityId;
+            });
+        }
+
+        // the test station has no shuttle dock, so the shuttle parks beside it instead of taking another airlock
+        Assert.That(arrived, "the shuttle arrived at the outpost");
+        Assert.That(dockedAtLink, "the shuttle docked at the outpost's station shuttle dock");
+        Assert.That(target, Is.EqualTo(maps.GetMap(ticker.DefaultMap)), "the shuttle left for the station");
 
         // A mercenary can late-join at the outpost
         await server.WaitAssertion(() =>
