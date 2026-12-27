@@ -14,6 +14,7 @@
   - type: AntagImmune
   - type: Speech
     speechVerb: HolierThanThou
+    speechSounds: Alto # Asbestos - this replaces the whole component, keep the human speech sounds
   - type: GhostRole
     job: CentralCommandOfficial
 
