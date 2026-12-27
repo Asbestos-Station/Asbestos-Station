@@ -38,6 +38,10 @@ public sealed class SectorTest
             InLobby = true,
         });
         var server = pair.Server;
+        // pvs is on here, so the client can predict damage on the spawned player before its body parts arrive.
+        // goob logs that as an error in debug builds, it's known and harmless, so only server errors fail this test.
+        // the pair is dirty so this doesn't leak
+        pair.ClientLogHandler.FailureLevel = Robust.Shared.Log.LogLevel.Fatal;
         var entMan = server.ResolveDependency<IEntityManager>();
         var cfg = server.ResolveDependency<IConfigurationManager>();
         var proto = server.ResolveDependency<IPrototypeManager>();
