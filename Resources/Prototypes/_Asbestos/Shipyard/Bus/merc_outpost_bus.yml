@@ -1,0 +1,19 @@
+- type: vessel
+  id: MercOutpostBus
+  parent: BaseVesselBus
+  shuttlePath: /Maps/_Asbestos/Shuttles/Bus/MercOutpostBus.yml
+
+- type: gameMap
+  id: MercOutpostBus
+  mapName: 'MercOutpostBus'
+  mapPath: /Maps/_Asbestos/Shuttles/Bus/MercOutpostBus.yml
+  minPlayers: 0
+  stations:
+    MercOutpostBus:
+      stationProto: StandardFrontierBusVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Bus {1}' # Will be overwritten
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'

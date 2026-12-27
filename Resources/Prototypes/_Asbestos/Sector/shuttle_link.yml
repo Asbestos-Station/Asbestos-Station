@@ -6,7 +6,7 @@
   dockTag: DockAsbestosLink
   strictDocking: true # no tagged dock on the station means the bus waits beside it instead of taking any airlock
   busVessels:
-  - Cheetah
+  - MercOutpostBus
   liveryColor: "#c8a040"
 
 - type: Tag
