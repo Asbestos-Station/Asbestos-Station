@@ -163,3 +163,9 @@ Entries:
       message: speed chem values
   id: 18
   time: '2026-12-27T13:27:03.0000000+00:00'
+- author: Meowlan
+  changes:
+    - type: Fix
+      message: ert and other centcomm ghost roles make speech sounds again
+  id: 19
+  time: '2026-12-27T13:27:45.0000000+00:00'
