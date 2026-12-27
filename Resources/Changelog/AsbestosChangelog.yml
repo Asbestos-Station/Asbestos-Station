@@ -145,3 +145,21 @@ Entries:
       message: First round after server restart now also pings in discord
   id: 17
   time: '2026-12-26T16:18:01.0000000+00:00'
+- author: Meowlan
+  changes:
+    - type: Fix
+      message: lavaland shuttle on packed, plus salvage hardsuit lockers there
+    - type: Fix
+      message: exo, snowball and submarine map fixes
+    - type: Tweak
+      message: secborg resprite
+    - type: Fix
+      message: santa security fixes
+    - type: Fix
+      message: voicemask and bso implanter loc
+    - type: Fix
+      message: a bunch of old bugfixes from goob
+    - type: Fix
+      message: speed chem values
+  id: 18
+  time: '2026-12-27T13:27:03.0000000+00:00'
