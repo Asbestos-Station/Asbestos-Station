@@ -45,3 +45,12 @@
   color: "#539c00"
   radioChannel: Service
   acquisitionSlip: PaperAcquisitionSlipService
+
+# Asbestos
+- type: cargoAccount
+  id: Mercenary
+  name: cargo-account-mercenary-name
+  code: cargo-account-mercenary-code
+  color: "#b89f25"
+  radioChannel: Supply
+  acquisitionSlip: PaperAcquisitionSlipCargo

@@ -90,6 +90,10 @@ namespace Content.Client.Cargo.UI
             // Asbestos start
             if (entMan.TryGetComponent<MercOrderConsoleComponent>(owner, out var mercConsole))
             {
+                AccountNameLabel.Text = Loc.GetString("cargo-console-menu-account-name-format",
+                    ("color", "#b89f25"),
+                    ("name", "Personal Account"),
+                    ("code", "MK"));
                 TabContainer.SetTabVisible(1, false);
                 if (mercConsole.InstantOrder)
                     RightPart.Visible = false;
@@ -189,12 +193,20 @@ namespace Content.Client.Cargo.UI
                         //PointCost = { Text = Loc.GetString("cargo-console-menu-points-amount", ("amount", prototype.Cost.ToString())) },  // Asbestos
                         PointCost = { Text = isMerc ? MercCurrency.Format(prototype.Cost) : Loc.GetString("cargo-console-menu-points-amount", ("amount", prototype.Cost.ToString())) }, // Asbestos
                         Icon = { Texture = _spriteSystem.Frame0(prototype.Icon) },
+
                     };
                     button.MainButton.OnPressed += args =>
                     {
                         OnItemSelected?.Invoke(args);
                     };
                     Products.AddChild(button);
+                    // Asbestos start
+                    if (isMerc)
+                    {
+                        button.PointCost.MinWidth = 85;
+                        button.PointCost.Align = Label.AlignMode.Right;
+                    }
+                    // Asbestos end
                 }
             }
         }

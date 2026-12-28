@@ -27,7 +27,7 @@
     state: normal
   product: CrateServiceReplacementColoredLights
   cost: 600
-  category: Service
+  category: cargoproduct-category-name-service
   group: sectormarket
 
 - type: cargoProduct
@@ -37,7 +37,7 @@
     state: normal
   product: CrateServiceReplacementNavigationLights
   cost: 600
-  category: Service
+  category: cargoproduct-category-name-service
   group: sectormarket
 
 - type: cargoProduct
@@ -47,7 +47,7 @@
     state: normal
   product: CrateServiceReplacementCoolLights
   cost: 600
-  category: Service
+  category: cargoproduct-category-name-service
   group: sectormarket
 
 - type: cargoProduct
@@ -57,7 +57,7 @@
     state: normal
   product: CrateServiceReplacementConstructionLights
   cost: 600
-  category: Service
+  category: cargoproduct-category-name-service
   group: sectormarket
 
 - type: cargoProduct
@@ -67,5 +67,5 @@
     state: normal
   product: CrateServiceReplacementPartyLights
   cost: 600
-  category: Service
+  category: cargoproduct-category-name-service
   group: sectormarket

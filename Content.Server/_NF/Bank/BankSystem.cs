@@ -168,7 +168,8 @@ public sealed partial class BankSystem : SharedBankSystem
     /// <returns>true if the account was successfully queried.</returns>
     public bool TryGetBalance(EntityUid ent, out int balance)
     {
-        return _merc.TryGetBalance(ent, out balance);
+        balance = 0;
+        return _merc.TryGetProfileId(ent, out var profileId) && _merc.TryGetBalance(profileId, out balance);
     }
 
     /// <summary>

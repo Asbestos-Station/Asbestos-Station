@@ -17,6 +17,7 @@
     - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
       state: generic_panel_open
   - type: CargoOrderConsole
+    account: Mercenary
     allowedGroups:
     - sectormarket
   - type: MercOrderConsole
