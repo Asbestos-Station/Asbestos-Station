@@ -169,3 +169,23 @@ Entries:
       message: ert and other centcomm ghost roles make speech sounds again
   id: 19
   time: '2026-12-27T13:27:45.0000000+00:00'
+- author: BodenPflanze
+  changes:
+    - type: Add
+      message: New Mercenary Outpost
+    - type: Add
+      message: Bus that travels between Station and Outpost
+    - type: Add
+      message: ATMs and Bus docks to the current map pool
+    - type: Remove
+      message: old Mercenary Outpost
+    - type: Remove
+      message: unused Mercenary consoles
+    - type: Tweak
+      message: gamemmode descr.
+    - type: Tweak
+      message: mercenary request consoles have been updated
+    - type: Tweak
+      message: each station now has a dock for the mercenary bus and ATMs.
+  id: 20
+  time: '2026-12-28T19:34:39.0000000+00:00'
