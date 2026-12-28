@@ -6,6 +6,7 @@ using Content.Goobstation.Common.AlmanacBlade; // Goobstation
 using System.Linq;
 using Content.Server.Cargo.Components;
 using Content.Server.Station.Components;
+using Content.Shared._Asbestos.Economy; // Asbestos
 using Content.Shared.Cargo;
 using Content.Shared.Cargo.BUI;
 using Content.Shared.Cargo.Components;
@@ -366,6 +367,8 @@ namespace Content.Server.Cargo.Systems
 
         private void OnAddOrderMessageSlipPrinter(EntityUid uid, CargoOrderConsoleComponent component, CargoConsoleAddOrderMessage args, CargoProductPrototype product)
         {
+            if (TryComp<MercOrderConsoleComponent>(uid, out var mercConsole) && mercConsole.InstantOrder) // Asbestos
+                return;
             if (!_protoMan.Resolve(component.Account, out var account))
                 return;
 
@@ -455,6 +458,8 @@ namespace Content.Server.Cargo.Systems
 
         private void UpdateOrderState(EntityUid consoleUid, EntityUid? station)
         {
+            if (HasComp<MercOrderConsoleComponent>(consoleUid)) // Asbestos
+                return;
             if (!TryComp<CargoOrderConsoleComponent>(consoleUid, out var console))
                 return;
 

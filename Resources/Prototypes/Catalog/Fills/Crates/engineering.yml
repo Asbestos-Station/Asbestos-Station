@@ -170,7 +170,7 @@
   parent: CrateEngineering
   id: CrateAirlockKit
   name: airlock kit
-  description: A kit for building 6 airlocks, doesn't include tools.
+  description: A kit for building 6 airlocks, doesn't include tools or fans.
   components:
   - type: EntityTableContainerFill
     containers:

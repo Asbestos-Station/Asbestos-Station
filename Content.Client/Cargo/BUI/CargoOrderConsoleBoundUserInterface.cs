@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: MIT
 
 using Content.Shared.Cargo;
+using Content.Client._Asbestos.Economy; // Asbestos
 using Content.Client.Cargo.UI;
+using Content.Shared._Asbestos.Economy; // Asbestos
 using Content.Shared.Cargo.BUI;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Events;
@@ -138,7 +140,9 @@ namespace Content.Client.Cargo.BUI
 
             OrderCapacity = cState.Capacity;
             OrderCount = cState.Count;
-            BankBalance = _cargoSystem.GetBalanceFromAccount(station, orderConsole.Account);
+            BankBalance = EntMan.HasComponent<MercOrderConsoleComponent>(Owner) // Asbestos
+                ? EntMan.System<ClientMercAccountSystem>().Balance ?? 0
+                : _cargoSystem.GetBalanceFromAccount(station, orderConsole.Account);
 
             AccountName = cState.Name;
 

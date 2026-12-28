@@ -18,6 +18,26 @@
   category: cargoproduct-category-name-cargo
   group: sectormarket
 
+- type: cargoProduct
+  id: CargoCrusherDagger_Merc
+  icon:
+    sprite: Objects/Weapons/Melee/crusher_dagger.rsi
+    state: icon
+  product: CrateCrusherDagger
+  cost: 3000
+  category: cargoproduct-category-name-cargo
+  group: sectormarket
+
+- type: cargoProduct
+  id: CargoLuxuryHardsuit_Merc
+  icon:
+    sprite: Clothing/Head/Hardsuits/luxury.rsi
+    state: icon
+  product: CrateCargoLuxuryHardsuit
+  cost: 17500
+  category: cargoproduct-category-name-cargo
+  group: sectormarket
+
 # The combination of the cargo mech and a forklift certificate for the meme
 - type: entity
   id: MechEmuCargoListing
