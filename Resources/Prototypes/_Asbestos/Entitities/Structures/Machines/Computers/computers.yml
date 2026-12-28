@@ -1,0 +1,44 @@
+- type: entity
+  id: ComputerMercenaryOrders
+  parent: BaseComputer
+  name: mercenary request computer
+  description: Used to order supplies.
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: request
+    - map: ["computerLayerKeys"]
+      state: generic_keys
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: CargoOrderConsole
+    account: Mercenary
+    allowedGroups:
+    - sectormarket
+  - type: MercOrderConsole
+    instantOrder: true
+    palletDistance: 8
+  - type: ActivatableUI
+    key: enum.CargoConsoleUiKey.Orders
+  - type: UserInterface
+    interfaces:
+      enum.CargoConsoleUiKey.Orders:
+        type: CargoOrderConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: Computer
+    board: MercenaryRequestComputerCircuitboard
+  - type: PointLight
+    radius: 1.5
+    energy: 4.0
+    color: "#b89f25"
+  # - type: AccessReader
+  #   access: [["Cargo"]]    # Mercs have assistant access
+  # - type: GuideHelp        # No guide entry yet
+  #   guides:
+  #   - Cargo

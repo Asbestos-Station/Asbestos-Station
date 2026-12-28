@@ -80,6 +80,7 @@ public sealed partial class CargoOrderConsoleComponent : Component
     /// All of the <see cref="CargoProductPrototype.Group"/>s that are supported.
     /// </summary>
     [DataField, AutoNetworkedField]
+    [Access(Other = AccessPermissions.ReadExecute)]
     public List<ProtoId<CargoMarketPrototype>> AllowedGroups = new()
     {
         "market",

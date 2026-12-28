@@ -1,0 +1,97 @@
+- type: entity
+  parent: DefaultStationBeacon
+  id: DefaultStationBeaconBusDock
+  suffix: Bus Dock
+  components:
+  - type: NavMapBeacon
+    defaultText: station-beacon-bus-dock
+
+- type: entity
+  parent: DefaultStationBeacon
+  id: DefaultStationBeaconDockAlpha1
+  suffix: Dock A1
+  components:
+  - type: NavMapBeacon
+    defaultText: station-beacon-dock-alpha-one
+    color: "#fcc2ff"
+
+- type: entity
+  parent: DefaultStationBeacon
+  id: DefaultStationBeaconDockAlpha2
+  suffix: Dock A2
+  components:
+  - type: NavMapBeacon
+    defaultText: station-beacon-dock-alpha-two
+    color: "#fcc2ff"
+
+- type: entity
+  parent: DefaultStationBeacon
+  id: DefaultStationBeaconDockAlpha3
+  suffix: Dock A3
+  components:
+  - type: NavMapBeacon
+    defaultText: station-beacon-dock-alpha-three
+    color: "#fcc2ff"
+
+- type: entity
+  parent: DefaultStationBeacon
+  id: DefaultStationBeaconDockBeta1
+  suffix: Dock B1
+  components:
+  - type: NavMapBeacon
+    defaultText: station-beacon-dock-beta-one
+    color: "#96deff"
+
+- type: entity
+  parent: DefaultStationBeacon
+  id: DefaultStationBeaconDockBeta2
+  suffix: Dock B2
+  components:
+  - type: NavMapBeacon
+    defaultText: station-beacon-dock-beta-two
+    color: "#96deff"
+
+- type: entity
+  parent: DefaultStationBeacon
+  id: DefaultStationBeaconDockBeta3
+  suffix: Dock B3
+  components:
+  - type: NavMapBeacon
+    defaultText: station-beacon-dock-beta-three
+    color: "#96deff"
+
+- type: entity
+  parent: DefaultStationBeacon
+  id: DefaultStationBeaconDockGas1
+  suffix: Dock G1
+  components:
+  - type: NavMapBeacon
+    defaultText: station-beacon-dock-gas-one
+    color: "#ffae52"
+
+- type: entity
+  parent: DefaultStationBeacon
+  id: DefaultStationBeaconDockGas2
+  suffix: Dock G2
+  components:
+  - type: NavMapBeacon
+    defaultText: station-beacon-dock-gas-two
+    color: "#a2e079"
+
+- type: entity
+  parent: DefaultStationBeacon
+  id: DefaultStationBeaconDockGas3
+  suffix: Dock G3
+  components:
+  - type: NavMapBeacon
+    defaultText: station-beacon-dock-gas-three
+    color: "#e07979"
+
+- type: entity
+  parent: DefaultStationBeacon
+  id: DefaultStationBeaconDockGas4
+  suffix: Dock G4
+  components:
+  - type: NavMapBeacon
+    defaultText: station-beacon-dock-gas-four
+    color: "#55525c"

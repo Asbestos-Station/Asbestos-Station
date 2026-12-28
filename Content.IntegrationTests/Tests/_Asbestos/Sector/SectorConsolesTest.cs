@@ -4,7 +4,6 @@ using Content.Server._Asbestos.Economy;
 using Content.Server._Asbestos.Sector;
 using Content.Server._NF.BountyContracts;
 using Content.Server._NF.Cargo.Components;
-using Content.Server._NF.Market.Components;
 using Content.Server._NF.SectorServices;
 using Content.Server._NF.Smuggling.Components;
 using Content.Server.Cargo.Components;
@@ -84,7 +83,7 @@ public sealed class SectorConsolesTest
             return total;
         }
 
-        // selling at a cargo pallet pays merc cash and stocks the market
+        // selling at a cargo pallet pays merc cash
         await server.WaitAssertion(() =>
         {
             var pallets = new List<EntityUid>();
@@ -92,8 +91,7 @@ public sealed class SectorConsolesTest
             var consoles = entMan.AllEntityQueryEnumerator<NFCargoPalletConsoleComponent, TransformComponent>();
             while (consoles.MoveNext(out var uid, out var comp, out var xform))
             {
-                if (xform.MapID != sector.SectorMap || comp.CashType != MercCurrency.Stack
-                    || !entMan.HasComponent<CargoMarketDataComponent>(entMan.System<Content.Server.Station.Systems.StationSystem>().GetOwningStation(uid)))
+                if (xform.MapID != sector.SectorMap || comp.CashType != MercCurrency.Stack)
                     continue;
 
                 var spots = entMan.AllEntityQueryEnumerator<CargoPalletComponent, TransformComponent>();
@@ -127,8 +125,8 @@ public sealed class SectorConsolesTest
         await server.WaitAssertion(() =>
         {
             var tried = 0;
-            var consoles = entMan.AllEntityQueryEnumerator<NFCargoOrderConsoleComponent, TransformComponent>();
-            while (consoles.MoveNext(out var uid, out var comp, out var xform))
+            var consoles = entMan.AllEntityQueryEnumerator<MercOrderConsoleComponent, CargoOrderConsoleComponent, TransformComponent>();
+            while (consoles.MoveNext(out var uid, out _, out var comp, out var xform))
             {
                 if (xform.MapID != sector.SectorMap)
                     continue;
@@ -142,7 +140,7 @@ public sealed class SectorConsolesTest
                 tried++;
                 var before = Balance();
                 entMan.EventBus.RaiseLocalEvent(uid, new CargoConsoleAddOrderMessage("test", "test", product.ID, 1)
-                    { Actor = player, UiKey = Content.Shared._NF.Cargo.NFCargoConsoleUiKey.Orders });
+                    { Actor = player, UiKey = CargoConsoleUiKey.Orders });
                 if (Balance() < before)
                     return;
             }
@@ -187,12 +185,9 @@ public sealed class SectorConsolesTest
             Assert.That(checkedPaid || checkedFree, "found a working vending machine");
         });
 
-        // the market, bounty board and smuggling exist and are running
+        // bounty board and smuggling exist and are running
         await server.WaitAssertion(() =>
         {
-            Assert.That(entMan.EntityQuery<CargoMarketDataComponent>(true).Any(m => m.MarketDataList.Count > 0), "sold goods show up on the market");
-            Assert.That(entMan.EntityQuery<MarketConsoleComponent>(true).Any(), "there is a market console");
-
             var service = entMan.System<SectorServiceSystem>().GetServiceEntity();
             Assert.That(entMan.TryGetComponent<BountyContractDataComponent>(service, out var bounties));
             Assert.That(bounties.Contracts, Is.Not.Empty, "the bounty board has its collections");

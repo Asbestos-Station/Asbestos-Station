@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 
 using System.Linq;
+using Content.Client._Asbestos.Economy; // Asbestos
 using Content.Client.Cargo.Systems;
 using Content.Client.UserInterface.Controls;
 using Content.Shared._Asbestos.Economy; // Asbestos
@@ -43,6 +44,7 @@ namespace Content.Client.Cargo.UI
 
         public event Action<ButtonEventArgs>? OnToggleUnboundedLimit;
         public event Action? OnMarksPayout; // Asbestos
+        private readonly ClientMercAccountSystem _clientMerc; // Asbestos
 
         private readonly List<string> _categoryStrings = new();
         private string? _category;
@@ -56,6 +58,7 @@ namespace Content.Client.Cargo.UI
             _entityManager = entMan;
             _protoManager = protoManager;
             _cargoSystem = entMan.System<CargoSystem>();
+            _clientMerc = entMan.System<ClientMercAccountSystem>(); // Asbestos
             _spriteSystem = spriteSystem;
             _owner = owner;
 
@@ -84,6 +87,18 @@ namespace Content.Client.Cargo.UI
 
             TabContainer.SetTabTitle(0, Loc.GetString("cargo-console-menu-tab-title-orders"));
             TabContainer.SetTabTitle(1, Loc.GetString("cargo-console-menu-tab-title-funds"));
+            // Asbestos start
+            if (entMan.TryGetComponent<MercOrderConsoleComponent>(owner, out var mercConsole))
+            {
+                AccountNameLabel.Text = Loc.GetString("cargo-console-menu-account-name-format",
+                    ("color", "#b89f25"),
+                    ("name", "Personal Account"),
+                    ("code", "MK"));
+                TabContainer.SetTabVisible(1, false);
+                if (mercConsole.InstantOrder)
+                    RightPart.Visible = false;
+            }
+            // Asbestos end
 
             ActionOptions.OnItemSelected += idx =>
             {
@@ -159,6 +174,7 @@ namespace Content.Client.Cargo.UI
                 string.Compare(x.Name, y.Name, StringComparison.CurrentCultureIgnoreCase));
 
             var search = SearchBar.Text.Trim().ToLowerInvariant();
+            var isMerc = _entityManager.HasComponent<MercOrderConsoleComponent>(_owner); // Asbestos
             foreach (var prototype in products)
             {
                 // if no search or category
@@ -174,14 +190,23 @@ namespace Content.Client.Cargo.UI
                         Product = prototype,
                         ProductName = { Text = prototype.Name },
                         MainButton = { ToolTip = prototype.Description },
-                        PointCost = { Text = Loc.GetString("cargo-console-menu-points-amount", ("amount", prototype.Cost.ToString())) },
+                        //PointCost = { Text = Loc.GetString("cargo-console-menu-points-amount", ("amount", prototype.Cost.ToString())) },  // Asbestos
+                        PointCost = { Text = isMerc ? MercCurrency.Format(prototype.Cost) : Loc.GetString("cargo-console-menu-points-amount", ("amount", prototype.Cost.ToString())) }, // Asbestos
                         Icon = { Texture = _spriteSystem.Frame0(prototype.Icon) },
+
                     };
                     button.MainButton.OnPressed += args =>
                     {
                         OnItemSelected?.Invoke(args);
                     };
                     Products.AddChild(button);
+                    // Asbestos start
+                    if (isMerc)
+                    {
+                        button.PointCost.MinWidth = 85;
+                        button.PointCost.Align = Label.AlignMode.Right;
+                    }
+                    // Asbestos end
                 }
             }
         }
@@ -330,6 +355,16 @@ namespace Content.Client.Cargo.UI
         protected override void FrameUpdate(FrameEventArgs args)
         {
             base.FrameUpdate(args);
+            // Asbestos start
+            if (_entityManager.TryGetComponent<MercOrderConsoleComponent>(_owner, out var mercConsole))
+            {
+                PointsLabel.Text = MercCurrency.Format(_clientMerc.Balance ?? 0);
+                MarksPoolBox.Visible = false;
+                if (mercConsole.InstantOrder)
+                    RightPart.Visible = false;
+                return;
+            }
+            // Asbestos end
 
             if (!_bankQuery.TryComp(_station, out var bankAccount) ||
                 !_orderConsoleQuery.TryComp(_owner, out var orderConsole))

@@ -629,7 +629,9 @@ namespace Content.IntegrationTests.Tests
 
             var gameMaps = protoMan.EnumeratePrototypes<GameMapPrototype>()
                 .Where(x => !pair.IsTestPrototype(x))
-                .Where(x => !x.MapPath.ToString().StartsWith("/Maps/_NF/") && !x.MapPath.ToString().StartsWith("/Maps/_Asbestos/Sector/")) // Asbestos: ships and outposts, see _Asbestos/Sector
+                .Where(x => !x.MapPath.ToString().StartsWith("/Maps/_NF/")
+                    && !x.MapPath.ToString().StartsWith("/Maps/_Asbestos/Sector/")
+                    && !x.MapPath.ToString().StartsWith("/Maps/_Asbestos/Shuttles/")) // Asbestos: ships, shuttles and outposts
                 .Select(x => x.ID)
                 .ToHashSet();
 

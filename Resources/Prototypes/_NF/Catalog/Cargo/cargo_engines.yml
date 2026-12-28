@@ -27,3 +27,53 @@
   cost: 4000
   category: cargoproduct-category-name-engineering
   group: sectormarket
+
+- type: cargoProduct
+  id: AirlockKit_Merc
+  icon:
+    sprite: Objects/Tools/Toolboxes/toolbox_yellow.rsi
+    state: icon
+  product: CrateAirlockKit
+  cost: 1200 # Goob
+  category: cargoproduct-category-name-engineering
+  group: sectormarket
+
+- type: cargoProduct
+  id: EngineeringCableLv_Merc
+  icon:
+    sprite: Objects/Tools/cable-coils.rsi
+    state: coillv-30
+  product: CrateEngineeringCableLV
+  cost: 300
+  category: cargoproduct-category-name-engineering
+  group: sectormarket
+
+- type: cargoProduct
+  id: EngineeringCableMv_Merc
+  icon:
+    sprite: Objects/Tools/cable-coils.rsi
+    state: coilmv-30
+  product: CrateEngineeringCableMV
+  cost: 300
+  category: cargoproduct-category-name-engineering
+  group: sectormarket
+
+- type: cargoProduct
+  id: EngineeringCableHv_Merc
+  icon:
+    sprite: Objects/Tools/cable-coils.rsi
+    state: coilhv-30
+  product: CrateEngineeringCableHV
+  cost: 300
+  category: cargoproduct-category-name-engineering
+  group: sectormarket
+
+- type: cargoProduct
+  id: EngineeringCableBulk_Merc
+  icon:
+    sprite: Objects/Tools/cable-coils.rsi
+    state: coilall-30
+  product: CrateEngineeringCableBulk
+  cost: 600
+  category: cargoproduct-category-name-engineering
+  group: sectormarket

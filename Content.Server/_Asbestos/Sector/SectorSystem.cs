@@ -28,7 +28,7 @@ public sealed partial class SectorSystem : EntitySystem
     [Dependency] private ISerializationManager _serialization = default!;
     [Dependency] private PointOfInterestSystem _poi = default!;
     [Dependency] private SectorComponentsSystem _components = default!;
-    [Dependency] private SectorTeleporterSystem _teleporter = default!;
+    [Dependency] private SectorShuttleLinkSystem _shuttleLink = default!;
     [Dependency] private SharedMapSystem _map = default!;
 
     private static readonly ProtoId<WorldgenConfigPrototype> Worldgen = "NFDefault";
@@ -112,7 +112,7 @@ public sealed partial class SectorSystem : EntitySystem
         if (_cfg.GetCVar(AsbestosCVars.SectorDebris))
             _proto.Index(Worldgen).Apply(mapUid.Value, _serialization, EntityManager);
 
-        _teleporter.Link(SectorMap);
+        _shuttleLink.AddStationStop();
 
         // Frontier systems (dead drops, public transit) finish their setup on this
         RaiseLocalEvent(EntityUid.Invalid, new StationsGeneratedEvent(), broadcast: true);

@@ -149,6 +149,7 @@ public sealed partial class DockingSystem
             }
         }
 
+        configs.RemoveAll(c => TakesExclusiveDock(c, null)); // Asbestos: fallbacks never take exclusive docks
         if (fallback && configs.Count > 0)
         {
             return configs.First();
@@ -317,6 +318,7 @@ public sealed partial class DockingSystem
         DockType dockType = DockType.None) // Frontier
     {
         var validDockConfigs = GetDockingConfigs(shuttleUid, targetGrid, shuttleDocks, gridDocks, dockType); // Frontier: add dockType
+        validDockConfigs.RemoveAll(c => TakesExclusiveDock(c, priorityTag)); // Asbestos
 
         if (validDockConfigs.Count <= 0)
             return null;
@@ -334,6 +336,15 @@ public sealed partial class DockingSystem
         // TODO: Ideally do a hyperspace warpin, just have it run on like a 10 second timer.
 
         return location;
+    }
+
+    // Asbestos: whether the config uses an exclusive dock that isn't meant for this tag
+    private bool TakesExclusiveDock(DockingConfig config, string? priorityTag)
+    {
+        return config.Docks.Any(docks =>
+            TryComp<PriorityDockComponent>(docks.DockBUid, out var priority)
+            && priority.Exclusive
+            && (priorityTag == null || priority.Tag?.Equals(priorityTag) != true));
     }
 
     public bool IsConfigPriority(DockingConfig config, string? priorityTag)

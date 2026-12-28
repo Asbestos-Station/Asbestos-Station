@@ -1,13 +1,13 @@
 tempest-title = The Tempest
 tempest-description = A relentless director that builds to big attacks and fucks up the station.
 
-watcher-title = The Watcher
+watcher-title = The Watcher (secret but calm)
 watcher-description = A patient director with a few antagonists and small, frequent problems.
 
-sleeper-title = The Ghost (Rec. 5+ players)
+sleeper-title = The Ghost (similar to greenshift)
 sleeper-description = A calm experience with a range of peaceful events.
 
-guide-title = The Guide (Rec. 25+ players)
+guide-title = The Guide (similar to secret)
 guide-description = A mostly calm experience with a mix of both combat and peaceful events
 
 director-feedback-initiator = Server

@@ -1,0 +1,15 @@
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: MercenaryRequestComputerCircuitboard
+  name: mercenary request computer board
+  description: A computer printed circuit board for a mercenary request computer.
+  components:
+    - type: Sprite
+      state: cpu_supply
+    - type: ComputerBoard
+      prototype: ComputerMercenaryOrders
+    - type: StaticPrice
+      price: 750
+    - type: Tag
+      tags:
+      - DroneUsable # Goobstation
