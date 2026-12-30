@@ -286,17 +286,6 @@
 
 - type: entity
   parent: PosterBase
-  id: ShuttleMapCrescent
-  name: "NC Crescent"
-  description: "Detailed map of a Crescent shuttle."
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Sprite
-    sprite: _NF/Guidebook/shuttle_maps/128x96.rsi
-    state: crescent
-
-- type: entity
-  parent: PosterBase
   id: ShuttleMapCrossroads
   name: "PHI Crossroads"
   description: "Detailed map of a Crossroads shuttle."
@@ -528,17 +517,6 @@
 
 - type: entity
   parent: PosterBase
-  id: ShuttleMapInvestigator
-  name: "NR Investigator"
-  description: "Detailed map of a Investigator shuttle."
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Sprite
-    sprite: _NF/Guidebook/shuttle_maps/128x96.rsi
-    state: investigator
-
-- type: entity
-  parent: PosterBase
   id: ShuttleMapIzakaya
   name: "SSF Izakaya"
   description: "Detailed map of an Izakaya shuttle."
@@ -616,17 +594,6 @@
 
 - type: entity
   parent: PosterBase
-  id: ShuttleMapLyrae
-  name: "BB Lyrae"
-  description: "Detailed map of a Lyrae shuttle."
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Sprite
-    sprite: _NF/Guidebook/shuttle_maps/128x96.rsi
-    state: lyrae
-
-- type: entity
-  parent: PosterBase
   id: ShuttleMapMcCargo
   name: "DC McCargo"
   description: "Detailed map of a McCargo shuttle."
@@ -693,17 +660,6 @@
 
 - type: entity
   parent: PosterBase
-  id: ShuttleMapPhoenix
-  name: "NR Phoenix"
-  description: "Detailed map of a Phoenix shuttle."
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Sprite
-    sprite: _NF/Guidebook/shuttle_maps/128x96.rsi
-    state: phoenix
-
-- type: entity
-  parent: PosterBase
   id: ShuttleMapPlacebo
   name: "NC Placebo"
   description: "Detailed map of a Placebo shuttle."
@@ -734,17 +690,6 @@
   - type: Sprite
     sprite: _NF/Guidebook/shuttle_maps/128x96.rsi
     state: prowler
-
-- type: entity
-  parent: PosterBase
-  id: ShuttleMapPulsar
-  name: "FSB Pulsar"
-  description: "Detailed map of a Pulsar shuttle."
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Sprite
-    sprite: _NF/Guidebook/shuttle_maps/128x96.rsi
-    state: pulsar
 
 - type: entity
   parent: PosterBase
@@ -855,17 +800,6 @@
   - type: Sprite
     sprite: _NF/Guidebook/shuttle_maps/128x96.rsi
     state: stringer
-
-- type: entity
-  parent: PosterBase
-  id: ShuttleMapStronghold
-  name: "DBI Stronghold"
-  description: "Detailed map of a Stronghold shuttle."
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Sprite
-    sprite: _NF/Guidebook/shuttle_maps/128x96.rsi
-    state: stronghold
 
 - type: entity
   parent: PosterBase

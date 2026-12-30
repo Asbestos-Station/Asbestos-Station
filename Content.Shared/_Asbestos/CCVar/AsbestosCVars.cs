@@ -119,11 +119,6 @@ public sealed class AsbestosCVars
     public static readonly CVarDef<bool> ShipOwnerLock =
         CVarDef.Create("asbestos.shipyard.owner_lock", true, CVar.SERVERONLY);
 
-    /// <summary>most items (anything that can be picked up, wherever it is aboard, a stack counts once) a stored ship may carry
-    /// the largest stock ship (Crescent) has about 2500 as bought, ShipyardVesselTest checks every ship fits</summary>
-    public static readonly CVarDef<int> ShipSaveMaxItems =
-        CVarDef.Create("asbestos.shipsave.max_items", 3500, CVar.SERVERONLY);
-
     /// <summary>
     /// most building material a stored ship may carry, in sheets: stacks of sheets, ingots and ore count by size, and
     /// what lathes and silos hold counts at 100 units per sheet

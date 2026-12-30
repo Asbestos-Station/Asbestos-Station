@@ -48,7 +48,6 @@ public sealed partial class IdCardConsoleComponent : Component
         "Atmospherics",
         "Bar",
         "Brig",
-        "Detective",
         "Captain",
         "Cargo",
         "Chapel",
@@ -57,6 +56,7 @@ public sealed partial class IdCardConsoleComponent : Component
         "ChiefMedicalOfficer",
         "Command",
         "Cryogenics",
+        "Detective",
         "Engineering",
         "External",
         "GenpopEnter",
@@ -65,19 +65,20 @@ public sealed partial class IdCardConsoleComponent : Component
         "HeadOfSecurity",
         "Hydroponics",
         "Janitor",
+        "Journalism", //Goob
         "Kitchen",
         "Lawyer",
         "Maintenance",
         "Medical",
+        "Mercenary", // Asbestos
         "Quartermaster",
         "Research",
         "ResearchDirector",
+        "Robotics", //Goob
         "Salvage",
         "Security",
         "Service",
-        "Theatre",
-        "Robotics", //Goob
-        "Journalism" //Goob
+        "Theatre"
     };
 
     [Serializable, NetSerializable]

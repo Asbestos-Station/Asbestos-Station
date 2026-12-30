@@ -1,0 +1,25 @@
+#Merc Captain's hardsuit
+- type: entity
+  id: SuitStorageMercenaryCaptain
+  parent: SuitStorageBase
+  suffix: Mercenary Captain
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: FillMercenaryCaptainHardsuit
+  - type: AccessReader
+    access: [["Captain"], ["Mercenary"]]
+
+#Merc CE's hardsuit
+- type: entity
+  id: SuitStorageMercenaryCE
+  parent: SuitStorageBase
+  suffix: Mercenary Chief Engineer
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: FillMercenaryChiefEngineerHardsuit
+  - type: AccessReader
+    access: [["ChiefEngineer"], ["Mercenary"]]

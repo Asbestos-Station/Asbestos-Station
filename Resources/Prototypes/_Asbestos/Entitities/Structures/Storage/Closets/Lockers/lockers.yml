@@ -1,0 +1,47 @@
+# Command
+- type: entity
+  id: LockerMercenaryCaptain
+  parent: LockerBaseSecure
+  name: mercenary captain's locker
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Asbestos/Structures/Storage/closet.rsi
+  - type: EntityStorageVisuals
+    stateBaseClosed: cap
+    stateDoorOpen: cap_open
+    stateDoorClosed: cap_door
+  - type: AccessReader
+    access: [["Captain"], ["Mercenary"]]
+
+# Cargo
+- type: entity
+  id: LockerMercenaryQuarterMaster
+  parent: LockerBaseSecure
+  name: mercenary quartermaster's locker
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Asbestos/Structures/Storage/closet.rsi
+  - type: EntityStorageVisuals
+    stateBaseClosed: qm
+    stateDoorOpen: qm_open
+    stateDoorClosed: qm_door
+  - type: AccessReader
+    access: [["Quartermaster"], ["Mercenary"]]
+
+# CE
+- type: entity
+  id: LockerMercenaryChiefEngineer
+  parent: LockerBaseSecure
+  name: mercenary chief engineer's locker
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Asbestos/Structures/Storage/closet.rsi
+  - type: EntityStorageVisuals
+    stateBaseClosed: ce
+    stateDoorOpen: ce_open
+    stateDoorClosed: ce_door
+  - type: AccessReader
+    access: [[ "ChiefEngineer"], ["Mercenary"]]

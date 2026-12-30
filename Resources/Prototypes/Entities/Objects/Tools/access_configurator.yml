@@ -43,6 +43,7 @@
       - Lawyer
       - Maintenance
       - Medical
+      - Mercenary
       - Quartermaster
       - Research
       - Robotics # goobstation
@@ -120,6 +121,7 @@
     - Lawyer
     - Maintenance
     - Medical
+    - Mercenary
     - Quartermaster
     - Research
     - ResearchDirector

@@ -90,22 +90,6 @@
     - Prospector
     - Chisel
 
-# The crescent console
-- type: entity
-  id: CrescentMothershipComputer
-  parent: BaseMothershipComputer
-  name: crescent shipyard console
-  components:
-  - type: ShipyardListing
-    shuttles:
-    - Bocadillo
-    - PTS
-    - Construct
-    - Loader
-    - Stringer
-    - Liquidator
-    - Honker
-
 # The Edison Console
 
 - type: entity
