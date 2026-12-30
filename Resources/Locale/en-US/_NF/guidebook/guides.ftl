@@ -89,7 +89,6 @@ guide-entry-shipyard-placebo = Placebo
 guide-entry-shipyard-prospector = Prospector
 guide-entry-shipyard-retort = Retort
 guide-entry-shipyard-skipper = Skipper
-guide-entry-shipyard-spectre = Spectre
 guide-entry-shipyard-stellaris = Stellaris
 guide-entry-shipyard-surveyor = Surveyor
 guide-entry-shipyard-swordfish = Swordfish

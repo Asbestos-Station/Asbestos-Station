@@ -44,7 +44,6 @@
   - ShipyardProspector
   - ShipyardRetort
   - ShipyardSkipper
-  - ShipyardSpectre
   - ShipyardStellaris
   - ShipyardStringer
   - ShipyardSurveyor
@@ -256,11 +255,6 @@
   id: ShipyardSkipper
   name: guide-entry-shipyard-skipper
   text: "/ServerInfo/_NF/Guidebook/Shipyard/Skipper.xml"
-
-- type: guideEntry
-  id: ShipyardSpectre
-  name: guide-entry-shipyard-spectre
-  text: "/ServerInfo/_NF/Guidebook/Shipyard/Spectre.xml"
 
 - type: guideEntry
   id: ShipyardStellaris
