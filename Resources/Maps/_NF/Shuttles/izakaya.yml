@@ -7086,7 +7086,7 @@ entities:
     - type: Transform
       pos: 17.158821,-16.35156
       parent: 1
-- proto: LockerCaptain
+- proto: LockerMercenaryCaptain
   entities:
   - uid: 847
     components:
