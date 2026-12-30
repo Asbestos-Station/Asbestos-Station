@@ -189,3 +189,27 @@ Entries:
       message: each station now has a dock for the mercenary bus and ATMs.
   id: 20
   time: '2026-12-28T19:34:39.0000000+00:00'
+- author: BodenPflanze
+  changes:
+    - type: Add
+      message: >-
+        Mercenary Captain locker, Mercenary CE locker & mercenary QM locker for
+        mercenary shuttles
+    - type: Add
+      message: Omega Station now has a docking location for the bus and ATMs
+    - type: Add
+      message: CentComm now has 2 ATMs
+    - type: Remove
+      message: Command lockers from mercenary shuttles
+    - type: Remove
+      message: Removed science mercenary ship variants
+    - type: Tweak
+      message: Mercenary access is now shown for access configurators & the id console
+    - type: Fix
+      message: fixed latejoin location for mercenaries
+    - type: Fix
+      message: Lights should now have a correct lighting offset
+    - type: Fix
+      message: gas docks should now be powered on mercenary outpost
+  id: 21
+  time: '2026-12-30T15:00:58.0000000+00:00'
