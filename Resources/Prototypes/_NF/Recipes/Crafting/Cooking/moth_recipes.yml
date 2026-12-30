@@ -1,6 +1,5 @@
 - type: microwaveMealRecipe
   id: RecipeFoodMothPizzaCotton
-  name: cheese cotton pizza recipe # Frontier: add "cheese"
   result: FoodMothPizzaCotton
   time: 30
   solids:
@@ -12,7 +11,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeMothMothmallow
-  name: mothmallow recipe
   result: FoodMothMothmallow
   time: 10
   reagents:
@@ -26,21 +24,19 @@
 
 - type: microwaveMealRecipe
   id: RecipeMothMoffin
-  name: moffin recipe
+  stacks:
+    Cloth: 1
   result: FoodMothMoffin
   time: 5
   reagents:
     Flour: 5
     Milk: 5
     Egg: 5
-  solids:
-    MaterialCloth1: 1
   recipeType: # Frontier
   - Oven # Frontier
 
 - type: microwaveMealRecipe
   id: RecipeMothCottonSoup
-  name: cotton soup recipe
   result: FoodMothCottonSoup
   time: 10
   reagents:

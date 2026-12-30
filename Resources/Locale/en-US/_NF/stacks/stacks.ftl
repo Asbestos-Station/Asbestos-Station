@@ -82,9 +82,6 @@ stack-nf-credit = {$amount ->
     [1] speso
     *[other] spesos
 }
-stack-counterfeit-credit = {$amount ->
-    [1] spesso
-    *[other] spessos
 }
 stack-frontier-uplink-coin = frontier uplink {$amount ->
     [1] coin

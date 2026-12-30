@@ -7,7 +7,6 @@
   desc: reagent-desc-ariral-blood
   flavor: metallic
   color: "#d82000"
-  puddleSpriteSet: Blood # Goob
   recognizable: true
   standsout: true
   physicalDesc: reagent-physical-desc-ferrous

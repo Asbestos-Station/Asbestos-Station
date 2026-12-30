@@ -3,7 +3,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeEmergencyMedipen
-  name: emergency medipen
   result: EmergencyMedipen
   time: 5
   group: Medicinal
@@ -16,7 +15,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeAntiPoisonMedipen
-  name: poison auto-injector
   result: AntiPoisonMedipen
   time: 5
   group: Medicinal
@@ -29,7 +27,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeBruteAutoInjector
-  name: brute auto-injector
   result: BruteAutoInjector
   time: 5
   group: Medicinal
@@ -42,7 +39,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeBurnAutoInjector
-  name: burn auto-injector
   result: BurnAutoInjector
   time: 5
   group: Medicinal
@@ -55,7 +51,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeRadAutoInjector
-  name: rad auto-injector
   result: RadAutoInjector
   time: 5
   group: Medicinal
@@ -68,7 +63,6 @@
 
 - type: microwaveMealRecipe
   id: RecipePunctAutoInjector
-  name: puncturase auto-injector
   result: PunctAutoInjector
   time: 5
   group: Medicinal
@@ -81,7 +75,6 @@
 
 - type: microwaveMealRecipe
   id: RecipePyraAutoInjector
-  name: pyrazine auto-injector
   result: PyraAutoInjector
   time: 5
   group: Medicinal
@@ -94,7 +87,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeAirlossAutoInjector
-  name: airloss auto-injector
   result: AirlossAutoInjector
   time: 5
   group: Medicinal
@@ -109,7 +101,6 @@
 
 - type: microwaveMealRecipe
   id: RecipePenHemostasis
-  name: hemostasis auto-injector
   result: HemostasisAutoInjector
   time: 5
   group: Medicinal
@@ -122,7 +113,6 @@
 
 - type: microwaveMealRecipe
   id: RecipePenEphedrine
-  name: ephedrine auto-injector
   result: EphedrineAutoInjector
   time: 5
   group: Medicinal
@@ -134,7 +124,6 @@
 
 - type: microwaveMealRecipe
   id: RecipePenStimulant
-  name: stimulant auto-injector
   result: StimulantAutoInjector
   time: 5
   group: Medicinal
@@ -147,7 +136,6 @@
 
 - type: microwaveMealRecipe
   id: RecipePenCrisisAutoInjector
-  name: crisis auto-injector
   result: CrisisAutoInjector
   time: 5
   group: Medicinal
@@ -160,7 +148,6 @@
 
 - type: microwaveMealRecipe
   id: RecipePenLacerAutoInjector
-  name: lacerinol auto-injector
   result: LacerAutoInjector
   time: 5
   group: Medicinal
@@ -173,7 +160,6 @@
 
 - type: microwaveMealRecipe
   id: RecipePenBruizAutoInjector
-  name: bruizine auto-injector
   result: BruizAutoInjector
   time: 5
   group: Medicinal
@@ -186,7 +172,6 @@
 
 - type: microwaveMealRecipe
   id: RecipePenPolyAutoInjector
-  name: polypyrylium oligomers auto-injector
   result: PolyAutoInjector
   time: 5
   group: Medicinal
@@ -198,7 +183,6 @@
 
 - type: microwaveMealRecipe
   id: RecipePenEthylredoxrazineAutoInjector
-  name: barkeeper's friend auto-injector
   result: EthylredoxrazineAutoInjector
   time: 5
   group: Medicinal
@@ -211,7 +195,6 @@
   
 - type: microwaveMealRecipe
   id: RecipeAmbuzolAutoInjector
-  name: ambuzol auto-injector
   result: AmbuzolAutoInjector
   time: 5
   group: Medicinal
@@ -223,7 +206,6 @@
   
 - type: microwaveMealRecipe
   id: RecipeAmbuzolPlusAutoInjector
-  name: ambuzol plus auto-injector
   result: AmbuzolPlusAutoInjector
   time: 5
   group: Medicinal
@@ -238,7 +220,6 @@
 
 - type: microwaveMealRecipe
   id: NFRecipeBuildABuddyHuman
-  name: Build-A-Buddy
   result: NFMobHumanBuddy
   time: 20
   group: Secret
@@ -258,7 +239,6 @@
 
 - type: microwaveMealRecipe
   id: NFRecipeBuildABuddyGoblin
-  name: Build-A-Buddy
   result: NFMobGoblinBuddy
   time: 20
   group: Secret
@@ -278,7 +258,6 @@
 
 - type: microwaveMealRecipe
   id: NFRecipeBuildABuddyReptilian
-  name: Build-A-Buddy
   result: NFMobReptilianBuddy
   time: 20
   group: Secret
@@ -298,7 +277,6 @@
 
 - type: microwaveMealRecipe
   id: NFRecipeBuildABuddySlime
-  name: Build-A-Buddy
   result: NFMobSlimePersonBuddy
   time: 20
   group: Secret
@@ -318,7 +296,6 @@
 
 - type: microwaveMealRecipe
   id: NFRecipeBuildABuddyVulpkanin
-  name: Build-A-Buddy
   result: NFMobVulpkaninBuddy
   time: 20
   group: Secret

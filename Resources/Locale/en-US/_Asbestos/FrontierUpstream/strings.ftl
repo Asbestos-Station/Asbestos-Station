@@ -12,7 +12,6 @@ flavor-base-seeds = like seeds
 flavor-complex-holy = heavenly
 flavor-complex-pear = like pears
 flavor-complex-sublime = sublime
-flavor-complex-vanilla = like vanilla
 id-card-console-window-ship-name-label = Shuttle name:
 job-description-boxer = Fight your way to the top! Challenge the head of personnel and get brigged when you win. Currently available on Core and Convex.
 job-description-zookeeper = Put on a joyful display of cute animals and space carps for all the crew to see. Currently available on Oasis.

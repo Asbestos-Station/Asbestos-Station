@@ -1811,23 +1811,6 @@
         amount: 2
 
 - type: entity
-  id: DeepFryerMachineCircuitboard
-  parent: BaseMachineCircuitboard
-  name: deep fryer machine board
-  components:
-    - type: Sprite
-      state: service
-    - type: MachineBoard
-      prototype: KitchenDeepFryer
-      requirements: # Frontier
-        Capacitor: 1 # Frontier stackRequirements<requirements
-        MatterBin: 1 # Frontier stackRequirements<requirements
-      stackRequirements:
-        Steel: 4
-        Glass: 2
-        Cable: 5
-
-- type: entity
   parent: DrinkGlass
   id: DrinkBubbleTeaGlass
   name: bubble tea glass
@@ -2656,98 +2639,6 @@
     sprite: Objects/Weapons/Melee/katana.rsi
 
 - type: entity
-  id: KitchenDeepFryer
-  parent: [ BaseMachinePowered, ConstructibleMachine ]
-  name: deep fryer
-  description: An industrial deep fryer. A big hit at state fairs!
-  components:
-  - type: Transform
-    noRot: false
-  - type: Sprite
-    netsync: false
-    sprite: Nyanotrasen/Structures/Machines/deep_fryer.rsi
-    layers:
-      - state: off-0
-      - map: ["enum.SolutionContainerLayers.Fill"]
-        state: off-1
-  - type: AmbientSound
-    volume: -4
-    range: 5
-    enabled: false
-    sound:
-      path: /Audio/Nyanotrasen/Ambience/Objects/deepfryer_sizzling.ogg
-  - type: SolutionContainerVisuals
-    maxFillLevels: 8
-    fillBaseName: off-
-  - type: Anchorable
-  - type: Pullable
-  - type: Rotatable
-    rotateWhilePulling: false
-  - type: Physics
-    bodyType: Static
-  - type: Climbable
-  - type: Fixtures
-    fixtures:
-      fix1:
-        shape:
-          !type:PhysShapeAabb
-          bounds: "-0.30,-0.25,0.30,0.45"
-        density: 600
-        mask:
-        - MachineMask
-        layer:
-        - MachineLayer
-
-  - type: SolutionContainerManager
-    solutions:
-      vat_oil:
-        maxVol: 100
-  - type: DrainableSolution
-    solution: vat_oil
-  - type: ExaminableSolution
-    solution: vat_oil
-  - type: InjectableSolution
-    solution: vat_oil
-  - type: RefillableSolution
-    solution: vat_oil
-  - type: Edible
-    edible: Drink
-    solution: vat_oil
-    destroyOnEmpty: false
-    utensil: Spoon #Frontier added
-  - type: Appearance
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 200
-      behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
-      - !type:PlaySoundBehavior
-        sound:
-          collection: MetalBreak
-      - !type:SpillBehavior
-        solution: vat_oil
-      - !type:ChangeConstructionNodeBehavior # Delta-V
-        node: machineFrame # Delta-V
-  - type: ApcPowerReceiver
-    powerLoad: 300
-  - type: Machine
-    board: DeepFryerMachineCircuitboard
-  - type: EmptyOnMachineDeconstruct
-    containers:
-    - vat_entities
-  - type: ContainerContainer
-    containers:
-      vat_entities: !type:Container
-      machine_board: !type:Container
-      machine_parts: !type:Container
-  - type: PowerSwitch
-
-# Frontier: Halloween special
-
-- type: entity
   id: KitchenDeepFryerCauldron
   parent: KitchenDeepFryer
   name: cauldron
@@ -2757,8 +2648,16 @@
   - type: Sprite
     sprite: _NF/Structures/Machines/cauldron.rsi
     snapCardinals: true
-  - type: SolutionContainerVisuals
-    maxFillLevels: 8
+    layers:
+    - state: off-8
+      map: ["enum.CookingApplianceVisuals.State"]
+  - type: GenericVisualizer # Asbestos: the fryer is Goob's now, only the look is Frontier's
+    visuals:
+      enum.CookingApplianceVisuals.State:
+        enum.CookingApplianceVisuals.State:
+          Off: { state: off-8 }
+          On: { state: off-8 }
+          Cooking: { state: on-8 }
 # End Frontier
 
 - type: entity

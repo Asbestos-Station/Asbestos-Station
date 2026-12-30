@@ -6,11 +6,6 @@
   description: flavor-complex-avocado
 
 - type: flavor
-  id: cucumber
-  flavorType: Complex
-  description: flavor-complex-cucumber
-
-- type: flavor
   id: pear
   flavorType: Complex
   description: flavor-complex-pear
@@ -39,11 +34,6 @@
   id: tangy
   flavorType: Complex
   description: flavor-complex-tangy
-
-- type: flavor
-  id: spices
-  flavorType: Complex
-  description: flavor-complex-spices
 
 - type: flavor
   id: cinnamon
@@ -89,11 +79,6 @@
   id: nanocaf
   flavorType: Complex
   description: flavor-complex-nanocaf
-
-- type: flavor
-  id: pomegranate
-  flavorType: Complex
-  description: flavor-complex-pomegranate
 
 - type: flavor
   id: granatapfel
