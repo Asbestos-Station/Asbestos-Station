@@ -1287,7 +1287,6 @@
     CrateWeaponSecure: 50
     CrateWeb: 50
     CrateWoodenGrave: 50
-    CrescentMothershipComputer: 100
     CrisisAutoInjector: 35
     CurieIDCard: 5
     DEBUGVendingMachineAmmoBoxes: 1000
@@ -1888,7 +1887,7 @@
     LockerPsychologistFilled: 50
     LockerQuarterMaster: 50
     LockerQuarterMasterFilled: 50
-    LockerQuarterMasterFilledHardsuit: 50
+    LockerMercenaryQuarterMasterFilled: 50
     LockerRepresentative: 50
     LockerResearchDirector: 50
     LockerResearchDirectorFilled: 50
@@ -2900,7 +2899,6 @@
     ShuttleMapConstruct: 30
     ShuttleMapCopperhead: 30
     ShuttleMapCourier: 30
-    ShuttleMapCrescent: 30
     ShuttleMapCrossroads: 30
     ShuttleMapDendron: 30
     ShuttleMapDove: 30
@@ -2922,7 +2920,6 @@
     ShuttleMapHospitaller: 30
     ShuttleMapHound: 30
     ShuttleMapHypnos: 30
-    ShuttleMapInvestigator: 30
     ShuttleMapIzakaya: 30
     ShuttleMapJackrabbit: 30
     ShuttleMapKestrel: 30
@@ -2930,29 +2927,24 @@
     ShuttleMapLanternMk2: 30
     ShuttleMapLiquidator: 30
     ShuttleMapLoader: 30
-    ShuttleMapLyrae: 30
     ShuttleMapMcCargo: 30
     ShuttleMapMcDelivery: 30
     ShuttleMapNightlight: 30
     ShuttleMapNook: 30
     ShuttleMapPaladin: 30
     ShuttleMapPathfinder: 30
-    ShuttleMapPhoenix: 30
     ShuttleMapPlacebo: 30
     ShuttleMapProspector: 30
     ShuttleMapProwler: 30
-    ShuttleMapPulsar: 30
     ShuttleMapRetort: 30
     ShuttleMapRogue: 30
     ShuttleMapRusty: 30
     ShuttleMapSearchlight: 30
     ShuttleMapSkipper: 30
-    ShuttleMapSpectre: 30
     ShuttleMapSpirit: 30
     ShuttleMapStasis: 30
     ShuttleMapStellaris: 30
     ShuttleMapStringer: 30
-    ShuttleMapStronghold: 30
     ShuttleMapSurveyor: 30
     ShuttleMapSwordfish: 30
     ShuttleMapTemplar: 30

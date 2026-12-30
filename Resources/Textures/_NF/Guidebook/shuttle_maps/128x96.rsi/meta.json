@@ -1,20 +1,20 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "ambition, bocadillo, brigand, broom, bulker, chisel, construct, copperhead, garden, gasbender, harbormaster, investigator, kestrel, kilderkin, stringer, lantern-mk2, liquidator, loader, pathfinder, prospector, searchlight and vagabond by erhardsteinhauer (discord/github), used font from https://github.com/tgstation/tgstation/blob/master/icons/obj/signs.dmi.",
+    "copyright": "ambition, bocadillo, brigand, broom, bulker, chisel, construct, copperhead, garden, gasbender, harbormaster, kestrel, kilderkin, stringer, lantern-mk2, liquidator, loader, pathfinder, prospector, searchlight and vagabond by erhardsteinhauer (discord/github), used font from https://github.com/tgstation/tgstation/blob/master/icons/obj/signs.dmi.",
     "extra_copyright": [
         "spirit by iNoahGuy/actualcatmoment (discord/github).",
-        "apothecary, caladrius, charon, courier, druid, pulsar, retort, stasis, surveyor by dustylens (discord/github).",
-        "barge, eagle, hauler, phoenix, placebo, skipper by Mygnol (discord/github)",
-        "aegis, apothecary, charon, caladrius, crescent, dragoon, dragonfly, gaslight, druid, mcdelivery, pulsar, retort, stasis, stellaris, surveyor by dustylens (discord/github).",
-        "barge, eagle, hauler, phoenix, placebo, skipper, sparrow by Mygnol (discord/github)",
+        "apothecary, caladrius, charon, courier, druid, retort, stasis, surveyor by dustylens (discord/github).",
+        "barge, eagle, hauler, placebo, skipper by Mygnol (discord/github)",
+        "aegis, apothecary, charon, caladrius, dragoon, dragonfly, gaslight, druid, mcdelivery, retort, stasis, stellaris, surveyor by dustylens (discord/github).",
+        "barge, eagle, hauler, placebo, skipper, sparrow by Mygnol (discord/github)",
         "camper, coffeehouse, izakaya, rusty by AmbitiousFailure (discord/github)",
         "nook by Chervjakys (discord/github)",
-        "anchor, comet, crossroads, firefighter, hound, mccargo, stronghold by bartholomew_dingleberry/Bartholemew-Dingleberry (discord/github)",
-        "baroness, bodkin, bookworm, ceres, hammer, lyrae, tyne by Arimah (discord/github)",
+        "anchor, comet, crossroads, firefighter, hound, mccargo by bartholomew_dingleberry/Bartholemew-Dingleberry (discord/github)",
+        "baroness, bodkin, bookworm, ceres, hammer, tyne by Arimah (discord/github)",
         "balena, jackrabbit by boolean_9386/booleandata (discord/github)",
         "backpacker, voltage by high_kickz/highkickz (discord/github)",
-        "eagle, spectre by ThatOneGoblin25 (discord/github)",
+        "eagle by ThatOneGoblin25 (discord/github)",
         "dendron by TheSecondLord (Github) / @livelaughlord (Discord)",
         "swordfish by Tych0theSynth (Github) / tych0 (Discord)"
     ],
@@ -103,9 +103,6 @@
             "name": "courier"
         },
         {
-            "name": "crescent"
-        },
-        {
             "name": "crossroads"
         },
         {
@@ -169,9 +166,6 @@
             "name": "hypnos"
         },
         {
-            "name": "investigator"
-        },
-        {
             "name": "izakaya"
         },
         {
@@ -193,9 +187,6 @@
             "name": "loader"
         },
         {
-            "name": "lyrae"
-        },
-        {
             "name": "mccargo"
         },
         {
@@ -214,9 +205,6 @@
             "name": "pathfinder"
         },
         {
-            "name": "phoenix"
-        },
-        {
             "name": "placebo"
         },
         {
@@ -224,9 +212,6 @@
         },
         {
             "name": "prowler"
-        },
-        {
-            "name": "pulsar"
         },
         {
             "name": "retort"
@@ -244,9 +229,6 @@
             "name": "skipper"
         },
         {
-            "name": "spectre"
-        },
-        {
             "name": "spirit"
         },
         {
@@ -257,9 +239,6 @@
         },
         {
             "name": "stringer"
-        },
-        {
-            "name": "stronghold"
         },
         {
             "name": "surveyor"

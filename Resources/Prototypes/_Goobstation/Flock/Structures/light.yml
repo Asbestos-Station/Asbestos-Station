@@ -25,7 +25,7 @@
     color: "#0fb79a"
     castShadows: true
     netsync: false
-    offset: "0, -0.5"
+    offset: "0, 0.3"
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: Metallic

@@ -1,0 +1,70 @@
+{
+    "version": 1,
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "copyright": "Taken from tgstation || generic made by Icepick - https://discord.com/channels/1202734573247795300/1236697829171527841/1282401830181277789 || mercenary variants resprited by bodenpflanze",
+    "license": "CC-BY-SA-3.0",
+    "states": [
+        {
+            "name": "cap"
+        },
+        {
+            "name": "cap_door"
+        },
+        {
+            "name": "cap_open"
+        },
+        {
+            "name": "ce"
+        },
+        {
+            "name": "ce_door"
+        },
+        {
+            "name": "ce_open"
+        },
+        {
+            "name": "generic"
+        },
+        {
+            "name": "generic_door"
+        },
+        {
+            "name": "generic_open"
+        },
+        {
+            "name": "generic_icon"
+        },
+        {
+            "name": "locked"
+        },
+        {
+            "name": "qm"
+        },
+        {
+            "name": "qm_door"
+        },
+        {
+            "name": "qm_open"
+        },
+        {
+            "name": "sparking",
+            "delays": [
+                [
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1
+                ]
+            ]
+        },
+        {
+            "name": "unlocked"
+        },
+        {
+            "name": "welded"
+        }
+    ]
+}

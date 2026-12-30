@@ -3237,7 +3237,7 @@ entities:
     - type: Transform
       pos: 2.5,0.5
       parent: 1
-- proto: DresserCaptainFilled
+- proto: Dresser
   entities:
   - uid: 404
     components:
@@ -6051,7 +6051,7 @@ entities:
       parent: 777
     - type: Physics
       canCollide: False
-- proto: LockerCaptainFilledHardsuit
+- proto: LockerMercenaryCaptainFilledHardsuit
   entities:
   - uid: 779
     components:

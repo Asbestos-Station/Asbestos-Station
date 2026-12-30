@@ -19,7 +19,6 @@
   - ShipyardComet
   - ShipyardCopperhead
   - ShipyardCourier
-  - ShipyardCrescent
   - ShipyardCrossroads
   - ShipyardDendron
   - ShipyardDragoon
@@ -30,7 +29,6 @@
   - ShipyardHammer
   - ShipyardHauler
   - ShipyardHonker
-  - ShipyardInvestigator
   - ShipyardIzakaya
   - ShipyardJackrabbit
   - ShipyardKestrel
@@ -38,21 +36,16 @@
   - ShipyardLanternMk2
   - ShipyardLiquidator
   - ShipyardLoader
-  - ShipyardLyrae
   - ShipyardMcCargo
   - ShipyardMcDelivery
   - ShipyardNightlight
   - ShipyardNook
-  - ShipyardPhoenix
   - ShipyardPlacebo
   - ShipyardProspector
-  - ShipyardPulsar
   - ShipyardRetort
   - ShipyardSkipper
-  - ShipyardSpectre
   - ShipyardStellaris
   - ShipyardStringer
-  - ShipyardStronghold
   - ShipyardSurveyor
   - ShipyardSwordfish
   - ShipyardVagabond
@@ -134,11 +127,6 @@
   text: "/ServerInfo/_NF/Guidebook/Shipyard/Copperhead.xml"
 
 - type: guideEntry
-  id: ShipyardCrescent
-  name: guide-entry-shipyard-crescent
-  text: "/ServerInfo/_NF/Guidebook/Shipyard/Crescent.xml"
-
-- type: guideEntry
   id: ShipyardCourier
   name: guide-entry-shipyard-courier
   text: "/ServerInfo/_NF/Guidebook/Shipyard/Courier.xml"
@@ -194,11 +182,6 @@
   text: "/ServerInfo/_NF/Guidebook/Shipyard/Honker.xml"
 
 - type: guideEntry
-  id: ShipyardInvestigator
-  name: guide-entry-shipyard-investigator
-  text: "/ServerInfo/_NF/Guidebook/Shipyard/Investigator.xml"
-
-- type: guideEntry
   id: ShipyardIzakaya
   name: guide-entry-shipyard-izakaya
   text: "/ServerInfo/_NF/Guidebook/Shipyard/Izakaya.xml"
@@ -234,11 +217,6 @@
   text: "/ServerInfo/_NF/Guidebook/Shipyard/Loader.xml"
 
 - type: guideEntry
-  id: ShipyardLyrae
-  name: guide-entry-shipyard-lyrae
-  text: "/ServerInfo/_NF/Guidebook/Shipyard/Lyrae.xml"
-
-- type: guideEntry
   id: ShipyardMcCargo
   name: guide-entry-shipyard-mccargo
   text: "/ServerInfo/_NF/Guidebook/Shipyard/McCargo.xml"
@@ -259,11 +237,6 @@
   text: "/ServerInfo/_NF/Guidebook/Shipyard/Nook.xml"
 
 - type: guideEntry
-  id: ShipyardPhoenix
-  name: guide-entry-shipyard-phoenix
-  text: "/ServerInfo/_NF/Guidebook/Shipyard/Phoenix.xml"
-
-- type: guideEntry
   id: ShipyardPlacebo
   name: guide-entry-shipyard-placebo
   text: "/ServerInfo/_NF/Guidebook/Shipyard/Placebo.xml"
@@ -272,11 +245,6 @@
   id: ShipyardProspector
   name: guide-entry-shipyard-prospector
   text: "/ServerInfo/_NF/Guidebook/Shipyard/Prospector.xml"
-
-- type: guideEntry
-  id: ShipyardPulsar
-  name: guide-entry-shipyard-pulsar
-  text: "/ServerInfo/_NF/Guidebook/Shipyard/Pulsar.xml"
 
 - type: guideEntry
   id: ShipyardRetort
@@ -289,11 +257,6 @@
   text: "/ServerInfo/_NF/Guidebook/Shipyard/Skipper.xml"
 
 - type: guideEntry
-  id: ShipyardSpectre
-  name: guide-entry-shipyard-spectre
-  text: "/ServerInfo/_NF/Guidebook/Shipyard/Spectre.xml"
-
-- type: guideEntry
   id: ShipyardStellaris
   name: guide-entry-shipyard-stellaris
   text: "/ServerInfo/_NF/Guidebook/Shipyard/Stellaris.xml"
@@ -302,11 +265,6 @@
   id: ShipyardStringer
   name: guide-entry-shipyard-stringer
   text: "/ServerInfo/_NF/Guidebook/Shipyard/Stringer.xml"
-
-- type: guideEntry
-  id: ShipyardStronghold
-  name: guide-entry-shipyard-stronghold
-  text: "/ServerInfo/_NF/Guidebook/Shipyard/Stronghold.xml"
 
 - type: guideEntry
   id: ShipyardSurveyor

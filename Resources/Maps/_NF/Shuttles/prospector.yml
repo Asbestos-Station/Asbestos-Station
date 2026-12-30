@@ -826,13 +826,6 @@ entities:
       rot: 3.141592653589793 rad
       pos: 0.5,2.5
       parent: 201
-- proto: ClothingNeckCloakQm
-  entities:
-  - uid: 259
-    components:
-    - type: Transform
-      pos: 1.713498,3.113377
-      parent: 201
 - proto: ComputerTabletopShuttle
   entities:
   - uid: 220

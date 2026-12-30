@@ -1,0 +1,155 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Mercenary Quartermaster
+
+- type: entityTable
+  id: LockerFillMercenaryQuarterMaster
+  table: !type:AllSelector
+    children:
+    - id: BoxFolderPlasticClipboard
+    - id: CigPackGreen
+      prob: 0.75
+    - id: EncryptionKeyCargo # Asbestos - No command headset but rather just a key
+    - id: AstroNavCartridge
+    - id: ClothingHandsKnuckleDustersBrass # Asbestos - No Station QM knuckledusters
+    - id: CargoMegaphone # goob - loudspeaker
+
+- type: entity
+  id: LockerMercenaryQuarterMasterFilled
+  suffix: Filled
+  parent: LockerMercenaryQuarterMaster
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: LockerFillMercenaryQuarterMaster
+
+# Mercenary Captain
+
+# No laser table
+- type: entityTable
+  id: LockerFillMercenaryCaptainNoLaser
+  table: !type:AllSelector
+    children:
+    - id: CigarGoldCase
+      prob: 0.25
+    - id: PlasteelArmingSword # Asbestos - no captain sabre
+    - id: EncryptionKeyTraffic # Asbestos - no command headset
+    - id: ClothingOuterVestWebMercenaryBlack # Asbestos - no captain carapace
+    - id: PlushieNuke
+      prob: 0.1
+    - id: WeaponDisabler
+    - id: ClothingEyesGlassesCommand
+      conditions:
+      - !type:PlayerCountCondition
+        max: 15
+
+# No laser table + Laser table
+- type: entityTable
+  id: LockerFillMercenaryCaptainLaser
+  table: !type:AllSelector
+    children:
+    - !type:NestedSelector
+      tableId: LockerFillMercenaryCaptainNoLaser
+    - id: WeaponLaserSvalinn # Asbestos - no antique laser for mercs.
+
+# Hardsuit table, used for suit storage as well
+- type: entityTable
+  id: FillMercenaryCaptainHardsuit
+  table: !type:AllSelector
+    children:
+    - id: ClothingOuterHardsuitPilot # Asbestos - No station captain hardsuit
+    - id: ClothingMaskGas # Asbestos - no station captain gas mask
+    - id: JetpackBlueFilled
+    - id: OxygenTankFilled
+    - id: NitrogenTankFilled
+
+# No Laser + Laser locker
+- type: entity
+  id: LockerMercenaryCaptainFilled
+  suffix: Filled, Laser
+  parent: LockerMercenaryCaptain
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: LockerFillMercenaryCaptainLaser
+
+# No Laser + Laser + Hardsuit locker
+- type: entity
+  id: LockerMercenaryCaptainFilledHardsuit
+  suffix: Filled, Hardsuit
+  parent: LockerMercenaryCaptain
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - !type:NestedSelector
+          tableId: LockerFillMercenaryCaptainLaser
+        - !type:NestedSelector
+          tableId: FillMercenaryCaptainHardsuit
+
+# Mercenary CE
+
+# No hardsuit table
+- type: entityTable
+  id: LockerFillMercenaryChiefEngineerNoHardsuit
+  table: !type:AllSelector
+    children:
+    - id: AccessConfigurator
+    - id: CigarCase
+      prob: 0.15
+    - id: ClothingBeltUtilityEngineering # Asbestos - No CE belt
+    - id: ClothingEyesGlassesMeson
+    - id: ClothingHandsGlovesColorYellow
+    - id: EncryptionKeyEngineering # Asbestos - No headset
+    - id: RCDAmmo
+    - id: RPD
+    - id: RCDAmmo
+    - id: MetalFoamGrenade
+    # Goobstation V
+    - id: PowerComputerCircuitboard # Asbestos - No handheld monitor
+    - id: RCD # Asbestos - No recharging RCD (no free resources for mercs)
+    - id: RCDAmmo
+    - id: RCDAmmo
+    - id: MaterialSiloFlatpack # Goob
+
+# Hardsuit table, used for suit storage as well
+- type: entityTable
+  id: FillMercenaryChiefEngineerHardsuit
+  table: !type:AllSelector
+    children:
+    - id: ClothingMaskGasAtmos
+    - id: ClothingOuterSuitHEV # Asbestos - No CE hardsuit, therfore atmos + HEV
+    - id: ClothingOuterHardsuitAtmos
+    - id: ClothingShoesBootsMag # Asbestos - No CE magboots
+    - id: JetpackVoidFilled
+    - id: OxygenTankFilled
+    - id: NitrogenTankFilled
+
+# No hardsuit locker
+- type: entity
+  id: LockerMercenaryChiefEngineerFilled
+  suffix: Filled
+  parent: LockerMercenaryChiefEngineer
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: LockerFillMercenaryChiefEngineerNoHardsuit
+
+# No hardsuit + hardsuit locker
+- type: entity
+  id: LockerMercenaryChiefEngineerFilledHardsuit
+  suffix: Filled, Hardsuit
+  parent: LockerMercenaryChiefEngineer
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - !type:NestedSelector
+          tableId: LockerFillMercenaryChiefEngineerNoHardsuit
+        - !type:NestedSelector
+          tableId: FillMercenaryChiefEngineerHardsuit

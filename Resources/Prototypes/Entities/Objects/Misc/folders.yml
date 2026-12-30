@@ -80,6 +80,8 @@
     containers:
       storagebase: !type:AllSelector
         children:
+        - id: Paper # Asbestos
+        - id: Paper # Asbestos - i love clipboards that are supposed to be filled but end up empty
         - id: Paper
           prob: 0.5
         - id: PaperOffice

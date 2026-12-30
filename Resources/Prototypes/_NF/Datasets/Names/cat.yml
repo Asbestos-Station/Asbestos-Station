@@ -22,7 +22,7 @@
   id: NamesCatSpace
   values:
     prefix: names-cat-space-dataset-
-    count: 43
+    count: 41
 
 - type: localizedDataset
   id: NamesCatCaracal
