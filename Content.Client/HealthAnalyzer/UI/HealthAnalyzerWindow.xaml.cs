@@ -323,6 +323,7 @@ namespace Content.Client.HealthAnalyzer.UI
             }*/
 
             AddContaminationConditions(_target.Value, part); // Goob
+            AddPainConditions(msg.PainReport, msg.SelectedPart); // Asbestos
 
             if (ConditionsListContainer.ChildCount == 0)
             {

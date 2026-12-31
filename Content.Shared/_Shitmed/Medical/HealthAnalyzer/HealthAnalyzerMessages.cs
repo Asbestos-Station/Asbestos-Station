@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Shitmed.Medical.Surgery.Traumas;
+using Content.Shared._Asbestos.Medical; // Asbestos
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds;
 using Content.Shared.Body.Part;
@@ -52,6 +53,7 @@ public sealed class HealthAnalyzerBodyMessage : HealthAnalyzerBaseMessage
     public readonly Dictionary<NetEntity, List<WoundableTraumaData>> Traumas;
     public readonly Dictionary<NetEntity, FixedPoint2> NervePainFeels;
     public readonly bool BloodLevelLow; // Goobstation
+    public AnalyzerPainReport? PainReport; // Asbestos
 
     public HealthAnalyzerBodyMessage(
         NetEntity? targetEntity,
