@@ -82,7 +82,7 @@ public sealed class AsbestosCVars
     /// keeps everything
     /// </summary>
     public static readonly CVarDef<int> TicketCargoHourlyCap =
-        CVarDef.Create("asbestos.tickets.cargo_hourly_cap", 1000, CVar.SERVERONLY);
+        CVarDef.Create("asbestos.tickets.cargo_hourly_cap", 4500, CVar.SERVERONLY);
 
     /*
      * Exchange terminals (spesos <-> merc credits). Rates are integers to avoid rounding exploits:
