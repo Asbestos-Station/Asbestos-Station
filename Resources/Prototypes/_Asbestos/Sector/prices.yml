@@ -523,7 +523,6 @@
     ClothingOuterCoatRandomized: 35
     ClothingOuterCoatRnd: 35
     ClothingOuterCoatRndOpened: 35
-    ClothingOuterCoatRobesGoblin: 35
     ClothingOuterCoatRobo: 35
     ClothingOuterCoatRoboOpened: 35
     ClothingOuterCoatSpaceAsshole: 35
@@ -2031,7 +2030,6 @@
     NFDetectivePDA: 20
     NFEnergyPickaxe: 200
     NFFirstMateShantymanPDA: 20
-    NFGoblinMadeVehicleDumpster: 750
     NFGoldRingDiamondPrinted: 30
     NFGoldRingGemPrinted: 30
     NFGoldRingPrinted: 30
@@ -2522,7 +2520,6 @@
     OrganBloodsuckerHeart: 5
     OrganBloodsuckerLiver: 5
     OrganBloodsuckerStomach: 5
-    OrganGoblinStomach: 5
     OrganMothStomach: 5
     OrganMouseStomach: 5
     OrganRatStomach: 5
@@ -3026,7 +3023,6 @@
     SuitStorageWallmountEVAContractor: 50
     SuitStorageWallmountEVAEmergency: 50
     SuitStorageWallmountEVAEngineer: 50
-    SuitStorageWallmountEVAGoblin: 50
     SuitStorageWallmountEVAHydro: 50
     SuitStorageWallmountEVAJanitor: 50
     SuitStorageWallmountEVAMail: 50

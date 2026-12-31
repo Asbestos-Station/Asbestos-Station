@@ -3,6 +3,7 @@
 using System.Numerics;
 using Content.Client.Gameplay;
 using Content.Client.Hands.Systems;
+using Content.Shared.Atmos.Components; // Asbestos
 using Content.Shared.Hands.Components;
 using Content.Shared.Interaction;
 using Content.Shared.RCD.Components;
@@ -24,11 +25,20 @@ public sealed class AlignRCDConstruction : PlacementMode
     private readonly HandsSystem _handsSystem;
     private readonly RCDSystem _rcdSystem;
     private readonly SharedTransformSystem _transformSystem;
+    private readonly RCDConstructionGhostSystem _ghostSystem; // Asbestos
+    [Dependency] private readonly IEyeManager _eyeManager = default!; // Asbestos
     [Dependency] private readonly IPlayerManager _playerManager = default!;
     [Dependency] private readonly IStateManager _stateManager = default!;
 
     private const float SearchBoxSize = 2f;
     private const float PlaceColorBaseAlpha = 0.5f;
+
+    // Asbestos start - same values as in AlignAtmosPipeLayers, so the RPD feels like building by hand
+    private const float MouseDeadzoneRadius = 0.25f;
+    private const float GuideRadius = 0.1f;
+    private const float GuideOffset = 0.21875f;
+    private static readonly Color GuideColor = new(0, 0, 0.5785f);
+    // Asbestos end
 
     private EntityCoordinates _unalignedMouseCoords = default;
 
@@ -42,6 +52,7 @@ public sealed class AlignRCDConstruction : PlacementMode
         _handsSystem = _entityManager.System<HandsSystem>();
         _rcdSystem = _entityManager.System<RCDSystem>();
         _transformSystem = _entityManager.System<SharedTransformSystem>();
+        _ghostSystem = _entityManager.System<RCDConstructionGhostSystem>(); // Asbestos
 
         ValidPlaceColor = ValidPlaceColor.WithAlpha(PlaceColorBaseAlpha);
     }
@@ -71,13 +82,54 @@ public sealed class AlignRCDConstruction : PlacementMode
             MouseCoords = new EntityCoordinates(MouseCoords.EntityId, new Vector2(CurrentTile.X + tileSize / 2 + pManager.PlacementOffset.X,
                 CurrentTile.Y + tileSize / 2 + pManager.PlacementOffset.Y));
         }
+
+        UpdateLayer(gridId.Value); // Asbestos
     }
+
+    // Asbestos start
+    /// <summary>
+    /// picks the pipe layer from the position of the mouse within the tile
+    /// </summary>
+    private void UpdateLayer(EntityUid grid)
+    {
+        var diff = _unalignedMouseCoords.Position - MouseCoords.Position;
+        var layer = AtmosPipeLayer.Primary;
+
+        if (diff.Length() > MouseDeadzoneRadius)
+        {
+            var angle = new Angle(diff) + _eyeManager.CurrentEye.Rotation + _transformSystem.GetWorldRotation(grid) + Math.PI / 2;
+            layer = angle.GetCardinalDir() is Direction.North or Direction.East ? AtmosPipeLayer.Secondary : AtmosPipeLayer.Tertiary;
+        }
+
+        _ghostSystem.SetLayer(layer);
+    }
+
+    private void DrawLayerGuide(in OverlayDrawArgs args)
+    {
+        if (!_ghostSystem.HasLayers
+            || _transformSystem.GetGrid(MouseCoords) is not { } gridUid
+            || !_entityManager.TryGetComponent<MapGridComponent>(gridUid, out var grid))
+            return;
+
+        var gridRotation = _transformSystem.GetWorldRotation(gridUid);
+        var center = _mapSystem.LocalToWorld(gridUid, grid, MouseCoords.Position);
+        var direction = (_eyeManager.CurrentEye.Rotation + gridRotation + Math.PI / 2).GetCardinalDir();
+        var multi = direction is Direction.North or Direction.South ? -1f : 1f;
+        var offset = gridRotation.RotateVec(new Vector2(multi * GuideOffset, GuideOffset));
+
+        args.WorldHandle.DrawCircle(center, GuideRadius, GuideColor);
+        args.WorldHandle.DrawCircle(center + offset, GuideRadius, GuideColor);
+        args.WorldHandle.DrawCircle(center - offset, GuideRadius, GuideColor);
+    }
+    // Asbestos end
 
     public override void Render(in OverlayDrawArgs args)
     {
         var uid = pManager.CurrentPlacementOverlayEntity;
         if (!_entityManager.TryGetComponent(uid, out SpriteComponent? sprite) || !sprite.Visible)
             return;
+
+        DrawLayerGuide(args); // Asbestos
 
         var locations = pManager.PlacementType switch
         {
@@ -145,7 +197,7 @@ public sealed class AlignRCDConstruction : PlacementMode
         var target = screen.GetClickedEntity(_transformSystem.ToMapCoordinates(_unalignedMouseCoords));
 
         // Determine if the RCD operation is valid or not
-        if (!_rcdSystem.IsRCDOperationStillValid(heldEntity.Value, rcd, gridUid.Value, mapGrid, tile, posVector, target, player.Value, false))
+        if (!_rcdSystem.IsRCDOperationStillValid(heldEntity.Value, rcd, gridUid.Value, mapGrid, tile, posVector, rcd.ConstructionDirection, _ghostSystem.Layer, target, player.Value, false)) // Asbestos - direction, layer
             return false;
 
         return true;

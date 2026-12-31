@@ -17,9 +17,6 @@
   - type: Sprite
     sprite: _NF/Structures/Decoration/banner.rsi
     state: banner_goblin
-  - type: Construction
-    graph: NFGoblinMadeBanner
-    node: BannerGoblin01
 
 - type: entity
   id: BannerFsb

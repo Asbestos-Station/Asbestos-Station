@@ -6,9 +6,6 @@ trait-stinky-examined = [color=lightblue]{CAPITALIZE(SUBJECT($target))} smells f
 trait-stinky-in-range-others = {$target} smells foul!
 trait-stinky-in-range-self = Something smells foul!
 
-trait-goblin-accent-name = Goblin cant
-trait-goblin-accent-desc = You speak in a secret language many find annoying and not that secretive.
-
 trait-scandinavian-name = Scandinavian accent
 trait-scandinavian-desc = You have to assemble the sentence yourself.
 

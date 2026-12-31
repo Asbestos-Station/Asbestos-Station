@@ -4,7 +4,7 @@ meta:
   engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 12/30/2026 23:28:43
+  time: 12/31/2026 12:40:51
   entityCount: 12630
 maps:
 - 1
@@ -1577,6 +1577,8 @@ entities:
             998: 41,5
             1004: 3,-35
             1005: -8,-20
+            1007: -8,7
+            1008: -8,8
         - node:
             zIndex: 1
             id: Bot
@@ -3380,6 +3382,12 @@ entities:
             965: 6,-35
             988: -12,19
             1001: -26,24
+        - node:
+            id: WarnLineGreyscaleW
+            color: '#DE3A3AFF'
+          decals:
+            1014: -9,8
+            1015: -9,7
         - node:
             id: WarnLineN
             color: '#FFFFFFFF'
@@ -36566,7 +36574,7 @@ entities:
       pos: 40.5,-12.5
     - type: Door
       state: Closing
-      secondsUntilStateChange: -11908.012
+      secondsUntilStateChange: -12044.686
   - uid: 5654
     components:
     - type: Transform
@@ -58170,6 +58178,18 @@ entities:
       pos: -31.5,-13.5
 - proto: PoweredSmallLight
   entities:
+  - uid: 5385
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -10.5,8.5
+  - uid: 5387
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -15.5,7.5
   - uid: 5466
     components:
     - type: Transform
@@ -58509,18 +58529,6 @@ entities:
       pos: -18.5,36.5
 - proto: PoweredSmallLightEmpty
   entities:
-  - uid: 5385
-    components:
-    - type: Transform
-      parent: 2
-      rot: -1.5707963267948966 rad
-      pos: -10.5,8.5
-  - uid: 5387
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: -15.5,7.5
   - uid: 8658
     components:
     - type: Transform

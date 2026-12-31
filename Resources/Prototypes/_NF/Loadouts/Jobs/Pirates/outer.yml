@@ -1,18 +1,5 @@
 - type: loadout
-  id: NFPirateForcedClothingOuterEVASuitPirate
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: NFOuterSuitRequired
-  price: 0
-  equipment:
-    outerClothing: ClothingOuterEVASuitPirate
-  groupBy: "OuterEVASuits"
-
-- type: loadout
   id: NFPirateFirstMateClothingOuterCoatGentle
-  hideEffects:
-  - !type:GroupLoadoutEffect
-    proto: NFCoatCapable
   price: 0
   equipment:
     outerClothing: ClothingOuterCoatGentle
@@ -20,9 +7,6 @@
 
 - type: loadout
   id: NFPirateCaptainClothingOuterCoatPirate
-  hideEffects:
-  - !type:GroupLoadoutEffect
-    proto: NFCoatCapable
   price: 0
   equipment:
     outerClothing: ClothingOuterCoatPirate
@@ -30,9 +14,6 @@
 
 - type: loadout
   id: NFPirateClothingLongcoatBlack
-  hideEffects:
-  - !type:GroupLoadoutEffect
-    proto: NFCoatCapable
   price: 0
   equipment:
     outerClothing: ClothingLongcoatBlack
@@ -40,9 +21,6 @@
 
 - type: loadout
   id: NFPirateClothingLongcoatBrown
-  hideEffects:
-  - !type:GroupLoadoutEffect
-    proto: NFCoatCapable
   price: 0
   equipment:
     outerClothing: ClothingLongcoatBrown
@@ -50,9 +28,6 @@
 
 - type: loadout
   id: NFPirateClothingOuterCoatVictorian
-  hideEffects:
-  - !type:GroupLoadoutEffect
-    proto: NFCoatCapable
   price: 0
   equipment:
     outerClothing: ClothingOuterCoatVictorian
@@ -60,9 +35,6 @@
 
 - type: loadout
   id: NFPirateClothingOuterCoatVictorianRed
-  hideEffects:
-  - !type:GroupLoadoutEffect
-    proto: NFCoatCapable
   price: 0
   equipment:
     outerClothing: ClothingOuterCoatVictorianRed

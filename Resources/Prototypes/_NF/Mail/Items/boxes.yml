@@ -158,28 +158,6 @@
 
 - type: entity
   name: Build-a-Buddy kit
-  suffix: Goblin
-  parent: BoxBuildABuddyHuman
-  id: BoxBuildABuddyGoblin
-  description: "\"Greta the Goblin\" Build-a-Buddy kit. Some assembly required."
-  components:
-  - type: EntityTableContainerFill # Asbestos: was StorageFill
-    containers:
-      storagebase: !type:AllSelector
-        children:
-        - id: HeadGoblin
-        - id: TorsoGoblin
-        - id: LeftArmGoblin
-        - id: RightArmGoblin
-        - id: LeftHandGoblin
-        - id: RightHandGoblin
-        - id: LeftLegGoblin
-        - id: RightLegGoblin
-        - id: LeftFootGoblin
-        - id: RightFootGoblin
-
-- type: entity
-  name: Build-a-Buddy kit
   suffix: Reptilian
   parent: BoxBuildABuddyHuman
   id: BoxBuildABuddyReptilian

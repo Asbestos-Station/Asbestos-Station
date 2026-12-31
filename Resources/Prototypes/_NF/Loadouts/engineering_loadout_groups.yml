@@ -71,22 +71,12 @@
   - PlantManagerClothingOuterWinterCE
   - PlantManagerClothingLongcoatCE
 
-
 - type: loadoutGroup
   id: EngineeringOuterClothing
   name: loadout-group-contractor-outerclothing
   minLimit: 0
   loadouts:
   - EngineeringClothingOuterVestHazard
-
-- type: loadoutGroup
-  id: EngineeringForcedOuterClothing
-  name: loadout-group-contractor-outerclothing
-  hidden: true
-  loadouts:
-  - EngineeringClothingOuterEVASuitEngineer
-  fallbacks:
-  - EngineeringClothingOuterEVASuitEngineer
 
 - type: loadoutGroup
   id: PlantManagerShoes

@@ -19,4 +19,16 @@ public sealed partial class IgnitionSourceComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public float Temperature = 700f;
+
+    /// <summary>
+    /// Asbestos - Time between two attempts to set the air on fire. Zero means every tick.
+    /// </summary>
+    [DataField]
+    public TimeSpan ExposeInterval = TimeSpan.Zero;
+
+    /// <summary>
+    /// Asbestos - When the next attempt happens.
+    /// </summary>
+    [ViewVariables]
+    public TimeSpan NextExpose;
 }

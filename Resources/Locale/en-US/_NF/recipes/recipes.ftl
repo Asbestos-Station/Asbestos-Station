@@ -15,9 +15,6 @@ recipes-asteroid-cobble-brick-wall-desc = a wall made of asteroid rock bricks.
 recipes-computer-tabletop-name = computer frame (tabletop)
 recipes-computer-wallmount-name = computer frame (wallmount)
 
-recipes-glowshrooms-floor-name = glowshrooms (floor)
-recipes-glowshrooms-wallmount-name = glowshrooms (wallmount)
-
 recipes-stairs-name = stairs
 recipes-stairs-dark-name = stairs (dark)
 recipes-stairs-white-name = stairs (white)

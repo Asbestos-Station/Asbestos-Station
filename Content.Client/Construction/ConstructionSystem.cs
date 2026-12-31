@@ -7,6 +7,7 @@ using Content.Shared.Construction;
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.Examine;
 using Content.Shared.Input;
+using Content.Shared.Tag; // Asbestos
 using Content.Shared.Wall;
 using JetBrains.Annotations;
 using Robust.Client.GameObjects;
@@ -275,7 +276,7 @@ namespace Content.Client.Construction
             if (!TryGetRecipePrototype(prototype.ID, out var targetProtoId) || !PrototypeManager.TryIndex(targetProtoId, out EntityPrototype? targetProto))
                 return false;
 
-            if (GhostPresent(loc))
+            if (GhostPresent(loc, targetProto, dir)) // Asbestos - prototype and direction
                 return false;
 
             var predicate = GetPredicate(prototype.CanBuildInImpassable, _transformSystem.ToMapCoordinates(loc));
@@ -362,15 +363,38 @@ namespace Content.Client.Construction
         /// <summary>
         /// Checks if any construction ghosts are present at the given position
         /// </summary>
-        private bool GhostPresent(EntityCoordinates loc)
+        private bool GhostPresent(EntityCoordinates loc, EntityPrototype proto, Direction dir) // Asbestos - prototype and direction
         {
             foreach (var ghost in _ghosts)
             {
-                if (Comp<TransformComponent>(ghost.Value).Coordinates.Equals(loc))
-                    return true;
+                // Asbestos start - directional windows on different edges of a tile don't block each other
+                var xform = Comp<TransformComponent>(ghost.Value);
+                if (!xform.Coordinates.Equals(loc))
+                    continue;
+
+                if (IsDirectionalWindow(proto)
+                    && xform.LocalRotation.GetCardinalDir() != dir
+                    && Comp<ConstructionGhostComponent>(ghost.Value).Prototype is { } other
+                    && TryGetRecipePrototype(other.ID, out var otherId)
+                    && PrototypeManager.TryIndex(otherId, out EntityPrototype? otherProto)
+                    && IsDirectionalWindow(otherProto))
+                    continue;
+
+                return true;
+                // Asbestos end
             }
 
             return false;
+        }
+
+        // Asbestos
+        private static readonly ProtoId<TagPrototype> DirectionalWindowTag = "DirectionalWindow";
+
+        // Asbestos
+        private bool IsDirectionalWindow(EntityPrototype proto)
+        {
+            return proto.TryGetComponent(out TagComponent? tag, EntityManager.ComponentFactory)
+                && EntityManager.System<TagSystem>().HasTag(tag, DirectionalWindowTag);
         }
 
         public void TryStartConstruction(EntityUid ghostId, ConstructionGhostComponent? ghostComp = null,

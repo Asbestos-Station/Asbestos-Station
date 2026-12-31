@@ -91,14 +91,6 @@ accent-scandinavian-words-replace-28 = dvärg
 accent-scandinavian-words-29 = dwarves
 accent-scandinavian-words-replace-29 = dvärgar
 
-# demonym vs. exonym moment
-accent-scandinavian-words-30 = sheleg
-accent-scandinavian-words-replace-30 = isman
-
-# is "shelegs" canonical?
-accent-scandinavian-words-31 = shelegs
-accent-scandinavian-words-replace-31 = ismän
-
 # the memes
 accent-scandinavian-words-32 = fuck
 accent-scandinavian-words-replace-32 = bork

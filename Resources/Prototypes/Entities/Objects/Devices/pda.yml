@@ -1011,6 +1011,8 @@
   - type: Tag #  Ignore Chameleon tags
     tags:
     - DoorBumpOpener
+  - type: Sterile # Asbestos - its admin
+    permanent: true
 
 #- type: entity - Completely re-making this in goob files.
 #  parent: CentcomPDA

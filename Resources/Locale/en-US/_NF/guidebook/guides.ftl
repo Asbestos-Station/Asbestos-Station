@@ -30,7 +30,6 @@ guide-entry-medical-bounties = Medical Bounties
 guide-entry-medical-doc = Director of Care
 
 # Reference entries
-guide-entry-medicalrecipes = Medical Recipes
 guide-entry-weapons-ranged-archetypes = Ranged Weapon Archetypes
 guide-entry-weapons-color-codes-ammo = Ammunition Color Codes
 

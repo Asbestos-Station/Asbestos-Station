@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
+using Content.Shared._Asbestos.Construction; // Asbestos
 using Content.Shared.Administration.Logs;
 using Content.Shared.Examine;
 using Content.Shared.Construction.Components;
@@ -34,6 +35,8 @@ public sealed partial class AnchorableSystem : EntitySystem
     [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
     [Dependency] private   readonly TagSystem _tagSystem = default!;
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+
+    [Dependency] private readonly DirectionalWindowSystem _directionalWindow = default!; // Asbestos
 
     private EntityQuery<PhysicsComponent> _physicsQuery;
 
@@ -154,7 +157,7 @@ public sealed partial class AnchorableSystem : EntitySystem
         var (uid, component) = ent; // Goob
         var xform = Transform(uid);
         if (TryComp<PhysicsComponent>(uid, out var anchorBody) &&
-            !TileFree(xform.Coordinates, anchorBody))
+            !TileFree(xform.Coordinates, anchorBody, uid)) // Asbestos - uid
         {
             _popup.PopupClient(Loc.GetString("anchorable-occupied"), uid, user); // Goob
             return;
@@ -249,7 +252,7 @@ public sealed partial class AnchorableSystem : EntitySystem
         _adminLogger.Add(LogType.Anchor, LogImpact.Low, $"{ToPrettyString(userUid):user} is trying to anchor {ToPrettyString(uid):entity} to {transform.Coordinates:targetlocation}");
 
         if (TryComp<PhysicsComponent>(uid, out var anchorBody) &&
-            !TileFree(transform.Coordinates, anchorBody))
+            !TileFree(transform.Coordinates, anchorBody, uid)) // Asbestos - uid
         {
             _popup.PopupClient(Loc.GetString("anchorable-occupied"), uid, userUid);
             return;
@@ -301,7 +304,7 @@ public sealed partial class AnchorableSystem : EntitySystem
     /// <summary>
     /// Returns true if no hard anchored entities exist on the coordinate tile that would collide with the provided physics body.
     /// </summary>
-    public bool TileFree(EntityCoordinates coordinates, PhysicsComponent anchorBody)
+    public bool TileFree(EntityCoordinates coordinates, PhysicsComponent anchorBody, EntityUid? anchoring = null) // Asbestos - anchoring
     {
         // Probably ignore CanCollide on the anchoring body?
         var gridUid = _transformSystem.GetGrid(coordinates);
@@ -310,14 +313,14 @@ public sealed partial class AnchorableSystem : EntitySystem
             return false;
 
         var tileIndices = _mapSystem.TileIndicesFor(gridUid.Value, grid, coordinates);
-        return TileFree(grid, tileIndices, anchorBody.CollisionLayer, anchorBody.CollisionMask);
+        return TileFree(grid, tileIndices, anchorBody.CollisionLayer, anchorBody.CollisionMask, anchoring); // Asbestos - anchoring
     }
 
     /// <summary>
     /// Returns true if no hard anchored entities match the collision layer or mask specified.
     /// </summary>
     /// <param name="grid"></param>
-    public bool TileFree(MapGridComponent grid, Vector2i gridIndices, int collisionLayer = 0, int collisionMask = 0)
+    public bool TileFree(MapGridComponent grid, Vector2i gridIndices, int collisionLayer = 0, int collisionMask = 0, EntityUid? anchoring = null) // Asbestos - anchoring
     {
         var enumerator = _mapSystem.GetAnchoredEntities(grid.Owner, grid, gridIndices);
 
@@ -329,6 +332,10 @@ public sealed partial class AnchorableSystem : EntitySystem
             {
                 continue;
             }
+
+            // Asbestos - directional windows only block the edge they sit on
+            if (anchoring is { } window && _directionalWindow.OnDifferentEdges(window, ent.Value))
+                continue;
 
             if ((body.CollisionMask & collisionLayer) != 0x0 ||
                 (body.CollisionLayer & collisionMask) != 0x0)

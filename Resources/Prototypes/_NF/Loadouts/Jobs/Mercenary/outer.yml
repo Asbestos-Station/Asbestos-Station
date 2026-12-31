@@ -1,18 +1,5 @@
 - type: loadout
-  id: MercenaryForcedClothingOuterEVASuitMercenary
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: NFOuterSuitRequired
-  price: 0
-  equipment:
-    outerClothing: ClothingOuterEVASuitMercenary
-  groupBy: "OuterEVASuits"
-
-- type: loadout
   id: MercenaryClothingOuterVestWebMercenary
-  hideEffects:
-  - !type:GroupLoadoutEffect
-    proto: NFCoatCapable
   price: 600
   equipment:
     outerClothing: ClothingOuterVestWebMercenary
@@ -20,9 +7,6 @@
 
 - type: loadout
   id: MercenaryClothingOuterVestWebMercenaryBlack
-  hideEffects:
-  - !type:GroupLoadoutEffect
-    proto: NFCoatCapable
   price: 600
   equipment:
     outerClothing: ClothingOuterVestWebMercenaryBlack
@@ -30,9 +14,6 @@
 
 - type: loadout # Punkish (Static visuals)
   id: MercenaryClothingOuterArmorPunkGreen
-  hideEffects:
-  - !type:GroupLoadoutEffect
-    proto: NFCoatCapable
   price: 600
   equipment:
     outerClothing: ClothingOuterArmorPunkGreen
@@ -40,9 +21,6 @@
 
 - type: loadout # Punkish (Static visuals)
   id: MercenaryClothingOuterArmorPunkOrange
-  hideEffects:
-  - !type:GroupLoadoutEffect
-    proto: NFCoatCapable
   price: 600
   equipment:
     outerClothing: ClothingOuterArmorPunkOrange
@@ -50,9 +28,6 @@
 
 - type: loadout # Punkish (Static visuals)
   id: MercenaryClothingOuterArmorPunkRed
-  hideEffects:
-  - !type:GroupLoadoutEffect
-    proto: NFCoatCapable
   price: 600
   equipment:
     outerClothing: ClothingOuterArmorPunkRed
@@ -61,9 +36,6 @@
 - type: loadout # Punkish (Randomized visuals)
   id: MercenaryClothingOuterArmorPunkRandomized
   name: punk webvest (random)
-  hideEffects:
-  - !type:GroupLoadoutEffect
-    proto: NFCoatCapable
   price: 600
   equipment:
     outerClothing: ClothingOuterArmorPunkRandomized
@@ -71,9 +43,6 @@
 
 - type: loadout
   id: MercenaryClothingOuterArmorCaptainCarapace
-  hideEffects:
-  - !type:GroupLoadoutEffect
-    proto: NFCoatCapable
   price: 1000
   equipment:
     outerClothing: ClothingOuterArmorCaptainCarapace

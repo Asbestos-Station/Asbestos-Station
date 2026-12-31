@@ -124,6 +124,9 @@
       - EldritchInfluence
       - EldritchInfluenceSpent
       - Admin
+  - type: Targeting # Asbestos - aghosts should have that or how should they else fix a arm by being spoooky?
+  - type: Sterile # Asbestos - ghosts do not pass germs, very spoooky
+    permanent: true
   - type: OwnInteractionVerbs
     allowedVerbs: []
   - type: ExplosionResistance

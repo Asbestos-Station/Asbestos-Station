@@ -8,7 +8,6 @@
   - ContractorGloves
   - ContractorBackpack
   - ContractorOuterClothing
-  - ContractorForcedOuterClothing
   - ContractorShoes
   - ContractorFace
   - ContractorGlasses
@@ -34,7 +33,6 @@
   - PilotGloves
   - PilotBackpack
   - PilotOuterClothing
-  - PilotForcedOuterClothing
   - PilotShoes
   - PilotFace
   - PilotGlasses
@@ -60,7 +58,6 @@
   - MercenaryGloves
   - MercenaryBackpack
   - MercenaryOuterClothing
-  - MercenaryForcedOuterClothing
   - MercenaryShoes
   - MercenaryFace
   - MercenaryGlasses
@@ -85,7 +82,6 @@
   - ValetJumpsuit
   - ContractorBackpack
   - ValetOuterClothing
-  - ValetForcedOuterClothing
   - ContractorShoes
   - ContractorFace
   - ContractorGlasses
@@ -109,7 +105,6 @@
   - JanitorNFGloves
   - JanitorBackpack
   - JanitorNFOuterClothing
-  - JanitorNFForcedOuterClothing
   - ContractorFace
   - ContractorGlasses
   - ContractorEars
@@ -131,7 +126,6 @@
   - ContractorGloves
   - MailCarrierBackpack
   - MailCarrierOuterClothing
-  - MailCarrierForcedOuterClothing
   - ContractorShoes
   - ContractorFace
   - ContractorEars
@@ -154,7 +148,6 @@
   - ContractorGloves
   - ContractorBackpack
   - ContractorOuterClothing
-  - StcForcedOuterClothing
   - StcShoes
   - ContractorFace
   - StcGlasses
@@ -178,7 +171,6 @@
   - StationRepGloves
   - StationRepBackpack
   - StationRepOuterClothing
-  - StationRepForcedOuterClothing
   - ContractorShoes
   - ContractorFace
   - StationRepGlasses
@@ -202,7 +194,6 @@
   - SecurityGuardGloves
   - SecurityGuardBackpack
   - SecurityGuardOuterClothing
-  - SecurityGuardForcedOuterClothing
   - SecurityGuardShoes
   - SecurityGuardFace
   - SecurityGuardBelt
@@ -228,7 +219,6 @@
   - DocGloves
   - DocBackpack
   - DocOuterClothing
-  - DocForcedOuterClothing
   - DocShoes
   - ContractorFace
   - ContractorGlasses
@@ -254,7 +244,6 @@
   - EngineeringGloves
   - PlantManagerBackpack
   - PlantManagerOuterClothing
-  - EngineeringForcedOuterClothing
   - PlantManagerShoes
   - EngineeringFace
   - PlantManagerGlasses
@@ -279,7 +268,6 @@
   - EngineeringGloves
   - EngineeringBackpack
   - EngineeringOuterClothing
-  - EngineeringForcedOuterClothing
   - EngineeringShoes
   - EngineeringFace
   - EngineeringGlasses
@@ -306,7 +294,6 @@
   - NfsdGlovesBrown
   - NfsdBackpackBrown
   - CadetOuterClothing
-  - NfsdForcedOuterClothing
   - NfsdShoesBrown
   - NfsdFace
   - NfsdGlasses
@@ -332,7 +319,6 @@
   - NfsdGlovesBrown
   - NfsdBackpackBrown
   - DeputyOuterClothing
-  - NfsdForcedOuterClothing
   - NfsdShoesBrown
   - NfsdFace
   - NfsdGlasses
@@ -358,7 +344,6 @@
   - NFDetectiveGloves
   - NfsdBackpackBrown
   - NFDetectiveOuterClothing
-  - NfsdForcedOuterClothing
   - NfsdShoesBrown
   - NfsdFace
   - NfsdGlasses
@@ -383,7 +368,6 @@
   - PalJumpsuit
   - PalGloves
   - NfsdBackpackBrown
-  - NfsdForcedOuterClothing
   - NfsdShoesBrown
   - ContractorFace
   - NfsdGlasses
@@ -409,7 +393,6 @@
   # - NfsdGlovesBrown
   # - NfsdBackpackBrown
   # - PrisonGuardOuterClothing
-  # - NfsdForcedOuterClothing
   # - NfsdShoesBrown
   # - NfsdFace
   # - NfsdGlasses
@@ -434,7 +417,6 @@
   - NfsdGlovesCream
   - NfsdBackpackBrown
   - BailiffOuterClothing
-  - NfsdForcedOuterClothing
   - NfsdShoesCream
   - NfsdFace
   - NfsdGlasses
@@ -460,7 +442,6 @@
   - NfsdGlovesCream
   - NfsdBackpackBrown
   - SeniorOfficerOuterClothing
-  - NfsdForcedOuterClothing
   - NfsdShoesBrown
   - NfsdFace
   - NfsdGlasses
@@ -486,7 +467,6 @@
   - NfsdGlovesCream
   - NfsdBackpackBrown
   - SheriffOuterClothing
-  - NfsdForcedOuterClothing
   - NfsdShoesBrown
   - SheriffFace
   - NfsdGlasses
@@ -512,7 +492,6 @@
   - NFPirateJumpsuit
 #  - NFPirateGloves
   - ContractorBackpack
-  - NFPirateForcedOuterClothing
   - NFPirateShoes
   - NFPirateFace
   - NFPirateEars
@@ -534,7 +513,6 @@
 #  - NFPirateGloves
   - ContractorBackpack
   - NFPirateFirstMateOuterClothing
-  - NFPirateForcedOuterClothing
   - NFPirateShoes
   - NFPirateFace
   - NFPirateEars
@@ -556,7 +534,6 @@
 #  - NFPirateGloves
   - ContractorBackpack
   - NFPirateCaptainOuterClothing
-  - NFPirateForcedOuterClothing
   - NFPirateShoes
   - NFPirateFace
   - NFPirateCaptainEars
@@ -579,7 +556,6 @@
   - PrisonerJumpsuit
 #  - PrisonerGloves
 #  - PrisonerBackpack
-  - PrisonerForcedOuterClothing
   - PrisonerGlasses
   - PrisonerHandItems
   - PrisonerShoes
