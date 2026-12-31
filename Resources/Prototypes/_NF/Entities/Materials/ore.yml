@@ -6,7 +6,6 @@
   description: Various bits of previously used machinery, now all non-functional. Needs to be processed to use.
   suffix: Full
   components:
-  - type: GoblinPreciousTrash # Frontier
   - type: Stack
     stackType: ScrapOreTech
   - type: Sprite
@@ -25,7 +24,6 @@
   description: Smashed together pieces of spacecraft, all reduced to junk. Needs to be processed to use.
   suffix: Full
   components:
-  - type: GoblinPreciousTrash
   - type: Stack
     stackType: ScrapOre
   - type: Sprite

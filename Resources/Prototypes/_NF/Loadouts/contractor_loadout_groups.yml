@@ -327,8 +327,6 @@
   minLimit: 0
   loadouts:
   - ContractorClothingOuterHardsuitVoidParamed
-  - ContractorClothingOuterCoatRobesGoblin # Goblin specific item
-  - ContractorClothingOuterEVASuitGoblin # Goblin specific item
   - ContractorClothingOuterHoodieGrey
   - ContractorClothingOuterVestHazard
   - ContractorClothingOuterApron
@@ -453,7 +451,6 @@
   - ContractorClothingBeltChaplainSashFilled
   - ContractorTrashBagBlue
   - ContractorTrashBag
-  - ContractorTrashBagBlueFilledTrash
   - ContractorBooksBag
   - ContractorChemBag
   - ContractorOreBag
@@ -955,12 +952,9 @@
   - ContractorNFBoxSurvivalNitrogen
   - ContractorNFBoxSurvivalExtended
   - ContractorNFBoxSurvivalExtendedNitrogen
-  - ContractorNFBoxSurvivalSheleg
-  - ContractorNFBoxSurvivalExtendedSheleg
   fallbacks:
   - ContractorNFBoxSurvival
   - ContractorNFBoxSurvivalNitrogen
-  - ContractorNFBoxSurvivalSheleg
 
 - type: loadoutGroup
   id: ContractorEncryptionKey

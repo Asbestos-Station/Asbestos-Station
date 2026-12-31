@@ -318,19 +318,6 @@
     - id: DoubleEmergencyTankO2N2EqualFilled
 
 # Other EVA Suits
-- type: entity
-  abstract: true
-  id: StorageFillEVASuitGoblin
-  description: Contains a traditional goblin EVA suit and standard EVA kit.
-  components:
-  - type: StorageFill
-    contents:
-    - id: ClothingOuterEVASuitGoblin
-    - id: JetpackMiniFilled
-    - id: Lantern
-    - id: ClothingShoesBootsMag
-    - id: DoubleEmergencyTankO2N2EqualFilled
-
 # Emergency
 - type: entity
   abstract: true

@@ -64,12 +64,6 @@
 
 # region Softsuits
 - type: entity
-  parent: [ LockerWallEVAColorGeneric, StorageFillEVASuitGoblin ]
-  id: LockerWallEVAColorGoblinFilled
-  name: goblin EVA locker
-  suffix: Filled
-
-- type: entity
   parent: [ LockerWallEVAColorContractor, StorageFillEVASuitContractor ]
   id: LockerWallEVAColorContractorFilled
   suffix: Filled

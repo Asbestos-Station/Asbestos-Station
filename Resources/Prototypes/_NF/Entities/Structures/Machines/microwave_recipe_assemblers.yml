@@ -254,8 +254,7 @@
     idlePowerDraw: 5
     workingPowerDraw: 500
   - type: GuideHelp
-    guides:
-    - MedicalRecipes
+    guides: [] # Asbestos - the medical recipes guide was removed
   - type: Machine
     board: MedicalAssemblerMachineCircuitboard
   - type: ActivatableUI

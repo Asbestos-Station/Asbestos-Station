@@ -1,21 +1,6 @@
 # Frontier reagents without their (incompatible) effects.
 
 - type: reagent
-  parent: Blood
-  id: GoblinBlood
-  name: reagent-name-goblin-blood
-  group: Biological
-  desc: reagent-desc-goblin-blood
-  flavor: bitter
-  color: "#364500"
-  recognizable: true
-  physicalDesc: reagent-physical-desc-pungent
-  footstepSound:
-    collection: FootstepBlood
-    params:
-      volume: 6
-
-- type: reagent
   id: Primatine
   name: reagent-name-primatine
   desc: reagent-desc-primatine

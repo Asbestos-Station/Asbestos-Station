@@ -1,12 +1,5 @@
 #SOFTSUITS
 - type: entity
-  parent: [ SuitStorageBase, StorageFillEVASuitGoblin ]
-  id: SuitStorageEVAGoblin
-  suffix: EVA, Goblin
-  components:
-  - type: AccessReader
-
-- type: entity
   parent: [ SuitStorageBase, StorageFillEVASuitContractor ]
   id: SuitStorageEVAContractor
   suffix: EVA, Contractor

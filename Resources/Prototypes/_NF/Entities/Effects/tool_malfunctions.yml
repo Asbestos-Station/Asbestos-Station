@@ -1,0 +1,112 @@
+- type: entity
+  id: NFBaseToolMalfunction
+  abstract: true
+  components:
+  - type: TriggerOnSpawn
+  - type: TimedDespawn
+    lifetime: 5
+
+- type: entity
+  id: NFToolMalfunctionEmp
+  parent: NFBaseToolMalfunction
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: EmpOnTrigger
+    range: 4
+    energyConsumption: 5000
+
+- type: entity
+  id: NFToolMalfunctionFlash
+  parent: NFBaseToolMalfunction
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: FlashOnTrigger
+    range: 4
+  - type: SpawnOnTrigger
+    proto: GrenadeFlashEffect
+
+- type: entity
+  id: NFToolMalfunctionSmoke
+  parent: NFBaseToolMalfunction
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SmokeOnTrigger
+    duration: 3
+    spreadAmount: 1
+  - type: EmitSoundOnTrigger
+    sound: /Audio/Effects/smoke.ogg
+  - type: TimerTriggerVisuals
+    primingSound:
+      path: /Audio/Effects/Smoke-grenade.ogg
+
+- type: entity
+  id: NFToolMalfunctionFireBomb
+  parent: NFBaseToolMalfunction
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: FireBomb
+    totalIntensity: 5
+    intensitySlope: 2.5
+    maxIntensity: 1
+    canCreateVacuum: false
+
+- type: entity
+  id: NFToolMalfunctionExplosion
+  parent: NFBaseToolMalfunction
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: Default
+    totalIntensity: 5
+    intensitySlope: 2.5
+    maxIntensity: 1
+    canCreateVacuum: false
+
+- type: entity
+  id: NFToolMalfunctionCryo
+  parent: NFBaseToolMalfunction
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: Cryo
+    totalIntensity: 5
+    intensitySlope: 2.5
+    maxIntensity: 1
+    canCreateVacuum: false
+
+- type: entityTable
+  id: NFTableToolMalfunction
+  table: !type:GroupSelector
+    children:
+    - id: NFToolMalfunctionEmp
+      weight: 30
+    - id: NFToolMalfunctionFlash
+      weight: 20
+    - id: NFToolMalfunctionSmoke
+      weight: 35
+    - id: NFToolMalfunctionFireBomb
+      weight: 5
+    - id: NFToolMalfunctionExplosion
+      weight: 5
+    - id: NFToolMalfunctionCryo
+      weight: 5
+
+- type: entity
+  id: NFSpawnToolMalfunction
+  parent: MarkerBasePlaceFree
+  name: tool malfunction
+  components:
+  - type: Sprite
+    layers:
+      - sprite: _NF/Markers/general.rsi
+        state: questionmark
+        color: red
+  - type: EntityTableSpawner
+    offset: 0.0
+    table: !type:NestedSelector
+      tableId: NFTableToolMalfunction
+      prob: 1.00

@@ -37,9 +37,6 @@
   id: Chicken
 
 - type: npcFaction
-  id: Goblin
-
-- type: npcFaction
   id: NFSyndicate
   friendly:
   - Syndicate
@@ -59,7 +56,6 @@
   - Xenoborg
   ## Frontier Factions
   - Monkey
-  - Goblin
   #- NFSyndicate
   - WizFedFaction
   - BloodCultNF
@@ -92,7 +88,6 @@
   - Xenoborg
   ## Frontier Factions
   - Monkey
-  - Goblin
   - NFSyndicate
   #- WizFedFaction
   - BloodCultNF
@@ -125,7 +120,6 @@
   - Xenoborg
   ## Frontier Factions
   - Monkey
-  - Goblin
   - NFSyndicate
   - WizFedFaction
   #- BloodCultNF
@@ -158,7 +152,6 @@
   - Xenoborg
   ## Frontier Factions
   #- Monkey
-  #- Goblin
   - NFSyndicate
   - WizFedFaction
   - BloodCultNF
@@ -191,7 +184,6 @@
   - Xenoborg
   ## Frontier Factions
   - Monkey
-  #- Goblin
   - NFSyndicate
   #- WizFedFaction # Magic
   - BloodCultNF
@@ -224,7 +216,6 @@
   - Xenoborg
   ## Frontier Factions
   - Monkey
-  - Goblin
   - NFSyndicate
   - WizFedFaction
   - BloodCultNF
@@ -257,7 +248,6 @@
   - Xenoborg
   ## Frontier Factions
   - Monkey
-  - Goblin
   - NFSyndicate
   - WizFedFaction
   - BloodCultNF
@@ -290,7 +280,6 @@
   - Xenoborg
   ## Frontier Factions
   - Monkey
-  - Goblin
   - NFSyndicate
   - WizFedFaction
   - BloodCultNF
@@ -323,7 +312,6 @@
   - Xenoborg
   ## Frontier Factions
   - Monkey
-  - Goblin
   - NFSyndicate
   - WizFedFaction
   - BloodCultNF
@@ -356,7 +344,6 @@
   - Xenoborg
   ## Frontier Factions
   - Monkey
-  - Goblin
   - NFSyndicate
   - WizFedFaction
   - BloodCultNF
@@ -389,7 +376,6 @@
   - Xenoborg
   ## Frontier Factions
   - Monkey
-  - Goblin
   - NFSyndicate
   - WizFedFaction
   - BloodCultNF
@@ -422,7 +408,6 @@
   - Xenoborg
   ## Frontier Factions
   - Monkey
-  - Goblin
   - NFSyndicate
   - WizFedFaction
   - BloodCultNF
@@ -464,7 +449,6 @@
   - Dwarf
   - Harpy
   - Monkey
-  - Goblin
   - NFSyndicate
   - WizFedFaction
   - BloodCultNF
