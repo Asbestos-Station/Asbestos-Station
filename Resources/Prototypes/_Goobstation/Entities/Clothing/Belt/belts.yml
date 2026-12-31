@@ -40,6 +40,8 @@
         - SurgeryTool # Shitmed Change
         - Defibrillator # Goobstation
         - GunApplySolution # Goobstation - Syndicate dart gun
+  - type: Sterile # Asbestos - This is to prevent ragebait, if the CMO touches a unsterile webbing with sterile gloves, his gloves become unsterile and by that he ruins his tools.
+    permanent: true
   - type: ExplosionResistance
     damageCoefficient: 0.25
 

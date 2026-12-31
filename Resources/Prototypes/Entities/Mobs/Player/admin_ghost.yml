@@ -124,6 +124,9 @@
       - EldritchInfluence
       - EldritchInfluenceSpent
       - Admin
+  - type: Targeting # Asbestos
+  - type: Sterile # Asbestos
+    permanent: true
   - type: OwnInteractionVerbs
     allowedVerbs: []
   - type: ExplosionResistance
