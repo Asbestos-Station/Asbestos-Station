@@ -20,6 +20,7 @@ using Content.Shared.Maps;
 using Content.Shared.NodeContainer;
 using Content.Shared.RCD;
 using Content.Shared.RCD.Components;
+using Content.Shared.Tag;
 using Content.Shared.Tools.Components;
 using Content.Shared.Tools.Systems;
 using Robust.Client.GameObjects;
@@ -36,8 +37,11 @@ namespace Content.IntegrationTests.Tests._Asbestos.Construction;
 [TestFixture]
 public sealed class ConstructionFixesTest
 {
+    private static readonly ProtoId<TagPrototype> Unstackable = "Unstackable";
+
     /// <summary>
-    /// everything the RPD builds ends up anchored on the chosen pipe layer, next to what is already there
+    /// everything the RPD builds ends up anchored on the chosen pipe layer. pipes fit on every layer of a tile, devices
+    /// like vents and filters only once
     /// </summary>
     [Test]
     public async Task RpdBuildsOnLayers()
@@ -49,6 +53,7 @@ public sealed class ConstructionFixesTest
         var protos = server.ProtoMan;
         var interaction = ent.System<SharedInteractionSystem>();
         var hands = ent.System<SharedHandsSystem>();
+        var tags = ent.System<TagSystem>();
         var maps = ent.System<SharedMapSystem>();
 
         await server.WaitAssertion(() =>
@@ -59,6 +64,23 @@ public sealed class ConstructionFixesTest
 
             using (Assert.EnterMultipleScope())
             {
+                // a device still goes on top of a pipe
+                foreach (var mode in new ProtoId<RCDPrototype>[] { "PipeStraight", "VentGas" })
+                {
+                    var rpd = ent.SpawnAtPosition("RPD", map.GridCoords);
+                    Assert.That(hands.TryPickupAnyHand(user, rpd));
+                    var rcd = ent.GetComponent<RCDComponent>(rpd);
+                    rcd.ProtoId = mode;
+                    rcd.ConstructionLayer = mode == "VentGas" ? AtmosPipeLayer.Secondary : AtmosPipeLayer.Primary;
+                    interaction.InteractDoAfter(user, rpd, null, map.GridCoords, true);
+                    ent.DeleteEntity(rpd);
+                }
+
+                var both = maps.GetAnchoredEntities(map.Grid.Owner, map.Grid.Comp, map.Tile.GridIndices)
+                    .Where(x => ent.HasComponent<NodeContainerComponent>(x)).ToList();
+                Assert.That(both, Has.Count.EqualTo(2));
+                both.ForEach(x => ent.DeleteEntity(x));
+
                 foreach (var mode in modes!.AvailablePrototypes)
                 {
                     var rcdProto = protos.Index(mode);
@@ -101,6 +123,26 @@ public sealed class ConstructionFixesTest
                             {
                                 Assert.That(node.CurrentPipeLayer, Is.EqualTo(layer), $"node of {mode} on {layer}");
                             }
+                        }
+
+                        // devices take the tile for themselves: no other one next to it on any layer, pipes are fine
+                        if (tags.HasTag(here[0], Unstackable))
+                        {
+                            foreach (var other in Enum.GetValues<AtmosPipeLayer>())
+                            {
+                                rcd.ConstructionLayer = other;
+                                foreach (var device in new ProtoId<RCDPrototype>[] { mode, "VentScrubber" })
+                                {
+                                    rcd.ProtoId = device;
+                                    interaction.InteractDoAfter(user, rpd, null, map.GridCoords, true);
+                                }
+                            }
+
+                            var devices = maps.GetAnchoredEntities(map.Grid.Owner, map.Grid.Comp, map.Tile.GridIndices)
+                                .Count(x => tags.HasTag(x, Unstackable));
+                            Assert.That(devices, Is.EqualTo(1), $"devices next to {mode} on {layer}");
+                            ent.DeleteEntity(here[0]);
+                            built.Clear();
                         }
 
                         ent.DeleteEntity(rpd);

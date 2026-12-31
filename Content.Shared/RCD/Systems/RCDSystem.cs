@@ -3,6 +3,7 @@
 using Content.Shared.Administration.Logs;
 using Content.Shared.Charges.Systems;
 using Content.Shared.Construction;
+using Content.Shared.Construction.EntitySystems; // Asbestos
 using Content.Shared.Database;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
@@ -57,6 +58,7 @@ public sealed class RCDSystem : EntitySystem
     [Dependency] private readonly AccessReaderSystem _accessReader = default!; // Goobstation - RCD respects door access
 
     [Dependency] private readonly SharedAtmosPipeLayersSystem _pipeLayers = default!; // Asbestos
+    [Dependency] private readonly AnchorableSystem _anchorable = default!; // Asbestos
 
     private readonly int _instantConstructionDelay = 0;
     private readonly EntProtoId _instantConstructionFx = "EffectRCDConstruct0";
@@ -502,6 +504,21 @@ public sealed class RCDSystem : EntitySystem
         }
 
         // Entity specific rules
+
+        // Asbestos start - vents, filters, pumps and the like only fit once per tile, whatever layer they are on.
+        // same rule as for building and wrenching them by hand
+        if (prototype.Prototype != null
+            && _protoManager.TryIndex<EntityPrototype>(prototype.Prototype, out var entProto)
+            && entProto.TryComp<TagComponent>(out var tags, EntityManager.ComponentFactory)
+            && _tags.HasTag(tags, _anchorable.Unstackable)
+            && _anchorable.AnyUnstackablesAnchoredAt(_mapSystem.GridTileToLocal(gridUid, mapGrid, position)))
+        {
+            if (popMsgs)
+                _popup.PopupClient(Loc.GetString("construction-step-condition-no-unstackable-in-tile"), uid, user);
+
+            return false;
+        }
+        // Asbestos end
 
         // Check rule: The tile is unoccupied
         var isWindow = prototype.ConstructionRules.Contains(RcdConstructionRule.IsWindow);
