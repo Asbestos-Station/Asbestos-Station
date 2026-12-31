@@ -729,6 +729,8 @@
   description: An improvised power cell. How long will you be able to resist the temptation to drink the electrolyte?
   suffix: Goblin Made, Full
   components:
+  - type: StaticPrice # Asbestos: batteries sell for less since Goob's christmas update, keep it above its materials
+    price: 15
   - type: Sprite
     sprite: _NF/Objects/Tools/goblin_tools/power_cell.rsi
     layers:

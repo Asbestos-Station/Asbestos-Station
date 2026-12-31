@@ -82,7 +82,6 @@ stack-nf-credit = {$amount ->
     [1] speso
     *[other] spesos
 }
-}
 stack-frontier-uplink-coin = frontier uplink {$amount ->
     [1] coin
     *[other] coins

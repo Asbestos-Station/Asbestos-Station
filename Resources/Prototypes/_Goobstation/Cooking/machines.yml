@@ -221,7 +221,10 @@
   name: deep fryer
   description: A vat of bubbling oil. Anything that goes in comes out crispy.
   components:
+  - type: Transform # Asbestos: Frontier's ships, and the ones players saved, have rotated fryers
+    noRot: false
   - type: Sprite
+    noRot: true # Asbestos
     sprite: _Goobstation/Structures/Machines/Kitchen/deep_fryer.rsi
     snapCardinals: true
     layers:

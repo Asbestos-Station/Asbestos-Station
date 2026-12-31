@@ -343,6 +343,9 @@
   - type: LitOnPowered
   - type: ApcPowerReceiver
     powerLoad: 200
+  - type: PowerState # Asbestos: keep in step with powerLoad
+    idlePowerDraw: 200
+    workingPowerDraw: 200
   - type: DatasetVocalizer
     dataset: CuddlyCritterAds
   - type: PointLight
