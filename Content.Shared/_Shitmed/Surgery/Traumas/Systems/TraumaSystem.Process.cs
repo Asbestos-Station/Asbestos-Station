@@ -642,6 +642,10 @@ public partial class TraumaSystem
             }
         }
 
+        // Asbestos - the pain of a fracture ends with the fracture
+        if (trauma.Comp.TraumaType == BoneDamage && trauma.Comp.HoldingWoundable is { } part)
+            RemoveBonePain(part);
+
         if (_net.IsServer)
             QueueDel(trauma);
     }
@@ -775,17 +779,8 @@ public partial class TraumaSystem
         if (args.TraumaType == BoneDamage)
         {
             if (ApplyBoneTrauma(targetChosen, target, inflicter, severity)
-                && bodyPart.Body is { } bodyBone
-                && _consciousness.TryGetNerveSystem(bodyBone, out var nerveBone))
-            {
-                _pain.TryAddPainModifier(
-                    nerveBone.Value.Owner,
-                    target.Owner,
-                    "BoneDamage",
-                    severity / 1.4f,
-                    PainDamageTypes.TraumaticPain,
-                    nerveBone.Value.Comp);
-            }
+                && TryComp<BoneComponent>(targetChosen, out var boneComp))
+                UpdateBonePain(target, boneComp.BoneIntegrity, boneComp.IntegrityCap); // Asbestos - pain follows the bone
 
             args.Handled = true;
         }

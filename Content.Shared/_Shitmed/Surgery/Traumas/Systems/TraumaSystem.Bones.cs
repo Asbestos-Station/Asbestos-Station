@@ -81,6 +81,8 @@ public partial class TraumaSystem
                     RemoveTrauma(trauma);
         }
 
+        UpdateBonePain(bone.Comp.BoneWoundable.Value, args.NewIntegrity, bone.Comp.IntegrityCap); // Asbestos
+
         switch (bodyComp.PartType)
         {
             case BodyPartType.Leg:

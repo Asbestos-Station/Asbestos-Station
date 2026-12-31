@@ -36,6 +36,8 @@
       - !type:SuppressPain
         amount: 50
         time: 30
+        extend: 2.7 # Asbestos - a bigger dose lasts longer
+        strong: true # Asbestos - also helps against fractures
       - !type:HealthChange
         conditions:
         - !type:MetabolizerTypeCondition
