@@ -33,7 +33,6 @@ public sealed partial class EmotesUIController : UIController, IOnStateChanged<G
             [EmoteCategory.General] = ("emote-menu-category-general", GeneralCategoryIcon), // Goob
             [EmoteCategory.Hands] = ("emote-menu-category-hands", HandsCategoryIcon), // Goob
             [EmoteCategory.Vocal] = ("emote-menu-category-vocal", VocalCategoryIcon), // Goob
-
             [EmoteCategory.Farts] = ("emote-menu-category-farts",
                 new SpriteSpecifier.Texture(new ResPath("/Textures/_Goobstation/Interface/Emotes/fart.png"))), // Goobstation (obviously)
             [EmoteCategory.Face] = ("emote-menu-category-face", FaceCategoryIcon), // Goob
@@ -147,7 +146,7 @@ public sealed partial class EmotesUIController : UIController, IOnStateChanged<G
         Dictionary<EmoteCategory, List<RadialMenuOptionBase>> emotesByCategory = new();
         foreach (var emote in emotePrototypes)
         {
-            if(emote.Category == EmoteCategory.Invalid)
+            if (emote.Category is EmoteCategory.Invalid or EmoteCategory.Farts) // Asbestos - no farts in the wheel
                 continue;
 
             // only valid emotes that have ways to be triggered by chat and player have access / no restriction on
