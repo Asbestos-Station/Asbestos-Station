@@ -29,6 +29,7 @@ using Content.Shared.Hands.Components;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Atmos.Components; // Goob - Check for pipe layer
+using Content.Shared.Atmos.EntitySystems; // Asbestos
 using Content.Shared.Doors.Systems;
 using Content.Shared.Doors.Components; // Goob - Check for Door Bolt
 
@@ -55,6 +56,8 @@ public sealed class RCDSystem : EntitySystem
     [Dependency] private readonly TagSystem _tags = default!;
     [Dependency] private readonly AccessReaderSystem _accessReader = default!; // Goobstation - RCD respects door access
 
+    [Dependency] private readonly SharedAtmosPipeLayersSystem _pipeLayers = default!; // Asbestos
+
     private readonly int _instantConstructionDelay = 0;
     private readonly EntProtoId _instantConstructionFx = "EffectRCDConstruct0";
     private readonly ProtoId<RCDPrototype> _deconstructTileProto = "DeconstructTile";
@@ -76,6 +79,7 @@ public sealed class RCDSystem : EntitySystem
         SubscribeLocalEvent<RCDComponent, RCDSystemMessage>(OnRCDSystemMessage);
         SubscribeNetworkEvent<RCDConstructionGhostRotationEvent>(OnRCDconstructionGhostRotationEvent);
         SubscribeNetworkEvent<RCDConstructionGhostFlipEvent>(OnRCDConstructionGhostFlipEvent);
+        SubscribeNetworkEvent<RCDConstructionGhostLayerEvent>(OnRCDConstructionGhostLayerEvent); // Asbestos
 
     }
 
@@ -159,7 +163,7 @@ public sealed class RCDSystem : EntitySystem
         var tile = _mapSystem.GetTileRef(gridUid.Value, mapGrid, location);
         var position = _mapSystem.TileIndicesFor(gridUid.Value, mapGrid, location);
 
-        if (!IsRCDOperationStillValid(uid, component, gridUid.Value, mapGrid, tile, position, component.ConstructionDirection, args.Target, args.User))
+        if (!IsRCDOperationStillValid(uid, component, gridUid.Value, mapGrid, tile, position, component.ConstructionDirection, component.ConstructionLayer, args.Target, args.User)) // Asbestos - layer
             return;
 
         if (!_net.IsServer)
@@ -222,7 +226,7 @@ public sealed class RCDSystem : EntitySystem
 
         // Try to start the do after
         var effect = Spawn(effectPrototype, _mapSystem.ToCenterCoordinates(tile, mapGrid));
-        var ev = new RCDDoAfterEvent(GetNetCoordinates(location), component.ConstructionDirection, component.ProtoId, cost, GetNetEntity(effect));
+        var ev = new RCDDoAfterEvent(GetNetCoordinates(location), component.ConstructionDirection, component.ConstructionLayer, component.ProtoId, cost, GetNetEntity(effect)); // Asbestos - layer
 
         var doAfterArgs = new DoAfterArgs(EntityManager, user, delay, ev, uid, target: args.Target, used: uid)
         {
@@ -268,7 +272,7 @@ public sealed class RCDSystem : EntitySystem
         var tile = _mapSystem.GetTileRef(gridUid.Value, mapGrid, location);
         var position = _mapSystem.TileIndicesFor(gridUid.Value, mapGrid, location);
 
-        if (!IsRCDOperationStillValid(uid, component, gridUid.Value, mapGrid, tile, position, args.Event.Direction, args.Event.Target, args.Event.User))
+        if (!IsRCDOperationStillValid(uid, component, gridUid.Value, mapGrid, tile, position, args.Event.Direction, args.Event.Layer, args.Event.Target, args.Event.User)) // Asbestos - layer
             args.Cancel();
     }
 
@@ -298,11 +302,11 @@ public sealed class RCDSystem : EntitySystem
         var position = _mapSystem.TileIndicesFor(gridUid.Value, mapGrid, location);
 
         // Ensure the RCD operation is still valid
-        if (!IsRCDOperationStillValid(uid, component, gridUid.Value, mapGrid, tile, position, args.Direction, args.Target, args.User))
+        if (!IsRCDOperationStillValid(uid, component, gridUid.Value, mapGrid, tile, position, args.Direction, args.Layer, args.Target, args.User)) // Asbestos - layer
             return;
 
         // Finalize the operation (this should handle prediction properly)
-        FinalizeRCDOperation(uid, component, gridUid.Value, mapGrid, tile, position, args.Direction, args.Target, args.User);
+        FinalizeRCDOperation(uid, component, gridUid.Value, mapGrid, tile, position, args.Direction, args.Layer, args.Target, args.User); // Asbestos - layer
 
         // Play audio and consume charges
         _audio.PlayPredicted(component.SuccessSound, uid, args.User);
@@ -354,6 +358,20 @@ public sealed class RCDSystem : EntitySystem
         Dirty(uid, rcd);
     }
 
+    // Asbestos
+    private void OnRCDConstructionGhostLayerEvent(RCDConstructionGhostLayerEvent ev, EntitySessionEventArgs session)
+    {
+        var uid = GetEntity(ev.NetEntity);
+
+        if (session.SenderSession.AttachedEntity is not { } player
+            || _hands.GetActiveItem(player) != uid
+            || !TryComp<RCDComponent>(uid, out var rcd)
+            || !Enum.IsDefined(ev.Layer))
+            return;
+
+        rcd.ConstructionLayer = ev.Layer;
+        Dirty(uid, rcd);
+    }
 
     #endregion
 
@@ -361,10 +379,10 @@ public sealed class RCDSystem : EntitySystem
 
     public bool IsRCDOperationStillValid(EntityUid uid, RCDComponent component, EntityUid gridUid, MapGridComponent mapGrid, TileRef tile, Vector2i position, EntityUid? target, EntityUid user, bool popMsgs = true)
     {
-        return IsRCDOperationStillValid(uid, component, gridUid, mapGrid, tile, position, component.ConstructionDirection, target, user, popMsgs);
+        return IsRCDOperationStillValid(uid, component, gridUid, mapGrid, tile, position, component.ConstructionDirection, component.ConstructionLayer, target, user, popMsgs); // Asbestos - layer
     }
 
-    public bool IsRCDOperationStillValid(EntityUid uid, RCDComponent component, EntityUid gridUid, MapGridComponent mapGrid, TileRef tile, Vector2i position, Direction direction, EntityUid? target, EntityUid user, bool popMsgs = true)
+    public bool IsRCDOperationStillValid(EntityUid uid, RCDComponent component, EntityUid gridUid, MapGridComponent mapGrid, TileRef tile, Vector2i position, Direction direction, AtmosPipeLayer layer, EntityUid? target, EntityUid user, bool popMsgs = true) // Asbestos - layer
     {
         var prototype = _protoManager.Index(component.ProtoId);
 
@@ -401,7 +419,7 @@ public sealed class RCDSystem : EntitySystem
         {
             case RcdMode.ConstructTile:
             case RcdMode.ConstructObject:
-                return IsConstructionLocationValid(uid, component, gridUid, mapGrid, tile, position, direction, user, popMsgs);
+                return IsConstructionLocationValid(uid, component, gridUid, mapGrid, tile, position, direction, layer, user, popMsgs); // Asbestos - layer
             case RcdMode.Deconstruct:
                 return IsDeconstructionStillValid(uid, component, tile, target, user, popMsgs);
         }
@@ -409,7 +427,7 @@ public sealed class RCDSystem : EntitySystem
         return false;
     }
 
-    private bool IsConstructionLocationValid(EntityUid uid, RCDComponent component, EntityUid gridUid, MapGridComponent mapGrid, TileRef tile, Vector2i position, Direction direction, EntityUid user, bool popMsgs = true)
+    private bool IsConstructionLocationValid(EntityUid uid, RCDComponent component, EntityUid gridUid, MapGridComponent mapGrid, TileRef tile, Vector2i position, Direction direction, AtmosPipeLayer layer, EntityUid user, bool popMsgs = true) // Asbestos - layer
     {
         var prototype = _protoManager.Index(component.ProtoId);
         if (prototype.Mode == RcdMode.ConstructObject && prototype.Prototype != null) // Goobstation
@@ -497,7 +515,7 @@ public sealed class RCDSystem : EntitySystem
         {
             // If the entity is the exact same prototype as what we are trying to build, then block it.
             // This is to prevent spamming objects on the same tile (e.g. lights)
-            if (prototype.Prototype != null && MetaData(ent).EntityPrototype?.ID == prototype.Prototype)
+            if (prototype.Prototype != null && IsSamePrototype(ent, prototype.Prototype)) // Asbestos - pipes built by hand have their own prototype per layer
             {
                 var isIdentical = Transform(ent).Anchored; // Goob - unwrenched copies don't block
 
@@ -511,7 +529,7 @@ public sealed class RCDSystem : EntitySystem
                 if (HasComp<AtmosPipeLayersComponent>(ent))     //Goob - check for pipe layers
                 {
                     var entPipeLayer = Comp<AtmosPipeLayersComponent>(ent).CurrentPipeLayer;
-                    if (entPipeLayer != AtmosPipeLayer.Primary)
+                    if (entPipeLayer != GetSupportedLayer(ent, layer)) // Asbestos - compare with the chosen layer
                         isIdentical = false;
                 }
 
@@ -658,7 +676,7 @@ public sealed class RCDSystem : EntitySystem
 
     #region Entity construction/deconstruction
 
-    private void FinalizeRCDOperation(EntityUid uid, RCDComponent component, EntityUid gridUid, MapGridComponent mapGrid, TileRef tile, Vector2i position, Direction direction, EntityUid? target, EntityUid user)
+    private void FinalizeRCDOperation(EntityUid uid, RCDComponent component, EntityUid gridUid, MapGridComponent mapGrid, TileRef tile, Vector2i position, Direction direction, AtmosPipeLayer layer, EntityUid? target, EntityUid user) // Asbestos - layer
     {
         if (!_net.IsServer)
             return;
@@ -692,7 +710,12 @@ public sealed class RCDSystem : EntitySystem
                     _ => Angle.Zero
                 };
 
-                var ent = SpawnAttachedTo(proto, _mapSystem.GridTileToLocal(gridUid, mapGrid, position), rotation: rotation);
+                // Asbestos start - the layer has to be set before the pipe gets anchored, or it collides with the pipes in the middle
+                var ent = EntityManager.CreateEntityUninitialized(proto, _mapSystem.GridTileToLocal(gridUid, mapGrid, position), rotation: rotation);
+                if (layer != AtmosPipeLayer.Primary && TryComp<AtmosPipeLayersComponent>(ent, out var pipeLayers))
+                    _pipeLayers.SetPipeLayer((ent, pipeLayers), layer);
+                EntityManager.InitializeAndStartEntity(ent);
+                // Asbestos end
 
                 _adminLogger.Add(LogType.RCD, LogImpact.High, $"{ToPrettyString(user):user} used RCD to spawn {ToPrettyString(ent)} at {position} on grid {gridUid}");
                 break;
@@ -720,6 +743,35 @@ public sealed class RCDSystem : EntitySystem
 
     #region Utility functions
 
+    // Asbestos start
+    /// <summary>
+    /// true if the entity is what the RCD would build, or the variant of it for another pipe layer
+    /// </summary>
+    private bool IsSamePrototype(EntityUid uid, string prototype)
+    {
+        if (MetaData(uid).EntityPrototype?.ID is not { } id)
+            return false;
+
+        return id == prototype
+            || TryComp<AtmosPipeLayersComponent>(uid, out var layers)
+            && _pipeLayers.TryGetAlternativePrototype(layers, AtmosPipeLayer.Primary, out var primary)
+            && primary == prototype;
+    }
+
+    private AtmosPipeLayer GetSupportedLayer(EntityUid uid, AtmosPipeLayer layer)
+    {
+        return TryComp<AtmosPipeLayersComponent>(uid, out var layers) && SupportsLayers(layers) ? layer : AtmosPipeLayer.Primary;
+    }
+
+    /// <summary>
+    /// whether something can be built on different pipe layers at all
+    /// </summary>
+    public static bool SupportsLayers(AtmosPipeLayersComponent layers)
+    {
+        return layers.NumberOfPipeLayers > 1 && !layers.PipeLayersLocked;
+    }
+    // Asbestos end
+
     private bool DoesCustomBoundsIntersectWithFixture(PolygonShape boundingPolygon, Transform boundingTransform, EntityUid fixtureOwner, Fixture fixture)
     {
         var entXformComp = Transform(fixtureOwner);
@@ -741,6 +793,9 @@ public sealed partial class RCDDoAfterEvent : DoAfterEvent
     public Direction Direction { get; private set; }
 
     [DataField]
+    public AtmosPipeLayer Layer { get; private set; } // Asbestos
+
+    [DataField]
     public ProtoId<RCDPrototype> StartingProtoId { get; private set; }
 
     [DataField]
@@ -751,10 +806,11 @@ public sealed partial class RCDDoAfterEvent : DoAfterEvent
 
     private RCDDoAfterEvent() { }
 
-    public RCDDoAfterEvent(NetCoordinates location, Direction direction, ProtoId<RCDPrototype> startingProtoId, int cost, NetEntity? effect = null)
+    public RCDDoAfterEvent(NetCoordinates location, Direction direction, AtmosPipeLayer layer, ProtoId<RCDPrototype> startingProtoId, int cost, NetEntity? effect = null)
     {
         Location = location;
         Direction = direction;
+        Layer = layer; // Asbestos
         StartingProtoId = startingProtoId;
         Cost = cost;
         Effect = effect;

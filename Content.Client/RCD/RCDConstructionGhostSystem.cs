@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Hands.Systems;
+using Content.Shared.Atmos.Components; // Asbestos
+using Content.Shared.Atmos.EntitySystems; // Asbestos
 using Content.Shared.Interaction;
 using Content.Shared.RCD;
 using Content.Shared.RCD.Components;
+using Content.Shared.RCD.Systems; // Asbestos
 using Robust.Client.Placement;
 using Robust.Client.Player;
 using Robust.Shared.Enums;
@@ -23,7 +26,48 @@ public sealed class RCDConstructionGhostSystem : EntitySystem
     [Dependency] private readonly IPrototypeManager _protoManager = default!;
     [Dependency] private readonly HandsSystem _hands = default!;
 
+    [Dependency] private readonly SharedAtmosPipeLayersSystem _pipeLayers = default!; // Asbestos
+
     private Direction _placementDirection = default;
+
+    // Asbestos start
+    private AtmosPipeLayer _mouseLayer;
+    private (EntityUid Rcd, AtmosPipeLayer Layer)? _sentLayer;
+
+    private EntityUid? Preview => (_placementManager as PlacementManager)?.CurrentPlacementOverlayEntity;
+
+    /// <summary>
+    /// whether the thing that is about to be built can go on different pipe layers
+    /// </summary>
+    public bool HasLayers => Preview is { } ghost
+        && TryComp<AtmosPipeLayersComponent>(ghost, out var layers)
+        && RCDSystem.SupportsLayers(layers);
+
+    /// <summary>
+    /// the pipe layer it would be built on
+    /// </summary>
+    public AtmosPipeLayer Layer => HasLayers ? _mouseLayer : AtmosPipeLayer.Primary;
+
+    public void SetLayer(AtmosPipeLayer layer)
+    {
+        _mouseLayer = layer;
+    }
+
+    private void UpdateLayer(EntityUid rcd)
+    {
+        var layer = Layer;
+        if (Preview is { } ghost
+            && TryComp<AtmosPipeLayersComponent>(ghost, out var layers)
+            && layers.CurrentPipeLayer != layer)
+            _pipeLayers.SetPipeLayer((ghost, layers), layer);
+
+        if (_sentLayer == (rcd, layer))
+            return;
+
+        _sentLayer = (rcd, layer);
+        RaiseNetworkEvent(new RCDConstructionGhostLayerEvent(GetNetEntity(rcd), layer));
+    }
+    // Asbestos end
 
     public override void Update(float frameTime)
     {
@@ -68,7 +112,10 @@ public sealed class RCDConstructionGhostSystem : EntitySystem
 
         // If the placer has not changed, exit
         if (heldEntity == placerEntity && prototype.Prototype == placerProto)
+        {
+            UpdateLayer(heldEntity.Value); // Asbestos
             return;
+        }
 
         // Create a new placer
         var newObjInfo = new PlacementInformation

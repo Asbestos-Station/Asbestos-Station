@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Atmos.Components; // Asbestos
 using Content.Shared.RCD.Systems;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
@@ -46,6 +47,12 @@ public sealed partial class RCDComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool IsRpd { get; set; } = false;
+
+    /// <summary>
+    /// Asbestos - The pipe layer that pipes and atmos devices are built on
+    /// </summary>
+    [AutoNetworkedField, ViewVariables(VVAccess.ReadOnly)]
+    public AtmosPipeLayer ConstructionLayer = AtmosPipeLayer.Primary;
 
     /// <summary>
     /// The direction constructed entities will face upon spawning
