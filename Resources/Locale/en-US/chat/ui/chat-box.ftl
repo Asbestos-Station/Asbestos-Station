@@ -56,6 +56,9 @@ hud-chatbox-channel-CollectiveMind = Collective Mind
 hud-chatbox-channel-Visual = Actions
 hud-chatbox-channel-Damage = Damage
 hud-chatbox-channel-Unspecified = Unspecified
+# Asbestos
+hud-chatbox-channel-Subtle = Subtle
+hud-chatbox-channel-SubtleOOC = Subtle OOC
 
 hud-chatbox-highlights = Highlights:
 hud-chatbox-highlights-button = Submit
