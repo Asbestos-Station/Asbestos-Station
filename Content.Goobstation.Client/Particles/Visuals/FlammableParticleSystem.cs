@@ -3,6 +3,7 @@
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Goobstation.Shared.Particles;
+using Content.Shared.Tag; // Asbestos
 using Robust.Client.GameObjects;
 using Robust.Shared.Prototypes;
 
@@ -16,6 +17,9 @@ public sealed partial class FlammableParticleSystem : EntitySystem
     [Dependency] private ParticleSystem _particles = default!;
     [Dependency] private AppearanceSystem _appearance = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private TagSystem _tag = default!; // Asbestos
+
+    private static readonly ProtoId<TagPrototype> CandleTag = "Candle"; // Asbestos
 
     private static readonly ProtoId<ParticleEffectPrototype> FireEffect = "SfFireContinuous";
     private static readonly ProtoId<ParticleEffectPrototype> SmokeEffect = "SfFireSmoke";
@@ -41,6 +45,10 @@ public sealed partial class FlammableParticleSystem : EntitySystem
 
     private void OnAppearanceChange(Entity<FlammableComponent> ent, ref AppearanceChangeEvent args)
     {
+        // Asbestos - a burning candle has its own little flame and doesn't smoke like an oil fire
+        if (_tag.HasTag(ent, CandleTag))
+            return;
+
         if (!_appearance.TryGetData(ent, FireVisuals.OnFire, out bool onFire))
             onFire = false;
 
