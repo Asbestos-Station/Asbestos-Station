@@ -1,10 +1,4 @@
 - type: guideEntry
-  id: MedicalRecipes
-  name: guide-entry-medicalrecipes
-  text: "/ServerInfo/_NF/Guidebook/Medical/MedicalRecipes.xml"
-  filterEnabled: True
-
-- type: guideEntry
   id: ColorCodesAmmo
   name: guide-entry-weapons-color-codes-ammo
   text: "/ServerInfo/_NF/Guidebook/Weapons/ColorCodesAmmo.xml"

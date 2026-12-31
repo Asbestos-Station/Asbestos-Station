@@ -215,3 +215,5 @@
     maxItemSize: Huge
     grid:
     - 0,0,19,9
+  - type: Sterile # Asbestos - its admin
+    permanent: true

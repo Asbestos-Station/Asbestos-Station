@@ -311,6 +311,9 @@ public sealed partial class ContaminationSystem : EntitySystem
 
     public float GetSurgeryHandGerms(EntityUid mob, EntityUid patient)
     {
+        if (IsPermanentlySterile(mob)) // Asbestos
+            return 0f;
+
         if (GetGloves(mob) is { } gloves)
             return GetSurgeryGerms(gloves, patient);
 
@@ -441,6 +444,9 @@ public sealed partial class ContaminationSystem : EntitySystem
 
     public void AddHandStrain(EntityUid mob, int genotype, float load)
     {
+        if (load < StrainMin || IsPermanentlySterile(mob)) // Asbestos
+            return;
+
         if (GetGloves(mob) is { } gloves)
         {
             AddStrain(gloves, genotype, load);
@@ -511,6 +517,10 @@ public sealed partial class ContaminationSystem : EntitySystem
 
     private void HandleContact(EntityUid uid, EntityUid other)
     {
+        // Asbestos - permanently sterile things (aghosts) neither pick up nor pass on germs
+        if (IsPermanentlySterile(uid) || IsPermanentlySterile(other))
+            return;
+
         if (IsParticipant(other) && other.Id < uid.Id)
             return;
 

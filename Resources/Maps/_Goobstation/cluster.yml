@@ -4,8 +4,8 @@ meta:
   engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 12/27/2026 20:20:43
-  entityCount: 13108
+  time: 12/31/2026 14:24:11
+  entityCount: 13113
 maps:
 - 1
 grids:
@@ -8498,6 +8498,18 @@ entities:
     - type: Transform
       parent: 2
       pos: -0.5,65.5
+- proto: Autoclave
+  entities:
+  - uid: 8994
+    components:
+    - type: Transform
+      parent: 2
+      pos: 23.5,7.5
+  - uid: 12576
+    components:
+    - type: Transform
+      parent: 2
+      pos: -26.5,13.5
 - proto: BananaPhoneInstrument
   entities:
   - uid: 445
@@ -29320,6 +29332,9 @@ entities:
     - type: Transform
       parent: 2
       pos: 14.5,15.5
+    - type: AccessReader
+      accessListsOriginal:
+      - - Security
   - uid: 4327
     components:
     - type: Transform
@@ -29511,12 +29526,16 @@ entities:
       pos: -14.5,-4.5
 - proto: ComputerTicketConsole
   entities:
-  - uid: 128641
+  - uid: 10194
     components:
     - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: 9.5,12.5
       parent: 2
+      pos: 12.5,15.5
+  - uid: 13112
+    components:
+    - type: Transform
+      parent: 2
+      pos: 16.5,10.5
 - proto: ComputerWallmountBankATM
   entities:
   - uid: 13105
@@ -33926,7 +33945,7 @@ entities:
     components:
     - type: Transform
       parent: 2
-      pos: -26.342173,13.736592
+      pos: -25.246239,13.761685
   - uid: 5080
     components:
     - type: Transform
@@ -37665,6 +37684,14 @@ entities:
     - type: Transform
       parent: 2
       pos: -11.5,15.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 8651
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -15.5,-27.5
     - type: Fixtures
       fixtures: {}
   - uid: 8661
@@ -59356,13 +59383,6 @@ entities:
       count: 3
 - proto: Mirror
   entities:
-  - uid: 8651
-    components:
-    - type: Transform
-      parent: 2
-      pos: -18.5,-23.5
-    - type: Fixtures
-      fixtures: {}
   - uid: 8652
     components:
     - type: Transform
@@ -59370,11 +59390,11 @@ entities:
       pos: -17.5,-23.5
     - type: Fixtures
       fixtures: {}
-  - uid: 8653
+  - uid: 9051
     components:
     - type: Transform
       parent: 2
-      pos: -16.5,-23.5
+      pos: -18.5,-23.5
     - type: Fixtures
       fixtures: {}
 - proto: MobSlimeXenobioBabyGrey
@@ -61440,11 +61460,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -21.5,11.5
-  - uid: 8994
-    components:
-    - type: Transform
-      parent: 2
-      pos: 12.5,15.5
   - uid: 8995
     components:
     - type: Transform
@@ -61793,12 +61808,6 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 14.5,6.5
-  - uid: 9051
-    components:
-    - type: Transform
-      parent: 2
-      rot: 1.5707963267948966 rad
-      pos: 20.5,6.5
   - uid: 9052
     components:
     - type: Transform
@@ -61875,12 +61884,6 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: -10.5,19.5
-  - uid: 9065
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: -7.5,8.5
   - uid: 9066
     components:
     - type: Transform
@@ -62511,6 +62514,29 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: 51.5,21.5
+  - uid: 13108
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -9.5,7.5
+  - uid: 13109
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -16.5,5.5
+  - uid: 13110
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 20.5,5.5
+  - uid: 13111
+    components:
+    - type: Transform
+      parent: 2
+      pos: 11.5,15.5
 - proto: PoweredlightExterior
   entities:
   - uid: 13001
@@ -66729,7 +66755,7 @@ entities:
     components:
     - type: Transform
       parent: 2
-      pos: -26.381804,13.508644
+      pos: -24.993153,13.508598
 - proto: Scalpel
   entities:
   - uid: 9948
@@ -67138,6 +67164,14 @@ entities:
     - type: Transform
       parent: 2
       pos: -27.567995,-25.37563
+- proto: Shower
+  entities:
+  - uid: 10559
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -15.5,-27.5
 - proto: ShuttersNormal
   entities:
   - uid: 10003
@@ -68770,7 +68804,7 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: -12.5,-2.5
-  - uid: 10192
+  - uid: 9065
     components:
     - type: Transform
       parent: 2
@@ -68780,11 +68814,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -17.5,-24.5
-  - uid: 10194
-    components:
-    - type: Transform
-      parent: 2
-      pos: -16.5,-24.5
   - uid: 10195
     components:
     - type: Transform
@@ -68828,6 +68857,18 @@ entities:
     - type: Transform
       parent: 2
       pos: 18.5,-0.5
+  - uid: 10865
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 20.5,6.5
+  - uid: 13107
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -22.5,13.5
 - proto: SlimeGrinder
   entities:
   - uid: 2532
@@ -71762,12 +71803,6 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: 11.5,15.5
-  - uid: 10559
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: 12.5,15.5
   - uid: 10560
     components:
     - type: Transform
@@ -73571,12 +73606,6 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: -17.5,-27.5
-  - uid: 10865
-    components:
-    - type: Transform
-      parent: 2
-      rot: 3.141592653589793 rad
-      pos: -15.5,-27.5
 - proto: ToolboxArtistic
   entities:
   - uid: 10866
@@ -73751,11 +73780,16 @@ entities:
       pos: -9.354882,-30.879097
 - proto: TurnstileGenpopEnter
   entities:
-  - uid: 12576
+  - uid: 10192
     components:
     - type: Transform
       parent: 2
+      rot: 3.141592653589793 rad
       pos: 33.5,23.5
+    - type: AccessReader
+      accessListsOriginal:
+      - - GenpopEnter
+      - - Security
 - proto: TurnstileGenpopLeave
   entities:
   - uid: 11337
@@ -73763,6 +73797,10 @@ entities:
     - type: Transform
       parent: 2
       pos: 31.5,23.5
+    - type: AccessReader
+      accessListsOriginal:
+      - - GenpopLeave
+      - - Security
   - uid: 12553
     components:
     - type: Transform
@@ -83494,6 +83532,13 @@ entities:
       pos: -40.5,8.5
     - type: WarpPoint
       location: evac
+- proto: WashingMachine
+  entities:
+  - uid: 8653
+    components:
+    - type: Transform
+      parent: 2
+      pos: -16.5,-24.5
 - proto: WaterCooler
   entities:
   - uid: 4345
