@@ -122,11 +122,6 @@
   result: NFHolopadGridMachineCircuitboard
 
 - type: latheRecipe
-  id: DeepFryerMachineCircuitboard
-  parent: [ BaseSilverCircuitboardRecipe, BaseEngineeringMachineRecipeCategory ]
-  result: DeepFryerMachineCircuitboard
-
-- type: latheRecipe
   parent: [BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory]
   id: ImpCoffeeMachineCircuitboard
   result: ImpCoffeeMachineCircuitboard

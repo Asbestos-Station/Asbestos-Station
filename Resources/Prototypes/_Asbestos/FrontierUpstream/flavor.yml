@@ -21,7 +21,3 @@
   # flavorType: Complex
   # description: flavor-complex-holy
 
-- type: flavor
-  id: vanilla
-  flavorType: Complex
-  description: flavor-complex-vanilla

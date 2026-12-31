@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/27/2026 20:27:13
-  entityCount: 9563
+  entityCount: 9564
 maps:
 - 1
 grids:
@@ -22498,6 +22498,13 @@ entities:
     - type: Transform
       parent: 2
       pos: 15.5,18.5
+- proto: ComputerTicketConsole
+  entities:
+  - uid: 9564
+    components:
+    - type: Transform
+      pos: 11.5,3.5
+      parent: 2
 - proto: ComputerVirology
   entities:
   - uid: 540

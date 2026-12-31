@@ -108,43 +108,6 @@
       Burger: Avocado
 
 - type: entity
-  name: cucumber
-  parent: FoodProduceBase
-  id: FoodCucumber
-  description: Like fresh crispy water.
-  components:
-  - type: FlavorProfile
-    flavors:
-      - cucumber
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Nutriment #place holder
-          Quantity: 6
-        - ReagentId: Vitamin
-          Quantity: 4
-  - type: Sprite
-    sprite: _NF/Objects/Specific/Hydroponics/cucumber.rsi
-  - type: Item
-    heldPrefix: produce
-  - type: Produce
-    seedId: cucumber
-  - type: SliceableFood
-    count: 4
-    slice: FoodCucumberSlice
-  - type: Extractable
-    grindableSolutionName: food
-    juiceSolution:
-      reagents:
-      - ReagentId: CucumberWater
-        Quantity: 10
-  - type: Tag
-    tags:
-      - Vegetable
-
-- type: entity
   name: cucumber slice
   parent: ProduceSliceBase
   id: FoodCucumberSlice
@@ -178,44 +141,6 @@
     entries:
       Taco: Cucumber
       Burger: Cucumber
-
-- type: entity
-  name: pickle
-  parent: FoodProduceBase
-  id: FoodPickle
-  description: Like tangy crispy water.
-  components:
-  - type: FlavorProfile
-    flavors:
-      - salty
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Nutriment #place holder
-          Quantity: 6
-        - ReagentId: Vitamin
-          Quantity: 4
-        - ReagentId: Saline
-          Quantity: 10
-  - type: Sprite
-    sprite: _NF/Objects/Specific/Hydroponics/cucumber.rsi
-    state: pickle
-  - type: Item
-    heldPrefix: pickle
-  - type: SliceableFood
-    count: 4
-    slice: FoodPickleSlice
-  - type: Extractable
-    grindableSolutionName: food
-    juiceSolution:
-      reagents:
-      - ReagentId: Saline
-        Quantity: 10
-  - type: Tag
-    tags:
-      - Vegetable
 
 - type: entity
   name: pickle slice

@@ -1,0 +1,63 @@
+# What station jobs earn, in marks per 10 minutes of work (asbestos.payroll.interval). asbestos.payroll.multiplier
+# scales all of it. Jobs that are not listed are unpaid: Passenger, Visitor and every mercenary job on purpose.
+#
+# For scale: a two hour shift is about 12 wages, so 1800 for most crew and 3600 for a head. New characters start with
+# 30000, the cheapest ships cost 8000 and most cost 20000 to 70000. Wages should help, not replace mercenary work.
+- type: marksPayroll
+  id: Station
+  wages:
+    # Command
+    Captain: 350
+    ChiefEngineer: 300
+    ChiefMedicalOfficer: 300
+    HeadOfPersonnel: 300
+    HeadOfSecurity: 300
+    ResearchDirector: 300
+    Quartermaster: 300
+    BlueshieldOfficer: 200
+    NanotrasenRepresentative: 200
+    NanotrasenCareerTrainer: 200
+    # Security
+    Warden: 160
+    SecurityOfficer: 160
+    Detective: 160
+    Brigmedic: 160
+    SecurityClown: 160
+    SecurityCadet: 80
+    # Engineering
+    StationEngineer: 150
+    AtmosphericTechnician: 150
+    TechnicalAssistant: 75
+    # Medical
+    MedicalDoctor: 150
+    Chemist: 150
+    Paramedic: 150
+    Virologist: 150
+    Psychologist: 150
+    MedicalIntern: 75
+    # Science
+    Scientist: 150
+    Roboticist: 150
+    ResearchAssistant: 75
+    # Cargo
+    CargoTechnician: 150
+    SalvageSpecialist: 150
+    ShaftMiner: 150
+    # Service
+    Bartender: 120
+    Botanist: 120
+    Boxer: 120
+    Chaplain: 120
+    Chef: 120
+    Clown: 120
+    Janitor: 120
+    Lawyer: 120
+    Librarian: 120
+    Mime: 120
+    Musician: 120
+    PartyMaker: 120
+    RadioHost: 120
+    Reporter: 120
+    Zookeeper: 120
+    CommandMaid: 120
+    ServiceWorker: 75

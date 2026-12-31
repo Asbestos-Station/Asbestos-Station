@@ -61,6 +61,30 @@ public sealed class AsbestosCVars
         CVarDef.Create("asbestos.merc.starting_balance", 30000, CVar.SERVERONLY);
 
     /*
+     * Payroll. What each job earns is in the marksPayroll prototype
+     */
+
+    /// <summary>whether station crew are paid wages in marks</summary>
+    public static readonly CVarDef<bool> PayrollEnabled =
+        CVarDef.Create("asbestos.payroll.enabled", true, CVar.SERVERONLY);
+
+    /// <summary>seconds of work per wage. Being dead, disconnected or away from keyboard does not count as work</summary>
+    public static readonly CVarDef<float> PayrollInterval =
+        CVarDef.Create("asbestos.payroll.interval", 600f, CVar.SERVERONLY);
+
+    /// <summary>multiplies every wage, to tune them all at once</summary>
+    public static readonly CVarDef<float> PayrollMultiplier =
+        CVarDef.Create("asbestos.payroll.multiplier", 1f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// most marks from security tickets that cargo can turn into spesos, per station within any hour. CentComm keeps the
+    /// rest. Without it a player with a lot of saved marks could fund a whole station by collecting tickets. 0 = CentComm
+    /// keeps everything
+    /// </summary>
+    public static readonly CVarDef<int> TicketCargoHourlyCap =
+        CVarDef.Create("asbestos.tickets.cargo_hourly_cap", 4500, CVar.SERVERONLY);
+
+    /*
      * Exchange terminals (spesos <-> merc credits). Rates are integers to avoid rounding exploits:
      * buying 1 MC costs BuyRate spesos, selling 1 MC pays SellRate spesos. SellRate is clamped to
      * at most BuyRate so a round trip can never make money.

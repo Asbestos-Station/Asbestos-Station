@@ -197,7 +197,10 @@
       map: ["scan"]
       visible: false
   - type: ApcPowerReceiver
-    powerLoad: 400
+    powerLoad: 5 # Asbestos: microwaves idle at 5 W since Goob's christmas update
+  - type: PowerState
+    idlePowerDraw: 5
+    workingPowerDraw: 400
   - type: Machine
     board: KitchenAssemblerMachineCircuitboard
   - type: ActivatableUI
@@ -246,7 +249,10 @@
       map: ["enum.MicrowaveVisualizerLayers.BaseUnlit"]
       visible: false
   - type: ApcPowerReceiver
-    powerLoad: 500
+    powerLoad: 5 # Asbestos: microwaves idle at 5 W since Goob's christmas update
+  - type: PowerState
+    idlePowerDraw: 5
+    workingPowerDraw: 500
   - type: GuideHelp
     guides:
     - MedicalRecipes

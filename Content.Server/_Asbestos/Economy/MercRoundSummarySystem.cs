@@ -16,6 +16,7 @@ public sealed partial class MercRoundSummarySystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<MercAccountComponent, MercAccountUpdatedEvent>(OnAccountUpdated);
+        SubscribeLocalEvent<MarksWagePaidEvent>(OnWagePaid);
         SubscribeLocalEvent<RoundEndTextAppendEvent>(OnRoundEndText);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => _balances.Clear());
     }
@@ -25,6 +26,13 @@ public sealed partial class MercRoundSummarySystem : EntitySystem
         // the first update is the account loading, which gives the starting balance
         var start = _balances.TryGetValue(ent.Comp.ProfileId, out var known) ? known.Start : args.Balance;
         _balances[ent.Comp.ProfileId] = (Name(ent), start, args.Balance);
+    }
+
+    /// <summary>wages are not a mercenary's profit, without this the summary would list the whole crew</summary>
+    private void OnWagePaid(ref MarksWagePaidEvent args)
+    {
+        if (_balances.TryGetValue(args.ProfileId, out var known))
+            _balances[args.ProfileId] = (known.Name, known.Start + args.Amount, known.Current);
     }
 
     private void OnRoundEndText(RoundEndTextAppendEvent ev)

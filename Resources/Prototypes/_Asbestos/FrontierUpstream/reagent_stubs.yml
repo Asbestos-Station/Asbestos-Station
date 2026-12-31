@@ -183,16 +183,6 @@
   recognizable: true
 
 - type: reagent
-  id: Gravy # groovy
-  name: reagent-name-gravy
-  group: Foods
-  desc: reagent-desc-gravy
-  physicalDesc: reagent-physical-desc-saucey # yum
-  flavor: meaty
-  color: "#835021"
-  recognizable: true
-
-- type: reagent
   id: CoffeeGrounds
   name: reagent-name-coffeegrounds
   group: Foods
@@ -201,22 +191,6 @@
   color: "#4B382A"
   physicalDesc: reagent-physical-desc-powdery
   recognizable: true # "Waiter, there seems to be grounds in my coffee."
-
-- type: reagent
-  id: Honey
-  name: reagent-name-honey
-  group: Foods
-  desc: reagent-desc-honey
-  physicalDesc: reagent-physical-desc-gloopy
-  flavor: honey
-  flavorMinimum: 0.05
-  color: "#E79A3F"
-  viscosity: 0.5
-  recognizable: true
-  footstepSound:
-    collection: FootstepSticky
-    params:
-      volume: 6
 
 - type: reagent
   id: Everyspice

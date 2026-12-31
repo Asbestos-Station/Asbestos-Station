@@ -39,3 +39,13 @@ asbestos-pda-marks = Mk: [color=white]{ $marks }[/color]
 asbestos-cargo-marks-pool = Marks from vending: [color=white]{ $marks }[/color]
 asbestos-cargo-marks-payout = Pay out as spesos
 asbestos-cargo-marks-paid = Paid { $amount } marks into the budget as spesos.
+
+## Payroll
+
+asbestos-payroll-paid = Payday! You received {$amount}.
+
+## Security tickets
+
+asbestos-ticket-paid-taxed = Ticket #{$number} paid. CentComm collects {$tax} of it as tax.
+asbestos-ticket-no-account = No marks account found.
+asbestos-ticket-insufficient = Insufficient marks: the fine is {$fine}, you have {$balance}.

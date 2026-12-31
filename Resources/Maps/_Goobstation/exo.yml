@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/14/2026 16:07:09
-  entityCount: 20503
+  entityCount: 20504
 maps:
 - 1
 grids:
@@ -45780,6 +45780,13 @@ entities:
     - type: Transform
       parent: 2
       pos: 22.5,-20.5
+- proto: ComputerTicketConsole
+  entities:
+  - uid: 20504
+    components:
+    - type: Transform
+      pos: 60.5,-41.5
+      parent: 2
 - proto: ContainmentFieldGenerator
   entities:
   - uid: 5784

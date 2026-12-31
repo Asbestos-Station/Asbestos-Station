@@ -2,7 +2,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeClurgerBurger
-  name: clurger recipe
   result: FoodBurgerClurger
   time: 10
   group: Savory
@@ -15,7 +14,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeRosyMothRoachburger
-  name: rosy mothroachburger recipe
   result: FoodBurgerRosyMothRoach
   time: 10
   group: Savory
@@ -27,7 +25,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeBurgerRed
-  name: red pretty burger recipe
   result: PrettyBurgerRed
   time: 10
   group: Savory
@@ -40,7 +37,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeBurgerOrange
-  name: orange pretty burger recipe
   result: PrettyBurgerOrange
   time: 10
   group: Savory
@@ -53,7 +49,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeBurgerYellow
-  name: yellow pretty burger recipe
   result: PrettyBurgerYellow
   time: 10
   group: Savory
@@ -66,7 +61,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeBurgerGreen
-  name: green pretty burger recipe
   result: PrettyBurgerGreen
   time: 10
   group: Savory
@@ -79,7 +73,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeBurgerBlue
-  name: blue pretty burger recipe
   result: PrettyBurgerBlue
   time: 10
   group: Savory
@@ -92,7 +85,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeBurgerPurple
-  name: purple pretty burger recipe
   result: PrettyBurgerPurple
   time: 10
   group: Savory
@@ -105,7 +97,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeBurgerWhite
-  name: white pretty burger recipe
   result: PrettyBurgerWhite
   time: 10
   group: Savory
@@ -118,7 +109,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeBurgerBlack
-  name: black pretty burger recipe
   result: PrettyBurgerBlack
   time: 10
   group: Savory
@@ -133,7 +123,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeAvocadoToast
-  name: avocado toast recipe
   result: FoodBreadAvocadoToast
   time: 5
   group: Breads
@@ -145,7 +134,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeBreakfastBagel
-  name: breakfast bagel recipe
   result: FoodMealBreakfastBagel
   time: 5
   group: Breakfast
@@ -160,7 +148,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeBreakfastBagelPoppy
-  name: poppyseed breakfast bagel recipe
   result: FoodMealBreakfastBagelPoppy
   time: 5
   group: Breakfast
@@ -175,7 +162,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeCucumberSandwich
-  name: cucumber sandwich recipe
   result: FoodMealCucumberSandwich
   time: 5
   group: Breads
@@ -190,8 +176,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeFoodRiceDough
-  name: rice dough recipe
-  result: FoodRiceDough
+  result: FoodRiceDoughSticky
   time: 5
   group: Savory
   solids:
@@ -205,7 +190,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeFoodBakedGarlicBreadBaguette
-  name: french garlic bread recipe
   result: FoodBreadGarlicBaguette
   resultCount: 2 # food reagents are cut in half, this yields two french garlic bread halves
   time: 20
@@ -219,7 +203,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeFoodBakedTexasToast
-  name: texas toast recipe
   result: FoodBreadTexasToast
   time: 10
   group: Breads
@@ -234,7 +217,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeCuredCarp
-  name: cured carp
   result: FoodCuredCarp
   time: 5
   group: Savory # TODO: move to ingredients
@@ -247,7 +229,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeSausageRaw
-  name: raw sausage recipe
   result: FoodSausageRaw
   resultCount: 3
   time: 10
@@ -261,7 +242,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeSausageRawStomachRat
-  name: raw stomach sausage recipe
   result: FoodSausageRaw
   resultCount: 3
   time: 10
@@ -275,7 +255,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeSausageRawStomachHuman
-  name: raw stomach sausage recipe
   result: FoodSausageRaw
   resultCount: 3
   time: 10
@@ -289,7 +268,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeSausageRawStomachAnimal
-  name: raw stomach sausage recipe
   result: FoodSausageRaw
   resultCount: 3
   time: 10
@@ -303,7 +281,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeSausageCooked
-  name: cooked sausage recipe
   result: FoodMeatSausage
   time: 10
   group: Savory
@@ -315,7 +292,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeHotdog
-  name: hotdog recipe
   result: FoodMealHotdog
   time: 10
   group: Savory
@@ -329,7 +305,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeFoodBakedWholeChicken
-  name: whole baked chicken
   result: FoodMeatWholeChickenCooked
   time: 20
   group: Meats
@@ -340,7 +315,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeFoodBakedWholeDuck
-  name: whole baked duck
   result: FoodMeatWholeDuckCooked
   time: 20
   group: Meats
@@ -351,7 +325,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeFoodBakedWholePenguin
-  name: whole baked penguin
   result: FoodMeatWholePenguinCooked
   time: 20
   group: Meats
@@ -362,7 +335,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeChickenParmesan
-  name: Chicken Parmesan
   result: FoodMealChickenParmesan
   time: 5
   group: Savory
@@ -378,7 +350,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeAvocadoSushi
-  name: avocado sushi recipe
   result: FoodMealAvocadoSushi
   time: 5
   group: Savory
@@ -394,7 +365,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeCarpSushi
-  name: carp sushi recipe
   result: FoodMealCarpSushi
   time: 5
   group: Savory
@@ -410,7 +380,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeCuredCarpSushi
-  name: fresh fish sushi recipe
   result: CuredCarpSushi
   time: 5
   group: Savory
@@ -428,7 +397,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeGreekSalad
-  name: greek salad recipe
   result: FoodSaladGreek
   time: 5
   group: Salad
@@ -444,7 +412,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeAvocadoSalad
-  name: avocado salad recipe
   result: FoodSaladAvocado
   time: 5
   group: Salad
@@ -461,7 +428,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeCottonSalad
-  name: cotton salad recipe
   result: FoodMothCottonSalad
   time: 5
   group: Moth
@@ -479,7 +445,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeBatteredChicken
-  name: battered chicken recipe
   result: FoodMeatChickenBattered
   time: 5
   group: Savory # TODO: move to ingredients
@@ -493,7 +458,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeBatteredChickenCutlet
-  name: battered chicken cutlet recipe
   result: FoodMeatChickenCutletBattered
   group: Savory # TODO: move to ingredients
   time: 2 # ~5 seconds for three
@@ -507,7 +471,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeBatteredCuredCarp
-  name: battered fish recipe
   result: FoodCuredCarpBattered
   group: Savory
   time: 5
@@ -521,7 +484,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeBatteredOnionRings
-  name: battered onion rings recipe
   result: FoodOnionRingsBattered
   time: 2 # ~5 seconds for three
   reagents:
@@ -534,7 +496,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeFoodTofuSliceBattered
-  name: battered tofu slice recipe
   result: FoodTofuSliceBattered
   time: 2
   reagents:
@@ -549,7 +510,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutUncookedJelly
-  name: uncooked jelly donut recipe
   result: FoodDonutUncookedJelly
   time: 5
   group: Dessert
@@ -563,7 +523,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutHomer
-  name: donut recipe
   result: FoodDonutHomer
   time: 5
   group: Dessert
@@ -577,19 +536,18 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutChaos
-  name: chaos donut recipe
+  stacks:
+    Bluespace: 1
   result: FoodDonutChaos
   time: 5
   group: Dessert
   solids:
-    MaterialBluespace: 1
     FoodDonutPlain: 1
   recipeType:
   - Assembler
 
 - type: microwaveMealRecipe
   id: RecipeDonutMeat
-  name: meat donut recipe
   result: FoodDonutMeat
   time: 5
   group: Dessert
@@ -601,7 +559,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutPink
-  name: pink donut recipe
   result: FoodDonutPink
   time: 5
   group: Dessert
@@ -614,7 +571,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutSpacemen
-  name: spaceman's donut recipe
   result: FoodDonutSpaceman
   time: 5
   group: Dessert
@@ -628,7 +584,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutApple
-  name: apple donut recipe
   result: FoodDonutApple
   time: 5
   group: Dessert
@@ -641,7 +596,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutCaramel
-  name: caramel donut recipe
   result: FoodDonutCaramel
   time: 5
   group: Dessert
@@ -655,7 +609,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutChocolate
-  name: chocolate donut recipe
   result: FoodDonutChocolate
   time: 5
   group: Dessert
@@ -669,7 +622,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutBluePumpkin
-  name: blue pumpkin donut recipe
   result: FoodDonutBluePumpkin
   time: 5
   group: Dessert
@@ -682,7 +634,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutBungo
-  name: bungo donut recipe
   result: FoodDonutBungo
   time: 5
   group: Dessert
@@ -695,7 +646,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutMatcha
-  name: matcha donut recipe
   result: FoodDonut
   time: 5
   group: Dessert
@@ -709,7 +659,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutSweetpea
-  name: sweet pea donut recipe
   result: FoodDonutSweetpea
   time: 5
   group: Dessert
@@ -722,7 +671,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutJellyHomer
-  name: jelly-donut recipe
   result: FoodDonutJellyHomer
   time: 5
   group: Dessert
@@ -736,7 +684,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutJellyPink
-  name: pink jelly-donut recipe
   result: FoodDonutJellyPink
   time: 5
   group: Dessert
@@ -749,7 +696,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutJellySpaceman
-  name: spaceman's jelly-donut recipe
   result: FoodDonutJellySpaceman
   time: 5
   group: Dessert
@@ -762,7 +708,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutJellyApple
-  name: apple jelly-donut recipe
   result: FoodDonutJellyApple
   time: 5
   group: Dessert
@@ -775,7 +720,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutJellyCaramel
-  name: caramel jelly-donut recipe
   result: FoodDonutJellyCaramel
   time: 5
   group: Dessert
@@ -789,7 +733,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutJellyChocolate
-  name: chocolate jelly-donut recipe
   result: FoodDonutJellyChocolate
   time: 5
   group: Dessert
@@ -803,7 +746,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutJellyBluePumpkin
-  name: blue pumpkin jelly-donut
   result: FoodDonutJellyBluePumpkin
   time: 5
   group: Dessert
@@ -816,7 +758,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutJellyBungo
-  name: bungo jelly-donut
   result: FoodDonutJellyBungo
   time: 5
   group: Dessert
@@ -829,7 +770,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutJellyMatcha
-  name: matcha jelly-donut
   result: FoodDonutJelly
   time: 5
   group: Dessert
@@ -843,7 +783,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutJellySweetpea
-  name: sweet pea jelly-donut
   result: FoodDonutJellySweetpea
   time: 5
   group: Dessert
@@ -873,7 +812,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeCatCrispy
-  name: cat crispy recipe
   result: MobCatCrispy
   time: 15
   group: Savory
@@ -889,7 +827,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeOmelette
-  name: omelette recipe
   result: FoodMealOmelette
   time: 15
   group: Breakfast
@@ -905,7 +842,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeOmurice
-  name: omurice recipe
   result: FoodMealOmurice
   time: 15
   group: Breakfast
@@ -922,7 +858,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeCheeseOmelette
-  name: cheese omelette recipe
   result: FoodMealCheeseOmelette
   time: 15
   group: Breakfast
@@ -939,7 +874,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeEggBoiled
-  name: boiled egg recipe
   result: FoodEggBoiled
   time: 5
   solids:
@@ -952,7 +886,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeFriedegg
-  name: fried egg recipe
   result: FoodMealFriedegg
   time: 5
   solids:
@@ -963,7 +896,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeEggsbenedict
-  name: eggs benedict recipe
   result: FoodMealEggsbenedict
   time: 10
   group: Breakfast
@@ -976,7 +908,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeDragonOmelette
-  name: dragon omelette recipe
   result: FoodMealDragonOmelette
   time: 15
   group: Breakfast
@@ -993,7 +924,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeRaisins
-  name: raisins recipe
   result: ReagentContainerRaisin # A little bit cursed, spawning a bag
   time: 30
   group: Dessert # move to ingredients
@@ -1005,7 +935,6 @@
 
 - type: microwaveMealRecipe
   id: RecipePickle
-  name: pickle recipe
   result: FoodPickle
   time: 5
   group: Savory # move to ingredients
@@ -1018,7 +947,6 @@
 
 - type: microwaveMealRecipe
   id: RecipePoachedPears
-  name: poached pears recipe
   result: FoodMealPoachedPears
   time: 10
   group: Dessert
@@ -1033,7 +961,6 @@
 
 - type: microwaveMealRecipe
   id: RecipePearsBelleHelene
-  name: pears belle helene recipe
   result: FoodMealPearsBelleHelene
   time: 10
   group: Dessert
@@ -1049,7 +976,6 @@
 
 - type: microwaveMealRecipe
   id: RecipePearMuffin
-  name: pear muffin recipe
   result: FoodBakedMuffinPear
   time: 10
   group: Dessert
@@ -1065,7 +991,6 @@
 
 - type: microwaveMealRecipe
   id: RecipePearCheeseTart
-  name: pear and cheese tart recipe
   result: FoodTartPearCheese
   time: 15
   group: Pie
@@ -1079,7 +1004,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeHoneyBun
-  name: honey bun recipe
   result: FoodBakedBunHoney
   time: 5
   group: Breads
@@ -1092,7 +1016,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeHoneyChallah
-  name: honey challah recipe
   result: FoodBreadChallah
   time: 15
   group: Breads
@@ -1106,7 +1029,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeGlazedHam
-  name: honey glazed ham recipe
   result: FoodMeatGlazedHam
   time: 15
   group: Savory
@@ -1120,7 +1042,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeAppleHoneyDutchBaby
-  name: honey apple streusel pie
   result: FoodPieAppleHoney
   time: 15
   group: Pie
@@ -1136,7 +1057,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeAppleStrudelBite
-  name: apple strudel bite
   result: FoodBakedAppleStrudelBite
   time: 5
   group: BarsAndCookies
@@ -1151,7 +1071,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeCinnamonRoll
-  name: cinnamon roll
   result: FoodBakedCinnamonRoll
   time: 5
   group: Dessert
@@ -1167,12 +1086,11 @@
 
 - type: microwaveMealRecipe
   id: RecipeRiceNoodleSheet
-  name: raw rice noodle sheet
   result: FoodRiceNoodlesSheet
   time: 15
   group: Pasta
   solids:
-    FoodRiceDough: 1
+    FoodRiceDoughSticky: 1
   reagents:
     TableSalt: 10
     Cornoil: 10
@@ -1180,7 +1098,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeBasicNoodles
-  name: basic noodles
   result: FoodMealBasicNoodles
   time: 10
   group: Pasta
@@ -1195,7 +1112,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeMisoNoodles
-  name: miso noodles
   result: FoodMealMisoNoodles
   time: 20
   group: Pasta
@@ -1212,7 +1128,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeShioNoodles
-  name: shio noodles
   result: FoodMealShioNoodles
   time: 15
   group: Pasta
@@ -1228,7 +1143,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeShoyuNoodles
-  name: shoyu noodles
   result: FoodMealShoyuNoodles
   time: 20
   group: Pasta
@@ -1246,7 +1160,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeSpicyNoodles
-  name: spicy noodles
   result: FoodMealSpicyNoodles
   time: 20
   group: Pasta
@@ -1263,7 +1176,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeTonkotsuNoodles
-  name: tonkotsu noodles
   result: FoodMealTonkotsuNoodles
   time: 20
   group: Pasta
@@ -1281,7 +1193,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeBurgerPlainCotton
-  name: plain cotton burger recipe
   result: FoodBurgerCotton
   time: 10
   group: Moth
@@ -1293,7 +1204,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeBurgerCottonCheese
-  name: cotton cheeseburger recipe
   result: FoodBurgerCottonCheese
   time: 10
   group: Moth
@@ -1308,7 +1218,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeIceCreamSandwich
-  name: ice-cream sandwich
   result: FoodFrozenSandwich
   time: 5
   group: Dessert
@@ -1321,7 +1230,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeIceCreamSandwichStrawberry
-  name: strawberry ice-cream sandwich
   result: FoodFrozenSandwichStrawberry
   time: 5
   group: Dessert
@@ -1335,7 +1243,6 @@
 
 - type: microwaveMealRecipe
   id: RecipePopsicleOrange
-  name: orange creamsicle
   result: FoodFrozenPopsicleOrange
   time: 5
   group: Dessert
@@ -1349,7 +1256,6 @@
 
 - type: microwaveMealRecipe
   id: RecipePopsicleBerry
-  name: berry creamsicle
   result: FoodFrozenPopsicleBerry
   time: 5
   group: Dessert
@@ -1363,7 +1269,6 @@
 
 - type: microwaveMealRecipe
   id: RecipePopsicleLicorice
-  name: licorice creamsicle
   result: FoodFrozenPopsicleLicorice
   time: 5
   group: Dessert
@@ -1377,7 +1282,6 @@
 
 - type: microwaveMealRecipe
   id: RecipePopsicleJumbo
-  name: jumbo popsicle
   result: FoodFrozenPopsicleJumbo
   time: 5
   group: Dessert
@@ -1391,7 +1295,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeSnowconeBase
-  name: sweet snowcone
   result: FoodFrozenSnowconeBase
   time: 5
   group: Dessert
@@ -1405,7 +1308,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeSnowconePlain
-  name: flavorless snowcone
   result: FoodFrozenSnowcone
   time: 5
   group: Dessert
@@ -1418,7 +1320,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeSnowconeBerry
-  name: berry snowcone
   result: FoodFrozenSnowconeBerry
   time: 5
   group: Dessert
@@ -1432,7 +1333,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeSnowconeFruit
-  name: fruit salad snowcone
   result: FoodFrozenSnowconeFruit
   time: 5
   group: Dessert
@@ -1448,7 +1348,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeSnowconeClown
-  name: clowncone
   result: FoodFrozenSnowconeClown
   time: 5
   group: Dessert
@@ -1462,7 +1361,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeSnowconeMime
-  name: mime snowcone
   result: FoodFrozenSnowconeMime
   time: 5
   group: Dessert
@@ -1476,7 +1374,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeSnowconeRainbow
-  name: rainbow snowcone
   result: FoodFrozenSnowconeRainbow
   time: 5
   group: Dessert
@@ -1491,7 +1388,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeSundae
-  name: ice cream sundae
   result: FoodFrozenSundae
   time: 5
   group: Dessert
@@ -1505,7 +1401,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeFreezy
-  name: space freezy
   result: FoodFrozenFreezy
   time: 5
   group: Dessert
@@ -1519,7 +1414,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeCornuto
-  name: choco horn
   result: FoodFrozenCornuto
   time: 5
   group: Dessert
@@ -1533,7 +1427,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeMochi
-  name: mochi
   result: FoodFrozenMochi
   time: 5
   group: Dessert
@@ -1546,7 +1439,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeMochiCherry
-  name: cherry mochi
   result: FoodFrozenMochiCherry
   time: 5
   group: Dessert
@@ -1559,7 +1451,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeMochiBungo
-  name: bungo mochi
   result: FoodFrozenMochiBungo
   time: 5
   group: Dessert
@@ -1572,7 +1463,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeMochiChocolate
-  name: chocolate mochi
   result: FoodFrozenMochiChocolate
   time: 5
   group: Dessert
@@ -1585,7 +1475,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeMochiFiber
-  name: fiber mochi
   result: FoodFrozenMochiFiber
   time: 5
   group: Dessert
@@ -1598,7 +1487,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeMochiMoth
-  name: rosy mochi
   result: FoodFrozenMochiMoth
   time: 5
   group: Dessert
@@ -1611,7 +1499,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeMochiSpice
-  name: spice mochi
   result: FoodFrozenMochiSpice
   time: 5
   group: Dessert
@@ -1624,7 +1511,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeMochiTea
-  name: tea mochi
   result: FoodFrozenMochiTea
   time: 5
   group: Dessert
@@ -1637,7 +1523,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeMochiUbe
-  name: ube mochi
   result: FoodFrozenMochiUbe
   time: 5
   group: Dessert
@@ -1650,7 +1535,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeMochiPumpkin
-  name: pumpkin mochi
   result: FoodFrozenMochiPumpkin
   time: 5
   group: Dessert
@@ -1665,7 +1549,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeDriedShrooms
-  name: dried shrooms recipe
   result: ShroomsDried
   time: 15
   group: Medicinal
@@ -1681,7 +1564,6 @@
 
 - type: microwaveMealRecipe
   id: RoastedCoffee
-  name: roasted coffee recipe
   result: FoodCoffeeBeansRoastedLight
   time: 5
   group: Savory
@@ -1694,7 +1576,6 @@
 
 - type: microwaveMealRecipe
   id: Poutine
-  name: poutine recipe
   result: FoodMealPoutine
   time: 5
   group: Savory
@@ -1709,7 +1590,6 @@
 # None pizza left beef
 - type: microwaveMealRecipe
   id: NFNonePizzaLeftBeef
-  name: none pizza left beef recipe
   result: NFFoodPizzaNoneLeftBeef
   time: 30
   group: Savory
