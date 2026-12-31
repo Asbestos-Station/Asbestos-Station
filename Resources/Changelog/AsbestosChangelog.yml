@@ -265,3 +265,37 @@ Entries:
       message: Better lighting and more firelocks on Saltern
   id: 22
   time: '2026-12-31T00:32:38.0000000+00:00'
+- author: BodenPflanze
+  changes:
+    - type: Add
+      message: >-
+        The RPD can now build on all three pipe layers, depending on where your
+        mouse is on the tile.
+    - type: Add
+      message: >-
+        You can build several directional windows on the same tile, one per
+        edge.
+    - type: Add
+      message: misc map changes like surgery rooms coming with autoclaves.
+    - type: Tweak
+      message: Sterilizine is now made from ethanol, iodine and chlorine.
+    - type: Tweak
+      message: >-
+        The CMO's webbing is always sterile, so opening it no longer ruins your
+        gloves.
+    - type: Tweak
+      message: >-
+        Floor tiles can be pried up even if a directional window or canister is
+        on them.
+    - type: Remove
+      message: Removed goblins and shelegs, including goblin crafting.
+    - type: Remove
+      message: Fart emotes no longer appear in the emote wheel.
+    - type: Fix
+      message: Flares start fires again.
+    - type: Fix
+      message: Candles no longer smoke like crude oil.
+    - type: Fix
+      message: Fixed missing chat names for Subtle and Subtle OOC.
+  id: 23
+  time: '2026-12-31T18:08:58.0000000+00:00'
