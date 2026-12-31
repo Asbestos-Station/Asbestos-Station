@@ -4,8 +4,8 @@ meta:
   engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 12/27/2026 20:27:13
-  entityCount: 9564
+  time: 12/31/2026 12:43:19
+  entityCount: 9565
 maps:
 - 1
 grids:
@@ -4611,7 +4611,7 @@ entities:
       pos: -32.5,-2.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -146908.7
+      secondsUntilStateChange: -147018.75
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -4646,7 +4646,7 @@ entities:
       pos: 27.5,18.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -74619.32
+      secondsUntilStateChange: -74729.37
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -4886,7 +4886,7 @@ entities:
       pos: 6.5,29.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -25424.021
+      secondsUntilStateChange: -25534.07
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -22500,11 +22500,12 @@ entities:
       pos: 15.5,18.5
 - proto: ComputerTicketConsole
   entities:
-  - uid: 9564
+  - uid: 9565
     components:
     - type: Transform
-      pos: 11.5,3.5
       parent: 2
+      rot: 3.141592653589793 rad
+      pos: 8.5,5.5
 - proto: ComputerVirology
   entities:
   - uid: 540
@@ -51994,6 +51995,12 @@ entities:
     - type: Transform
       parent: 2
       pos: -23.5,-31.5
+  - uid: 9564
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 14.5,-2.5
 - proto: SlimeGrinder
   entities:
   - uid: 3524
