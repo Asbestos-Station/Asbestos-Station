@@ -51,7 +51,7 @@ public abstract partial class SharedToolSystem
 
         var tileRef = _maps.GetTileRef(gridUid, grid, args.GridTile);
         var coords = _maps.ToCoordinates(tileRef, grid);
-        if (comp.RequiresUnobstructed && _turfs.IsTileBlocked(gridUid, tileRef.GridIndices, CollisionGroup.MobMask))
+        if (comp.RequiresUnobstructed && IsTileObstructed(tileRef)) // Asbestos
             return;
 
         if (!TryDeconstructWithToolQualities(tileRef, tool.Qualities))
@@ -87,7 +87,7 @@ public abstract partial class SharedToolSystem
         if (string.IsNullOrWhiteSpace(tileDef.BaseTurf))
             return false;
 
-        if (comp.RequiresUnobstructed && _turfs.IsTileBlocked(gridUid, tileRef.GridIndices, CollisionGroup.MobMask))
+        if (comp.RequiresUnobstructed && IsTileObstructed(tileRef)) // Asbestos
             return false;
 
         var coordinates = _maps.GridTileToLocal(gridUid, mapGrid, tileRef.GridIndices);
@@ -97,6 +97,16 @@ public abstract partial class SharedToolSystem
         var args = new TileToolDoAfterEvent(GetNetEntity(gridUid), tileRef.GridIndices);
         UseTool(ent, user, ent, comp.Delay * tileDef.DeconstructTimeMultiplier, tool.Qualities, args, out _, toolComponent: tool); // Goob edit
         return true;
+    }
+
+    /// <summary>
+    /// Asbestos - only the plating itself has to be clear. the flooring on top comes off no matter what stands on it,
+    /// so directional windows, canisters and the like don't get in the way of a crowbar.
+    /// </summary>
+    private bool IsTileObstructed(TileRef tileRef)
+    {
+        var tileDef = (ContentTileDefinition) _tileDefManager[tileRef.Tile.TypeId];
+        return tileDef.IsSubFloor && _turfs.IsTileBlocked(tileRef, CollisionGroup.MobMask);
     }
 
     public bool TryDeconstructWithToolQualities(TileRef tileRef, HashSet<ProtoId<ToolQualityPrototype>> withToolQualities)
