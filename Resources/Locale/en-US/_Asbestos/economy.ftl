@@ -49,3 +49,6 @@ asbestos-payroll-paid = Payday! You received {$amount}.
 asbestos-ticket-paid-taxed = Ticket #{$number} paid. CentComm collects {$tax} of it as tax.
 asbestos-ticket-no-account = No marks account found.
 asbestos-ticket-insufficient = Insufficient marks: the fine is {$fine}, you have {$balance}.
+
+# lobby
+asbestos-lobby-balance = Balance: {$balance}

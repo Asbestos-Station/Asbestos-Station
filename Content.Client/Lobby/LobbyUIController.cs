@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Client._Asbestos.Economy; // Asbestos
 using System.Linq;
 using Content.Client.Guidebook;
 using Content.Client.Humanoid;
@@ -29,7 +30,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Client.Lobby;
 
-public sealed class LobbyUIController : UIController, IOnStateEntered<LobbyState>, IOnStateExited<LobbyState>
+public sealed class LobbyUIController : UIController, IOnStateEntered<LobbyState>, IOnStateExited<LobbyState>, IOnSystemChanged<ClientMercAccountSystem> // Asbestos - marks
 {
     [Dependency] private readonly IClientPreferencesManager _preferencesManager = default!;
     [Dependency] private readonly IConfigurationManager _configurationManager = default!;
@@ -44,6 +45,7 @@ public sealed class LobbyUIController : UIController, IOnStateEntered<LobbyState
     [UISystemDependency] private readonly ClientInventorySystem _inventory = default!;
     [UISystemDependency] private readonly StationSpawningSystem _spawn = default!;
     [UISystemDependency] private readonly GuidebookSystem _guide = default!;
+    [UISystemDependency] private readonly ClientMercAccountSystem _mercAccount = default!; // Asbestos
 
     private CharacterSetupGui? _characterSetup;
     private HumanoidProfileEditor? _profileEditor;
@@ -186,13 +188,35 @@ public sealed class LobbyUIController : UIController, IOnStateEntered<LobbyState
         {
             PreviewPanel.SetSprite(EntityUid.Invalid);
             PreviewPanel.SetSummaryText(string.Empty);
+            PreviewPanel.SetBalance(null); // Asbestos
             return;
         }
 
         var dummy = LoadProfileEntity(humanoid, null, true);
         PreviewPanel.SetSprite(dummy);
         PreviewPanel.SetSummaryText(humanoid.Summary);
+        UpdateBalances(); // Asbestos
     }
+
+    // Asbestos start
+    public void OnSystemLoaded(ClientMercAccountSystem system)
+    {
+        system.OnCharacterBalancesChanged += UpdateBalances;
+    }
+
+    public void OnSystemUnloaded(ClientMercAccountSystem system)
+    {
+        system.OnCharacterBalancesChanged -= UpdateBalances;
+    }
+
+    private void UpdateBalances()
+    {
+        if (_preferencesManager.Preferences is { } preferences)
+            PreviewPanel?.SetBalance(_mercAccount.GetCharacterBalance(preferences.SelectedCharacterIndex));
+
+        _characterSetup?.UpdateBalances();
+    }
+    // Asbestos end
 
     private void RefreshProfileEditor()
     {

@@ -1,7 +1,9 @@
+using Content.Client._Asbestos.Economy;
 using Content.Server._Asbestos.Economy;
 using Content.Server._NF.Bank;
 using Content.Server.Database;
 using Content.Server.Preferences.Managers;
+using Content.Shared._Asbestos.CCVar;
 using Content.Shared._Asbestos.Economy;
 using Content.Shared._NF.Bank.Components;
 using Content.Shared.GameTicking;
@@ -76,6 +78,50 @@ public sealed class MercAccountTest
         Assert.That(await db.TryApplyMercDeltaAsync(profileId, -(start + 301)), Is.False);
 
         await server.WaitPost(() => entMan.DeleteEntity(mob));
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    /// the lobby shows what every character owns, also before it was ever played
+    /// </summary>
+    [Test]
+    public async Task LobbyShowsBalances()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Fresh = true });
+        var server = pair.Server;
+        var client = pair.Client;
+
+        var prefs = server.ResolveDependency<IServerPreferencesManager>();
+        var db = server.ResolveDependency<IServerDbManager>();
+        var merc = server.EntMan.System<MercAccountSystem>();
+        var accounts = client.EntMan.System<ClientMercAccountSystem>();
+        var starting = server.CfgMan.GetCVar(AsbestosCVars.MercStartingBalance);
+        var user = pair.Player!.UserId;
+        var slot = prefs.GetPreferences(user).SelectedCharacterIndex;
+
+        async Task<bool> Shows(int balance)
+        {
+            await client.WaitPost(accounts.RequestCharacterBalances);
+            for (var i = 0; i < 100; i++)
+            {
+                await pair.RunTicksSync(5);
+                if (accounts.GetCharacterBalance(slot) == balance)
+                    return true;
+            }
+
+            return false;
+        }
+
+        Assert.That(accounts.GetCharacterBalance(slot), Is.Null);
+        Assert.That(await Shows(starting));
+
+        // paid while nobody plays the character, the write is still on its way when the client asks
+        var profile = await db.GetProfileIdAsync(user, slot);
+        Assert.That(profile, Is.Not.Null);
+        await db.GetOrCreateMercAccountAsync(profile!.Value, starting);
+        await server.WaitPost(() => merc.Deposit(profile.Value, 1234));
+        Assert.That(await Shows(starting + 1234));
+
         await pair.CleanReturnAsync();
     }
 
