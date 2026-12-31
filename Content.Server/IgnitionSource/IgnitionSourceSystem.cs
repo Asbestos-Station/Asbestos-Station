@@ -2,6 +2,7 @@
 
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared.IgnitionSource;
+using Robust.Shared.Timing; // Asbestos
 
 namespace Content.Server.IgnitionSource;
 
@@ -9,6 +10,7 @@ public sealed partial class IgnitionSourceSystem : SharedIgnitionSourceSystem
 {
     [Dependency] private readonly AtmosphereSystem _atmosphere = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private readonly IGameTiming _timing = default!; // Asbestos
 
     public override void Update(float frameTime)
     {
@@ -19,6 +21,16 @@ public sealed partial class IgnitionSourceSystem : SharedIgnitionSourceSystem
         {
             if (!comp.Ignited)
                 continue;
+
+            // Asbestos start
+            if (comp.ExposeInterval > TimeSpan.Zero)
+            {
+                if (_timing.CurTime < comp.NextExpose)
+                    continue;
+
+                comp.NextExpose = _timing.CurTime + comp.ExposeInterval;
+            }
+            // Asbestos end
 
             if (xform.GridUid is { } gridUid)
             {

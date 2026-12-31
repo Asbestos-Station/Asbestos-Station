@@ -53,8 +53,9 @@
     radius: 1.0
     energy: 9.0
     netsync: false
-  #- type: IgnitionSource Goobstation - causes a fuck ton of lag during high pop
-  #  temperature: 1000
+  - type: IgnitionSource # Asbestos - back again, once a second instead of every tick so it doesn't lag
+    temperature: 1000
+    exposeInterval: 1
   - type: LightBehaviour
     behaviours:
       - !type:FadeBehaviour # have the radius start small and get larger as it starts to burn
