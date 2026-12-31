@@ -76,6 +76,14 @@ public sealed class AsbestosCVars
     public static readonly CVarDef<float> PayrollMultiplier =
         CVarDef.Create("asbestos.payroll.multiplier", 1f, CVar.SERVERONLY);
 
+    /// <summary>
+    /// most marks from security tickets that cargo can turn into spesos, per station within any hour. CentComm keeps the
+    /// rest. Without it a player with a lot of saved marks could fund a whole station by collecting tickets. 0 = CentComm
+    /// keeps everything
+    /// </summary>
+    public static readonly CVarDef<int> TicketCargoHourlyCap =
+        CVarDef.Create("asbestos.tickets.cargo_hourly_cap", 1000, CVar.SERVERONLY);
+
     /*
      * Exchange terminals (spesos <-> merc credits). Rates are integers to avoid rounding exploits:
      * buying 1 MC costs BuyRate spesos, selling 1 MC pays SellRate spesos. SellRate is clamped to

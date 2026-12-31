@@ -1,6 +1,7 @@
 using System.Linq;
 using Content.Goobstation.Server.Visuals;
 using Content.Goobstation.Shared.Security.Tickets;
+using Content.Server._Asbestos.Economy; // Asbestos
 using Content.Server._NF.Bank; // Asbestos
 using Content.Server.Administration.Logs;
 using Content.Server.CriminalRecords.Systems;
@@ -8,6 +9,7 @@ using Content.Server.Popups;
 using Content.Server.Radio.EntitySystems;
 using Content.Server.Station.Systems;
 using Content.Server.StationRecords.Systems;
+using Content.Shared._Asbestos.CCVar; // Asbestos
 using Content.Shared._Asbestos.Economy; // Asbestos
 using Content.Shared._Asbestos.Sector; // Asbestos
 using Content.Shared.Access.Systems;
@@ -24,6 +26,7 @@ using Content.Shared.StationRecords;
 using Content.Shared.UserInterface;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Configuration; // Asbestos
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -33,6 +36,7 @@ namespace Content.Goobstation.Server.Security.Tickets;
 public sealed partial class TicketSystem : EntitySystem
 {
     [Dependency] private IAdminLogManager _adminLog = default!;
+    [Dependency] private IConfigurationManager _cfg = default!; // Asbestos
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private AccessReaderSystem _access = default!;
@@ -314,13 +318,14 @@ public sealed partial class TicketSystem : EntitySystem
         ticket.Status = TicketStatus.Paid;
         QueueDel(item);
         _audio.PlayPvs(ent.Comp.PaidSound, ent);
-        _popup.PopupEntity(Loc.GetString("ticket-console-paid", ("number", ticket.Number)), ent, args.Actor);
+        var tax = AddToMarksPool(station, ticket.Fine); // Asbestos
+        var paidMessage = tax > 0 ? "asbestos-ticket-paid-taxed" : "ticket-console-paid"; // Asbestos
+        _popup.PopupEntity(Loc.GetString(paidMessage, ("number", ticket.Number), ("tax", MercCurrency.Format(tax))), ent, args.Actor);
 
         AddHistory(station, ticket.Name, Loc.GetString("ticket-history-paid", ("number", ticket.Number)), null);
-        AddToMarksPool(station, ticket.Fine); // Asbestos
 
         _adminLog.Add(LogType.Action, LogImpact.Low,
-            $"{ToPrettyString(args.Actor):actor} paid ticket #{ticket.Number} ({ticket.Fine} marks) for {ticket.Name}");
+            $"{ToPrettyString(args.Actor):actor} paid ticket #{ticket.Number} ({ticket.Fine} marks, {tax} of it kept by CentComm) for {ticket.Name}");
 
         UpdateConsoles(station);
     }
@@ -347,17 +352,31 @@ public sealed partial class TicketSystem : EntitySystem
     }
 
     /// <summary>
-    /// Asbestos: fines go where the vending machines' takings go, cargo can pay them into its budget as spesos
-    /// Goob splits them among security instead, but marks outlast the round and that would reward writing tickets
+    /// Asbestos: fines go where the vending machines' takings go, cargo can pay them into its budget as spesos. Marks
+    /// outlast the round, so only a limited amount per hour does, CentComm keeps the rest
+    /// Goob splits fines among security instead, that would reward writing tickets
     /// </summary>
-    private void AddToMarksPool(EntityUid station, int amount)
+    /// <returns>what CentComm kept</returns>
+    private int AddToMarksPool(EntityUid station, int amount)
     {
         if (amount <= 0 || !HasComp<StationBankAccountComponent>(station))
-            return;
+            return Math.Max(0, amount);
 
-        var pool = EnsureComp<StationMarksPoolComponent>(station);
-        pool.Marks += amount;
-        Dirty(station, pool);
+        var income = EnsureComp<StationTicketIncomeComponent>(station).Income;
+        income.RemoveAll(i => i.Time + TimeSpan.FromHours(1) <= _timing.CurTime);
+
+        var left = Math.Max(0, _cfg.GetCVar(AsbestosCVars.TicketCargoHourlyCap) - income.Sum(i => i.Amount));
+        var share = Math.Min(amount, left);
+        if (share > 0)
+        {
+            income.Add((_timing.CurTime, share));
+
+            var pool = EnsureComp<StationMarksPoolComponent>(station);
+            pool.Marks += share;
+            Dirty(station, pool);
+        }
+
+        return amount - share;
     }
 
     private bool CheckCommandAccess(Entity<TicketConsoleComponent> ent, EntityUid actor)

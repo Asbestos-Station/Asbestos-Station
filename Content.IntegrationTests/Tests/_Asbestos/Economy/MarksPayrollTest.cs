@@ -98,26 +98,39 @@ public sealed class MarksPayrollTest
             var station = entMan.System<StationSystem>().GetStations().First();
             entMan.EnsureComponent<StationBankAccountComponent>(station);
             var tickets = entMan.EnsureComponent<StationTicketsComponent>(station);
-            tickets.Tickets[1] = new SecurityTicket { Number = 1, Name = "Test", Crime = "Trespass", Fine = 150, Deadline = TimeSpan.MaxValue };
-
             var coords = entMan.GetComponent<TransformComponent>(body).Coordinates;
-            var console = entMan.SpawnEntity("ComputerTicketConsole", coords);
-            var ticket = entMan.SpawnEntity("SecurityTicket", coords);
-            var comp = entMan.EnsureComponent<TicketComponent>(ticket);
-            comp.Number = 1;
-            comp.Station = station;
-
             var slots = entMan.System<ItemSlotsSystem>();
-            Assert.That(slots.TryGetSlot(console, "ticket_slot", out var slot));
-            Assert.That(slots.TryInsert(console, slot!, ticket, null));
 
-            var before = entMan.TryGetComponent<StationMarksPoolComponent>(station, out var pool) ? pool.Marks : 0;
-            entMan.EventBus.RaiseLocalEvent(console, (object) new TicketConsolePayMessage { Actor = body }, true);
+            void Pay(int number, int fine)
+            {
+                tickets.Tickets[number] = new SecurityTicket { Number = number, Name = "Test", Crime = "Trespass", Fine = fine, Deadline = TimeSpan.MaxValue };
+                var console = entMan.SpawnEntity("ComputerTicketConsole", coords);
+                var ticket = entMan.SpawnEntity("SecurityTicket", coords);
+                var comp = entMan.EnsureComponent<TicketComponent>(ticket);
+                comp.Number = number;
+                comp.Station = station;
 
-            Assert.That(tickets.Tickets[1].Status, Is.EqualTo(TicketStatus.Paid));
+                Assert.That(slots.TryGetSlot(console, "ticket_slot", out var slot));
+                Assert.That(slots.TryInsert(console, slot!, ticket, null));
+                entMan.EventBus.RaiseLocalEvent(console, (object) new TicketConsolePayMessage { Actor = body }, true);
+                Assert.That(tickets.Tickets[number].Status, Is.EqualTo(TicketStatus.Paid));
+            }
+
+            int Pool() => entMan.TryGetComponent<StationMarksPoolComponent>(station, out var pool) ? pool.Marks : 0;
+
+            cfg.SetCVar(AsbestosCVars.TicketCargoHourlyCap, 1000);
+            var before = Pool();
+            Pay(1, 150);
             Assert.That(bank.TryGetBalance(body, out var balance));
             Assert.That(balance, Is.EqualTo(paid - 150));
-            Assert.That(entMan.GetComponent<StationMarksPoolComponent>(station).Marks, Is.EqualTo(before + 150));
+            Assert.That(Pool(), Is.EqualTo(before + 150));
+
+            // cargo gets no more than the hourly cap, however much is paid
+            Pay(2, 5000);
+            Pay(3, 5000);
+            Assert.That(bank.TryGetBalance(body, out balance));
+            Assert.That(balance, Is.EqualTo(paid - 10150), "the payer pays all of it");
+            Assert.That(Pool(), Is.EqualTo(before + 1000), "CentComm keeps what is over the cap");
         });
 
         await pair.CleanReturnAsync();
