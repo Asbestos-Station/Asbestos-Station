@@ -8,12 +8,14 @@ using Content.Shared.Tools.Components;
 using Content.Shared.Tools.Systems;
 using Robust.Shared.Audio;
 using Robust.Shared.Map;
+using Robust.Shared.Spawners; // Asbestos
 
 namespace Content.Goobstation.Server.Tools;
 
 public sealed partial class WeldingSparksSystem : EntitySystem
 {
     [Dependency] private ToolSystem _toolSystem = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!; // Asbestos
 
     public override void Initialize()
     {
@@ -34,6 +36,10 @@ public sealed partial class WeldingSparksSystem : EntitySystem
         // Get the actual `DoAfterID` using its index, for use as a dictionary key.
         var doAfterId = new DoAfterId(args.User, args.DoAfterIdx);
 
+        // Asbestos - instant do-afters (aghosts) are already over at this point, nothing would ever remove the sparks
+        if (!_doAfter.IsRunning(doAfterId))
+            return;
+
         var spawnLoc = GetSpawnLoc(ent, args.Target);
         if (spawnLoc is not { } loc)
             return;
@@ -45,6 +51,9 @@ public sealed partial class WeldingSparksSystem : EntitySystem
     {
         var effect = Spawn(ent.Comp.EffectProto, spawnLoc);
         ent.Comp.SpawnedEffects.Add(id, effect);
+
+        // Asbestos - in case the do-after never reports back, e.g. because the welder got deleted
+        EnsureComp<TimedDespawnComponent>(effect).Lifetime = (float) args.DoAfterLength.TotalSeconds + 1f;
 
         if (args.Target is { } target)
         {
