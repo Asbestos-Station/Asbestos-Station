@@ -213,3 +213,55 @@ Entries:
       message: gas docks should now be powered on mercenary outpost
   id: 21
   time: '2026-12-30T15:00:58.0000000+00:00'
+- author: BodenPflanze
+  changes:
+    - type: Add
+      message: >-
+        tg-style cooking with ovens, stoves, griddles, deep fryers and hundreds
+        of new foods and recipes
+    - type: Add
+      message: >-
+        Wound infections. Operate with clean tools, gloves and masks, autoclaves
+        and sterilizine sterilize them
+    - type: Add
+      message: >-
+        Clothes, items and people get dirty. Showers, washing machines and
+        hygienebots clean them
+    - type: Add
+      message: >-
+        Station jobs earn marks for every 10 minutes of active work. Passengers
+        and mercenaries are unpaid
+    - type: Add
+      message: >-
+        Security can write tickets, paid in marks at the ticket console. Unpaid
+        tickets make you wanted after 5 minutes
+    - type: Add
+      message: Emote wheel with interactions, duo emotes and surrendering
+    - type: Add
+      message: Guest passes, pAI holograms and pulse checks
+    - type: Add
+      message: >-
+        Ticket consoles on all maps, new kitchens, showers and autoclaves on
+        most of them
+    - type: Add
+      message: Marks ATMs on Bagel, Box, Core, Marathon, Meta, Oasis and Packed
+    - type: Remove
+      message: You need a medical HUD to see at a glance whether someone is dead
+    - type: Tweak
+      message: Interactions moved from the right click menu to the emote wheel
+    - type: Tweak
+      message: Many dishes moved from the microwave to the fitting machine
+    - type: Tweak
+      message: >-
+        Selling the same thing over and over pays cargo less, prices recover
+        over time. Batteries and SMES sell for far less
+    - type: Tweak
+      message: Zombies are slightly slower and heal much less
+    - type: Tweak
+      message: >-
+        Announcements are in Tau-Ceti and look like gibberish if you do not
+        speak it
+    - type: Tweak
+      message: Better lighting and more firelocks on Saltern
+  id: 22
+  time: '2026-12-31T00:32:38.0000000+00:00'
