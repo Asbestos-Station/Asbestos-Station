@@ -2,6 +2,9 @@
 
 namespace Content.Goobstation.Server.PlayerListener;
 
+/// <summary>
+/// Asbestos - not used by <see cref="DormNotifier"/> anymore, only still here because some maps have the marker.
+/// </summary>
 [RegisterComponent]
 public sealed partial class DormNotifierMarkerComponent : Component
 {

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Server._Asbestos.Chat; // Asbestos
 using Content.Goobstation.Shared.Loudspeaker.Events; // goob - loudspeakers
 using System.Collections.Immutable; // Goobstation - Starlight collective mind port
 using System.Globalization;
@@ -857,8 +858,7 @@ public sealed partial class ChatSystem : SharedChatSystem
             ("entity", ent),
             ("message", sanitizedAction));
 
-        var recipients = GetSubtleRecipients(source, SubtleRange, checkLOS: SubtleRespectsLOS)
-            .Select(p => p.Channel);
+        var recipients = GetSubtleRecipients(source, SubtleRange, checkLOS: SubtleRespectsLOS);
 
         _chatManager.ChatMessageToMany(
             ChatChannel.Subtle,
@@ -867,8 +867,12 @@ public sealed partial class ChatSystem : SharedChatSystem
             source,
             range == ChatTransmitRange.HideChat,
             recordReplay: true,
-            recipients,
+            recipients.Select(p => p.Channel),
             author: author);
+
+        var ev = new SubtleSentEvent(source,
+            recipients.Select(p => p.AttachedEntity).OfType<EntityUid>().Where(x => x != source).ToList());
+        RaiseLocalEvent(ref ev);
 
         if (!hideLog)
         {

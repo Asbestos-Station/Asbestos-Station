@@ -29,4 +29,10 @@ public sealed partial class AsbestosCCVars
     /// </summary>
     public static readonly CVarDef<bool> PresetAutoVoteEnabled =
         CVarDef.Create("asbestos.vote.preset_autovote_enabled", false, CVar.SERVERONLY);
+
+    /// <summary>
+    /// The dorm notifier only reports two players if both of them used the subtle channel, not just the member of command.
+    /// </summary>
+    public static readonly CVarDef<bool> DormNotifierBothSubtle =
+        CVarDef.Create("asbestos.dorm_notifier.both_subtle", true, CVar.SERVERONLY);
 }
