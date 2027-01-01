@@ -299,3 +299,37 @@ Entries:
       message: Fixed missing chat names for Subtle and Subtle OOC.
   id: 23
   time: '2026-12-31T18:08:58.0000000+00:00'
+- author: BodenPflanze
+  changes:
+    - type: Add
+      message: The lobby and character setup now show how many mk each character has.
+    - type: Add
+      message: >-
+        Health analyzers now show pain, its cause and the needed treatment, open
+        surgical incisions and active painkillers.
+    - type: Add
+      message: Open surgical incisions bleed when the patient gets up.
+    - type: Tweak
+      message: Felinids can play command roles again.
+    - type: Tweak
+      message: >-
+        Strong painkillers also work on fracture & surgery pain. Most
+        painkillers last longer with bigger doses.
+    - type: Tweak
+      message: Updated the engine to 297.0.5, which includes security fixes.
+    - type: Fix
+      message: >-
+        The sus annauncement no longer listens for crew members but rather
+        listens for any command member.
+    - type: Fix
+      message: Fracture pain no longer stays forever after the bone is mended.
+    - type: Fix
+      message: Healing items are no longer wasted on wounds that need surgery.
+    - type: Fix
+      message: >-
+        Medicine no longer permanently colors healthy body parts on your health
+        doll.
+    - type: Fix
+      message: Checking yourself for injuries no longer shows formatting tags in chat.
+  id: 24
+  time: '2027-01-01T11:18:06.0000000+00:00'
