@@ -6,9 +6,13 @@ using Content.Server._Asbestos.Sector;
 using Content.Server._Asbestos.ShipSave;
 using Content.Server._NF.Shipyard.Systems;
 using Content.Server.Cargo.Systems;
+using Content.Server.Cloning.Components;
 using Content.Server.Database;
+using Content.Server.DeviceLinking.Systems;
+using Content.Server.DeviceNetwork.Systems;
 using Content.Server.GameTicking;
 using Content.Server.Station.Systems;
+using Content.Server.Wires;
 using Content.Shared._Asbestos.CCVar;
 using Content.Shared._Asbestos.Economy;
 using Content.Shared._NF.Shipyard;
@@ -16,9 +20,15 @@ using Content.Shared._NF.Shipyard.Components;
 using Content.Shared._NF.Shipyard.Events;
 using Content.Shared._NF.Shipyard.Prototypes;
 using Content.Shared.Containers.ItemSlots;
+using Content.Shared.DeviceLinking;
+using Content.Shared.DeviceNetwork.Components;
+using Content.Shared.Doors.Components;
+using Content.Shared.Doors.Systems;
+using Content.Shared.Xenoarchaeology.Equipment.Components;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
+using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._Asbestos.Sector;
@@ -295,6 +305,101 @@ public sealed class ShipSaveTest
         await pair.CleanReturnAsync();
     }
 
+    /// <summary>buttons, doors, cloners etc. that were linked before storing a ship still work together afterwards</summary>
+    [Test]
+    public async Task LinksSurviveStorage()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var shipyard = entMan.System<ShipyardSystem>();
+        var links = entMan.System<DeviceLinkSystem>();
+        var doors = entMan.System<SharedDoorSystem>();
+        var maps = entMan.System<SharedMapSystem>();
+        var map = await pair.CreateTestMap(true, "Plating");
+
+        EntityUid Find(EntityUid ship, string id)
+        {
+            return entMan.AllEntities<MetaDataComponent>().Select(x => x.Owner).Single(x =>
+                entMan.GetComponent<MetaDataComponent>(x).EntityPrototype?.ID == id
+                && entMan.GetComponent<TransformComponent>(x).ParentUid == ship);
+        }
+
+        EntityUid ship = default;
+        await server.WaitAssertion(() =>
+        {
+            ship = map.Grid.Owner;
+            entMan.EnsureComponent<Content.Server.Shuttles.Components.ShuttleComponent>(ship);
+            for (var x = 0; x < 7; x++)
+            {
+                maps.SetTile(map.Grid, new Vector2i(x, 0), map.Tile.Tile);
+            }
+
+            EntityUid Spawn(string id, int x)
+            {
+                return entMan.SpawnAtPosition(id, new EntityCoordinates(ship, x + 0.5f, 0.5f));
+            }
+
+            var button = Spawn("SignalButton", 0);
+            links.SaveLinks(null, button, Spawn("ShuttersNormal", 1), [("Pressed", "Toggle")]);
+            links.LinkDefaults(null, Spawn("ComputerCloningConsole", 2), Spawn("CloningPod", 3));
+            links.LinkDefaults(null, Spawn("ComputerAnalysisConsole", 4), Spawn("MachineArtifactAnalyzer", 5));
+
+            Spawn("Airlock", 6);
+
+            // two doors somewhere else. They can't come along, but they must not break the save either
+            for (var i = 0; i < 2; i++)
+            {
+                var outside = entMan.SpawnAtPosition("ShuttersNormal", new EntityCoordinates(map.MapUid, -10 - i, 0));
+                links.SaveLinks(null, button, outside, [("Pressed", "Toggle")]);
+            }
+            Assert.That(entMan.GetComponent<DeviceLinkSourceComponent>(button).LinkedPorts, Has.Count.EqualTo(3));
+        });
+        await server.WaitRunTicks(5);
+
+        // twice, a ship is stored every round
+        for (var i = 0; i < 2; i++)
+        {
+            await server.WaitAssertion(() =>
+            {
+                Assert.That(shipyard.TrySerializeShip(ship, out var data), "the ship can be saved");
+                entMan.DeleteEntity(ship);
+                Assert.That(shipyard.TryDeserializeShip(data, "test", out var loaded), "the ship can be loaded");
+                ship = loaded!.Value;
+            });
+            await server.WaitRunTicks(5);
+
+            await server.WaitAssertion(() =>
+            {
+                var button = Find(ship, "SignalButton");
+                var shutter = Find(ship, "ShuttersNormal");
+                Assert.That(entMan.GetComponent<DeviceLinkSourceComponent>(button).LinkedPorts.Keys, Is.EquivalentTo(new[] { shutter }));
+                Assert.That(entMan.GetComponent<DoorComponent>(shutter).State, Is.EqualTo(DoorState.Closed));
+                Assert.That(entMan.GetComponent<WiresComponent>(Find(ship, "Airlock")).WiresList, Is.Not.Empty, "the airlock has wires");
+                links.InvokePort(button, "Pressed");
+            });
+            await server.WaitRunTicks(5);
+
+            await server.WaitAssertion(() =>
+            {
+                var shutter = Find(ship, "ShuttersNormal");
+                Assert.That(entMan.GetComponent<DoorComponent>(shutter).State, Is.Not.EqualTo(DoorState.Closed), "the button opens the door");
+                doors.SetState(shutter, DoorState.Closed);
+
+                var pod = Find(ship, "CloningPod");
+                Assert.That(entMan.GetComponent<CloningConsoleComponent>(Find(ship, "ComputerCloningConsole")).CloningPod, Is.EqualTo(pod));
+
+                var analyzer = Find(ship, "MachineArtifactAnalyzer");
+                var console = Find(ship, "ComputerAnalysisConsole");
+                Assert.That(entMan.GetComponent<AnalysisConsoleComponent>(console).AnalyzerEntity, Is.EqualTo(analyzer));
+                Assert.That(entMan.GetComponent<ArtifactAnalyzerComponent>(analyzer).Console, Is.EqualTo(console));
+            });
+        }
+
+        await server.WaitPost(() => entMan.DeleteEntity(ship));
+        await pair.CleanReturnAsync();
+    }
+
     /// <summary>ships must survive a round trip: nothing refills, duplicates or disappears</summary>
     [Test]
     public async Task VesselsRoundTrip([Range(0, 2)] int slice)
@@ -332,6 +437,7 @@ public sealed class ShipSaveTest
                 }
 
                 var before = Tally(entMan, grid.Value.Owner);
+                var connected = Connected(entMan, grid.Value.Owner);
                 var (count, value) = (Count(entMan, grid.Value.Owner), pricing.AppraiseGrid(grid.Value));
                 if (!shipyard.TrySerializeShip(grid.Value, out var data))
                     problems.Add($"{vessel.ID}: can't be saved");
@@ -343,6 +449,8 @@ public sealed class ShipSaveTest
                     if (newCount != count || Math.Abs(newValue - value) > 1 + value * 0.01)
                         problems.Add($"{vessel.ID}: {count} entities worth {value:F0} became {newCount} worth {newValue:F0}: " +
                             string.Join(", ", before.Except(Tally(entMan, ship.Value)).Select(p => $"{p.Value} {p.Key}")));
+                    if (Connected(entMan, ship.Value) != connected)
+                        problems.Add($"{vessel.ID}: {Connected(entMan, ship.Value)} of {connected} devices are on the device network");
                     entMan.DeleteEntity(ship.Value);
                 }
 
@@ -380,6 +488,13 @@ public sealed class ShipSaveTest
         }
 
         return found;
+    }
+
+    private static int Connected(IEntityManager entMan, EntityUid grid)
+    {
+        var network = entMan.System<DeviceNetworkSystem>();
+        return entMan.AllEntities<DeviceNetworkComponent>()
+            .Count(d => entMan.GetComponent<TransformComponent>(d).GridUid == grid && network.IsDeviceConnected(d, d.Comp));
     }
 
     private static int Count(IEntityManager entMan, EntityUid root)

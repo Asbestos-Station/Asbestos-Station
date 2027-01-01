@@ -500,6 +500,7 @@ public sealed partial class ShipyardSystem
             if (TryComp<StoreComponent>(uid, out var store))
                 store.StartingMap = null; // a map of this round
         }
+        RemoveOutsideLinks(ship);
 
         using var writer = new StringWriter();
         var options = SerializationOptions.Default with
@@ -616,6 +617,7 @@ public sealed partial class ShipyardSystem
             RemComp<ShipOwnerComponent>(ship.Value);
             RemComp<LinkedLifecycleGridParentComponent>(ship.Value);
             RemComp<FTLComponent>(ship.Value);
+            RestoreConnections(ship.Value);
             return true;
         }
         catch (Exception e)
