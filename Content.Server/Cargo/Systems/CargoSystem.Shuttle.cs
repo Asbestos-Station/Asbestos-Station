@@ -142,6 +142,13 @@ public sealed partial class CargoSystem
         if (toSell.Count == 0)
             return false;
 
+        // Asbestos start: marks are worth nothing here, so they stay on the pallet instead of vanishing with the crate
+        foreach (var ent in toSell)
+        {
+            _saleCurrency.DropMarks(ent);
+        }
+        // Asbestos end
+
         var ev = new EntitySoldEvent(toSell, station);
         RaiseLocalEvent(ref ev);
         GoobCommitSales(); // Goob

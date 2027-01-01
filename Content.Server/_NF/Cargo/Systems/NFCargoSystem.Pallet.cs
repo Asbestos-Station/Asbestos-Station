@@ -1,3 +1,4 @@
+using Content.Shared._Asbestos.Economy;
 using Content.Server.Cargo.Components;
 using Content.Server._NF.Cargo.Components;
 using Content.Shared._NF.Bank.Components;
@@ -144,6 +145,15 @@ public sealed partial class NFCargoSystem
         if (toSell.Count == 0)
             return false;
 
+        // Asbestos start: money this console doesn't deal in stays on the pallet
+        foreach (var ent in toSell)
+        {
+            _saleCurrency.DropSpesos(ent);
+            if (consoleUid.Comp.CashType != MercCurrency.Stack)
+                _saleCurrency.DropMarks(ent);
+        }
+        // Asbestos end
+
         var ev = new NFEntitySoldEvent(toSell, gridUid);
         RaiseLocalEvent(ref ev);
 
@@ -189,10 +199,15 @@ public sealed partial class NFCargoSystem
                 if (_blacklistQuery.HasComponent(ent))
                     continue;
 
-                var price = _pricing.GetPrice(ent);
-                if (price == 0)
+                // Asbestos start: spesos are ignored, marks are worth exactly what they are, without market modifiers
+                var price = _pricing.GetPrice(ent, scale: _saleCurrency.IgnoreSpesos);
+                var dealsInMarks = consoleUid.Comp.CashType == MercCurrency.Stack;
+                if (price == 0 && !(dealsInMarks && HasComp<MercCashComponent>(ent)))
                     continue;
                 toSell.Add(ent);
+                if (dealsInMarks)
+                    noMultiplierAmount += _saleCurrency.CountMarks(ent);
+                // Asbestos end
 
                 // Check for items that are immune to market modifiers
                 if (HasComp<IgnoreMarketModifierComponent>(ent))
