@@ -11,6 +11,7 @@ using Content.Server.Database;
 using Content.Server.DeviceLinking.Systems;
 using Content.Server.DeviceNetwork.Systems;
 using Content.Server.GameTicking;
+using Content.Server.Power.Components;
 using Content.Server.Station.Systems;
 using Content.Server.Wires;
 using Content.Shared._Asbestos.CCVar;
@@ -395,6 +396,69 @@ public sealed class ShipSaveTest
                 Assert.That(entMan.GetComponent<ArtifactAnalyzerComponent>(analyzer).Console, Is.EqualTo(console));
             });
         }
+
+        await server.WaitPost(() => entMan.DeleteEntity(ship));
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>buttons switch thrusters, and storing a ship with its thrusters off doesn't make them cheaper</summary>
+    [Test]
+    [TestCase("Thruster")]
+    [TestCase("SmallThruster")]
+    [TestCase("Gyroscope")]
+    public async Task ButtonsSwitchThrusters(string id)
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var shipyard = entMan.System<ShipyardSystem>();
+        var links = entMan.System<DeviceLinkSystem>();
+        var map = await pair.CreateTestMap(true, "Plating");
+
+        EntityUid ship = default, button = default, thruster = default;
+        var load = 0f;
+        await server.WaitPost(() =>
+        {
+            ship = map.Grid.Owner;
+            entMan.EnsureComponent<Content.Server.Shuttles.Components.ShuttleComponent>(ship);
+            button = entMan.SpawnAtPosition("SignalButton", map.GridCoords);
+            thruster = entMan.SpawnAtPosition(id, map.GridCoords);
+            links.SaveLinks(null, button, thruster, [("Pressed", "Toggle")]);
+            load = entMan.GetComponent<ApcPowerReceiverComponent>(thruster).Load;
+            entMan.GetComponent<ApcPowerReceiverComponent>(thruster).NeedsPower = false;
+        });
+        Assert.That(load, Is.GreaterThan(1));
+        await server.WaitRunTicks(5);
+
+        async Task Press(bool on)
+        {
+            await server.WaitPost(() => links.InvokePort(button, "Pressed"));
+            await server.WaitRunTicks(5);
+            await server.WaitAssertion(() =>
+            {
+                var comp = entMan.GetComponent<Content.Server.Shuttles.Components.ThrusterComponent>(thruster);
+                Assert.That(comp.Enabled, Is.EqualTo(on));
+                Assert.That(comp.IsOn, Is.EqualTo(on));
+                Assert.That(entMan.GetComponent<ApcPowerReceiverComponent>(thruster).Load, Is.EqualTo(on ? load : 1));
+            });
+        }
+
+        await Press(false);
+        await Press(true);
+        await Press(false);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(shipyard.TrySerializeShip(ship, out var data));
+            entMan.DeleteEntity(ship);
+            Assert.That(shipyard.TryDeserializeShip(data, "test", out var loaded));
+            ship = loaded!.Value;
+            var source = entMan.AllEntities<DeviceLinkSourceComponent>().Single(x => entMan.GetComponent<TransformComponent>(x).GridUid == ship);
+            button = source;
+            thruster = source.Comp.LinkedPorts.Keys.Single();
+        });
+        await server.WaitRunTicks(5);
+        await Press(true);
 
         await server.WaitPost(() => entMan.DeleteEntity(ship));
         await pair.CleanReturnAsync();
