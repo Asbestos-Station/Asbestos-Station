@@ -59,6 +59,18 @@
     - type: GuideHelp
       guides:
       - ShuttleCraft
+    # Asbestos start - buttons can switch thrusters and gyroscopes, like on Frontier
+    - type: DeviceNetwork
+      deviceNetId: Wireless
+      receiveFrequencyId: BasicDevice
+    - type: WirelessNetworkConnection
+      range: 200
+    - type: DeviceLinkSink
+      ports:
+      - On
+      - Off
+      - Toggle
+    # Asbestos end
   placement:
     mode: SnapgridCenter
 

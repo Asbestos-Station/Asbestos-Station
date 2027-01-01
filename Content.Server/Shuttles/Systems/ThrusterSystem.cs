@@ -142,6 +142,9 @@ public sealed class ThrusterSystem : EntitySystem
     // Frontier: signal handler
     private void OnSignalReceived(EntityUid uid, ThrusterComponent component, ref SignalReceivedEvent args)
     {
+        if (!component.CanToggle) // Asbestos
+            return;
+
         if (args.Port == component.OffPort)
             component.Enabled = false;
         else if (args.Port == component.OnPort)
@@ -157,11 +160,13 @@ public sealed class ThrusterSystem : EntitySystem
                 apcPower.Load = 1;
             DisableThruster(uid, component);
         }
-        else if (CanEnable(uid, component))
+        else
         {
+            // Asbestos: restore the load even if it can't run right now, otherwise it runs for free when the power is back
             if (TryComp<ApcPowerReceiverComponent>(uid, out var apcPower) && component.OriginalLoad != apcPower.Load)
                 apcPower.Load = component.OriginalLoad;
-            EnableThruster(uid, component);
+            if (CanEnable(uid, component))
+                EnableThruster(uid, component);
         }
     }
     // End Frontier: signal handler
@@ -275,6 +280,18 @@ public sealed class ThrusterSystem : EntitySystem
         // Frontier: togglable thrusters
         if (TryComp<ApcPowerReceiverComponent>(uid, out var apcPower) && component.OriginalLoad == 0)
         {
+            // Asbestos start: a ship that was saved while the thruster was off has the 1 W of a switched off thruster in
+            // its save, that must not become what it uses when it's on
+            if (apcPower.Load == 1
+                && MetaData(uid).EntityPrototype is { } proto
+                && proto.TryGetComponent<ApcPowerReceiverComponent>(out var original, EntityManager.ComponentFactory))
+            {
+                component.OriginalLoad = original.Load;
+                if (component.Enabled)
+                    apcPower.Load = original.Load;
+            }
+            else
+            // Asbestos end
             component.OriginalLoad = apcPower.Load;
         }
         // End Frontier: togglable thrusters
