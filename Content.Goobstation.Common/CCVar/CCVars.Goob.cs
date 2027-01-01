@@ -153,14 +153,14 @@ public sealed partial class GoobCVars
     ///     Default is 180.
     /// </summary>
     public static readonly CVarDef<int> DormNotifierPresenceTimeout =
-        CVarDef.Create("dorm_notifier.timeout", 180, CVar.SERVER, "Mark as condemned if present near a dorm marker for more than X amount of seconds.");
+        CVarDef.Create("dorm_notifier.timeout", 240, CVar.SERVER, "Mark as condemned if present near a dorm marker for more than X amount of seconds.");
 
     /// <summary>
     ///     Time given to be found engaging in dorm activity if any of the sinners are nude
     ///     Default if 60.
     /// </summary>
     public static readonly CVarDef<int> DormNotifierPresenceTimeoutNude =
-        CVarDef.Create("dorm_notifier.timeout_nude", 60, CVar.SERVER, "Mark as condemned if present near a dorm marker for more than X amount of seconds while being nude.");
+        CVarDef.Create("dorm_notifier.timeout_nude", 120, CVar.SERVER, "Mark as condemned if present near a dorm marker for more than X amount of seconds while being nude.");
 
     /// <summary>
     ///     Broadcast to all players that a player has ragequit.
