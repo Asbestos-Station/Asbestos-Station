@@ -333,3 +333,21 @@ Entries:
       message: Checking yourself for injuries no longer shows formatting tags in chat.
   id: 24
   time: '2027-01-01T11:18:06.0000000+00:00'
+- author: BodenPflanze
+  changes:
+    - type: Add
+      message: secret dave voiceline
+    - type: Remove
+      message: C3 is no longer a zero tolerance rule.
+    - type: Fix
+      message: C3 and C12 no longer conflict with each other
+    - type: Fix
+      message: 'C12 no longer states its C13 '
+    - type: Fix
+      message: broken saved shuttles should migrate now correctly
+    - type: Fix
+      message: links on saved shuttles now load correctly
+    - type: Fix
+      message: Thrusters can now be linked properly to turn them on and off.
+  id: 25
+  time: '2027-01-01T15:16:05.0000000+00:00'
