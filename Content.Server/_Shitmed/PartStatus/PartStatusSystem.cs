@@ -201,7 +201,12 @@ public sealed class PartStatusSystem : EntitySystem
             titlestring += "-styleless";
         }
 
-        message.AddText(Loc.GetString(titlestring, ("entity", Identity.Name(entity, EntityManager))));
+        // Asbestos - the styled strings are markup, as plain text their tags showed up in chat
+        var name = Identity.Name(entity, EntityManager);
+        if (styling)
+            message.AddMarkupPermissive(Loc.GetString(titlestring, ("entity", FormattedMessage.EscapeText(name))));
+        else
+            message.AddText(Loc.GetString(titlestring, ("entity", name)));
         message.PushNewline();
         AddLine(message);
         CreateBodyPartMessage(partStatusSet, entity == examiner, ref message, !styling);
@@ -240,10 +245,15 @@ public sealed class PartStatusSystem : EntitySystem
                 locString += "-styleless";
             }
 
-            message.AddText("    " + Loc.GetString(locString,
+            // Asbestos - see above
+            var line = "    " + Loc.GetString(locString,
                 ("possessive", possessive),
                 ("part", partStatus.PartName),
-                ("status", statusDescription)));
+                ("status", statusDescription));
+            if (styleless)
+                message.AddText(line);
+            else
+                message.AddMarkupPermissive(line);
 
             message.PushNewline();
         }
