@@ -738,7 +738,8 @@ public partial class PainSystem
             totalPain += ApplyModifiersToPain(modifier.Key.Item1, modifier.Value.Change, nerveSys, modifier.Value.PainDamageType);
         }
 
-        var newPain = FixedPoint2.Clamp(woundPain, 0, nerveSys.SoftPainCap) + totalPain - woundPain;
+        var newPain = FixedPoint2.Clamp(woundPain, 0, nerveSys.SoftPainCap)
+            + FixedPoint2.Max(totalPain - woundPain, 0); // Asbestos - strong painkillers only go down to zero
 
         nerveSys.UpdateTime = _timing.CurTime + nerveSys.ThresholdUpdateTime;
         if (nerveSys.Pain != newPain)

@@ -21,10 +21,10 @@
     - !type:DepartmentTimeRequirement
       department: Command
       time: 4h # Goobstation
-    - !type:SpeciesRequirement # Goob - None Felinid
-      inverted: true
-      species:
-      - Felinid
+    # - !type:SpeciesRequirement # Goob - None Felinid
+    #   inverted: true
+    #   species:
+    #   - Felinid
   guides: # goobstation
   - Command
   - Succession

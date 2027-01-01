@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
+using Content.Shared._Asbestos.Economy; // Asbestos
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Preferences;
@@ -77,6 +78,14 @@ public sealed partial class CharacterPickerButton : ContainerButton
             DeleteButton.Visible = false;
             ConfirmDeleteButton.Visible = true;
         };
+    }
+
+    // Asbestos
+    public void SetBalance(int? balance)
+    {
+        MarksLabel.Visible = balance != null;
+        if (balance is { } amount)
+            MarksLabel.Text = MercCurrency.Format(amount);
     }
 
     protected override void Dispose(bool disposing)

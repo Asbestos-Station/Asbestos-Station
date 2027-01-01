@@ -158,10 +158,12 @@ public sealed partial class WoundSystem
             if (damageGroup != null && (string?) wound.Comp.DamageGroup != damageGroup)
                 continue;
 
-            if (healable && !CanHealWound(wound, wound.Comp, ignoreBlockers))
+            // Asbestos - traumas keep a part of the wound open until surgery, that part isn't healable
+            var floor = FixedPoint2.Zero;
+            if (healable && !CanHealWound(wound, out floor, wound.Comp, ignoreBlockers))
                 continue;
 
-            total += wound.Comp.WoundSeverityPoint;
+            total += FixedPoint2.Max(wound.Comp.WoundSeverityPoint - floor, FixedPoint2.Zero);
         }
 
         return total;

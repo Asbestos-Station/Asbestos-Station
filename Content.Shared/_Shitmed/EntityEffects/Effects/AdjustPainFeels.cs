@@ -18,6 +18,10 @@ public sealed partial class AdjustPainFeels : EntityEffectBase<AdjustPainFeels>
     [DataField]
     public string ModifierIdentifier = "PainSuppressant";
 
+    // Asbestos - used to stay forever
+    [DataField]
+    public TimeSpan Time = TimeSpan.FromSeconds(30);
+
     public override string? EntityEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
         => Loc.GetString("reagent-effect-guidebook-suppress-pain", ("chance", Probability));
 }
@@ -44,9 +48,9 @@ public sealed class AdjustPainFeelsEffectSystem : EntityEffectSystem<BodyCompone
             var add = _random.Prob(0.3f) ? amount : -amount;
             // TODO SHITMED: modifier isnt used bruh make it better
             if (_pain.TryGetPainFeelsModifier(bodyPart, nerves, ident, out var modifier))
-                _pain.TryChangePainFeelsModifier(nerves, ident, bodyPart, add);
+                _pain.TrySetPainFeelsModifier(nerves, ident, bodyPart, add, args.Effect.Time); // Asbestos - time
             else
-                _pain.TryAddPainFeelsModifier(nerves, ident, bodyPart, add);
+                _pain.TryAddPainFeelsModifier(nerves, ident, bodyPart, add, time: args.Effect.Time); // Asbestos - time
         }
     }
 }

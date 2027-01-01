@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Client._Asbestos.Economy; // Asbestos
 using Content.Client.Info;
 using Content.Client.Info.PlaytimeStats;
 using Content.Client.Resources;
@@ -29,6 +30,7 @@ namespace Content.Client.Lobby.UI
         [Dependency] private readonly IConfigurationManager _cfg = default!;
 
         private readonly Button _createNewCharacterButton;
+        private readonly Dictionary<int, CharacterPickerButton> _pickers = new(); // Asbestos
 
         public event Action<int>? SelectCharacter;
         public event Action<int>? DeleteCharacter;
@@ -69,6 +71,7 @@ namespace Content.Client.Lobby.UI
         {
             _createNewCharacterButton.Orphan();
             Characters.RemoveAllChildren();
+            _pickers.Clear(); // Asbestos
 
             var numberOfFullSlots = 0;
             var characterButtonsGroup = new ButtonGroup();
@@ -94,6 +97,7 @@ namespace Content.Client.Lobby.UI
                     slot == selectedSlot);
 
                 Characters.AddChild(characterPickerButton);
+                _pickers[slot] = characterPickerButton; // Asbestos
 
                 characterPickerButton.OnPressed += args =>
                 {
@@ -108,6 +112,21 @@ namespace Content.Client.Lobby.UI
 
             _createNewCharacterButton.Disabled = numberOfFullSlots >= _preferencesManager.Settings.MaxCharacterSlots;
             Characters.AddChild(_createNewCharacterButton);
+
+            // Asbestos start - show what we know, the answer to the request updates it
+            UpdateBalances();
+            _entManager.System<ClientMercAccountSystem>().RequestCharacterBalances();
+            // Asbestos end
+        }
+
+        // Asbestos
+        public void UpdateBalances()
+        {
+            var accounts = _entManager.System<ClientMercAccountSystem>();
+            foreach (var (slot, picker) in _pickers)
+            {
+                picker.SetBalance(accounts.GetCharacterBalance(slot));
+            }
         }
     }
 }

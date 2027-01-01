@@ -18,7 +18,7 @@ namespace Content.Server._Asbestos.Economy;
 /// <summary>
 /// storage backend of the merc currency: persistent, per character, in its own DB table
 /// </summary>
-public sealed class MercAccountSystem : EntitySystem
+public sealed partial class MercAccountSystem : EntitySystem
 {
     [Dependency] private readonly IServerDbManager _db = default!;
     [Dependency] private readonly IServerPreferencesManager _prefs = default!;
@@ -36,11 +36,13 @@ public sealed class MercAccountSystem : EntitySystem
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
         SubscribeLocalEvent<PlayerAttachedEvent>(OnPlayerAttached);
         SubscribeLocalEvent<PlayerDetachedEvent>(OnPlayerDetached);
+        InitializeLobby();
     }
 
     public override void Shutdown()
     {
         base.Shutdown();
+        ShutdownLobby();
 
         // don't lose money on a clean shutdown. Writes never need the main thread, so blocking here is safe
         var pending = _writeChains.Values.Where(t => !t.IsCompleted).ToArray();

@@ -24,6 +24,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                         Text="{Loc 'gs-balanceui-shop-label'}"
                         StyleClasses="HullPlate" />
                 </BoxContainer>
+                <!-- Asbestos -->
+                <Label Name="Marks" StyleClasses="HullText" Visible="False" />
             </BoxContainer>
         </BoxContainer>
         <Label Name="Unloaded" Text="{Loc 'lobby-character-preview-panel-unloaded-preferences-label'}" />

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Server._Asbestos.Medical; // Asbestos
 using Content.Server.Medical.Components;
 using Content.Shared.Body.Components;
 using Content.Shared.Chemistry.EntitySystems;
@@ -58,6 +59,7 @@ public sealed class HealthAnalyzerSystem : EntitySystem
     [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
     [Dependency] private readonly BloodstreamSystem _bloodstreamSystem = default!;
     [Dependency] private readonly WoundSystem _woundSystem = default!; // Shitmed Change
+    [Dependency] private readonly AnalyzerPainSystem _analyzerPain = default!; // Asbestos
     [Dependency] private readonly TraumaSystem _trauma = default!; // Shitmed Change
     [Dependency] private readonly MobThresholdSystem _threshold = default!; // Goobstation
     [Dependency] private readonly ChatSystem _chat = default!; // Goobstation
@@ -311,6 +313,10 @@ public sealed class HealthAnalyzerSystem : EntitySystem
 
         // Goobstation start
         var bodyStatus = _woundSystem.GetDamageableStatesOnBody(target); // Goob
+        // <Asbestos> - the doll also shows wounds, pain and open incisions
+        var painReport = _analyzerPain.GetReport(target);
+        _analyzerPain.UpdateDoll(target, painReport, bodyStatus);
+        // </Asbestos>
         Dictionary<TargetBodyPart, bool> bleeding; // Goobstation - removed unnecessary allocation
 
         var vitalDamage = FixedPoint2.Zero;
@@ -339,7 +345,8 @@ public sealed class HealthAnalyzerSystem : EntitySystem
                     pain,
                     bloodLow, // Goobstation
                     part != null ? GetNetEntity(part) : null
-                ));
+                )
+                { PainReport = painReport }); // Asbestos
                 break;
 
             case HealthAnalyzerMode.Organs:

@@ -557,6 +557,10 @@ public abstract partial class SharedSurgerySystem
                 return;
 
             _trauma.ApplyDamageToBone(bone.Value, -healAmount, boneComp);
+
+            // Asbestos - a mended bone stays sore for a while
+            if (boneComp.BoneIntegrity >= boneComp.IntegrityCap)
+                _trauma.StartBoneRecovery(args.Part);
         }
         else if (traumaType == TraumaSystem.Dismemberment)
         {

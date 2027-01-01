@@ -4,5 +4,8 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-dorm-condemned=Suspicious activity detected in {$dorm}, crew is hereby requested to investigate the disturbance.
-dorm-condemned-expedited=Unsanctioned extracurricular activity detected in {$dorm}, involving the next crew members: {$sinners}. Crew is commanded to resolve the issue.
+# Asbestos - location and coordinates
+dorm-condemned=Suspicious activity detected {$location} at {$coords}, crew is hereby requested to investigate the disturbance.
+dorm-condemned-expedited=Unsanctioned extracurricular activity detected {$location} at {$coords}, involving the next crew members: {$sinners}. Crew is commanded to resolve the issue.
+dorm-location = {$direction} of {$beacon}
+dorm-location-at = near {$beacon}

@@ -25,6 +25,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                HorizontalExpand="True"
                StyleClasses="HullMuted"
                Visible="False"/>
+        <!-- Asbestos -->
+        <Label Name="MarksLabel"
+               Align="Center"
+               HorizontalExpand="True"
+               StyleClasses="HullMuted"
+               FontColorOverride="#D8DEE9"
+               Visible="False"/>
         <Control VerticalExpand="True"/>
         <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center" MinHeight="24">
             <Button Name="DeleteButton"
