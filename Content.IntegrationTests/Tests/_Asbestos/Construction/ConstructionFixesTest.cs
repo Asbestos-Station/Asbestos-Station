@@ -164,7 +164,8 @@ public sealed class ConstructionFixesTest
     [Test]
     public async Task RpdPreviewFollowsLayer()
     {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, DummyTicker = false });
+        // dirty: the player doesn't get their own body back, the next test must not reuse this server as it is
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, DummyTicker = false, Dirty = true });
         var server = pair.Server;
         var client = pair.Client;
         var map = await pair.CreateTestMap(true, "Plating");

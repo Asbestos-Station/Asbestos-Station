@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Content.Client._Asbestos.Economy;
 using Content.Server._Asbestos.Economy;
 using Content.Server._NF.Bank;
@@ -102,11 +103,15 @@ public sealed class MercAccountTest
         async Task<bool> Shows(int balance)
         {
             await client.WaitPost(accounts.RequestCharacterBalances);
-            for (var i = 0; i < 100; i++)
+            // the server makes repeated requests wait in real time, a number of ticks can be over before that
+            var watch = Stopwatch.StartNew();
+            while (watch.Elapsed < TimeSpan.FromSeconds(20))
             {
                 await pair.RunTicksSync(5);
                 if (accounts.GetCharacterBalance(slot) == balance)
                     return true;
+
+                await Task.Delay(10);
             }
 
             return false;

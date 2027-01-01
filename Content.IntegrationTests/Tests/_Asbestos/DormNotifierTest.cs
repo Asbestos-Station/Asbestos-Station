@@ -29,7 +29,8 @@ public sealed class DormNotifierTest
     [TestCase("ChiefMedicalOfficer", "Passenger", false, true, true, false, TestName = "SettingOff")]
     public async Task OnlyReportsCommand(string firstJob, string secondJob, bool bothSubtle, bool stays, bool reported, bool needBoth = true)
     {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, DummyTicker = false, Fresh = true });
+        // dirty: the player doesn't get their own body back, the next test must not reuse this server as it is
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, DummyTicker = false, Fresh = true, Dirty = true });
         var server = pair.Server;
         var entMan = server.EntMan;
         var map = await pair.CreateTestMap();
