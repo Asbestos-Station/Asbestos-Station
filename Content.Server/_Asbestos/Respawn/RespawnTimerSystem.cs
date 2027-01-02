@@ -4,6 +4,7 @@ using Content.Server.Mind;
 using Content.Server.Roles;
 using Content.Shared._Asbestos.CCVar;
 using Content.Shared._Asbestos.Respawn;
+using Content.Shared.Body.Components;
 using Content.Shared.Database;
 using Content.Shared.GameTicking;
 using Content.Shared.Ghost;
@@ -57,9 +58,13 @@ public sealed class RespawnTimerSystem : EntitySystem
 
         foreach (var session in _player.Sessions)
         {
-            if (session.Status != SessionStatus.InGame || session.AttachedEntity is not { } uid || IsLiving(uid))
+            // in the lobby or just reconnecting. leaving the server doesn't stop the wait
+            if (session.Status != SessionStatus.InGame || session.AttachedEntity is not { } uid)
+                continue;
+
+            if (IsLiving(uid))
             {
-                // in the lobby or alive again, the next death starts a new wait
+                // alive again, the next death starts a new wait
                 _deadSince.Remove(session.UserId);
                 continue;
             }
@@ -85,7 +90,8 @@ public sealed class RespawnTimerSystem : EntitySystem
     /// <summary>in a body that counts as being back in the round</summary>
     private bool IsLiving(EntityUid uid)
     {
-        if (HasComp<GhostComponent>(uid))
+        // players whose head came off are in their brain. If that's put into something living they move on to that
+        if (HasComp<GhostComponent>(uid) || HasComp<BrainComponent>(uid))
             return false;
         return !TryComp<MobStateComponent>(uid, out var mobState) || !_mobState.IsDead(uid, mobState);
     }

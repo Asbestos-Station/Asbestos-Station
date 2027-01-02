@@ -4,7 +4,7 @@
   id: Omega
   mapName: 'Omega'
   mapPath: /Maps/_Goobstation/omega.yml # Goobstation
-  minPlayers: 7
+  minPlayers: 0 # asbestos - 7 to 0
   maxPlayers: 35
   stations:
     Omega:

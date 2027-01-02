@@ -115,6 +115,10 @@ public sealed partial class WoundSystem
 
         InternalAddWoundableToParent(parentEntity, args.Entity, parentWoundable, childWoundable);
 
+        // Asbestos: it's not severed anymore. Nothing else noticed that on robotic parts, and severed parts can't be healed
+        if (childWoundable.WoundableSeverity == WoundableSeverity.Severed && !_timing.ApplyingState)
+            CheckWoundableSeverityThresholds(args.Entity, childWoundable);
+
         if (TryComp<BodyPartComponent>(parentEntity, out var bodyPart)
             && bodyPart.Body is { } body)
             _trauma.UpdateBodyBoneAlert(body);

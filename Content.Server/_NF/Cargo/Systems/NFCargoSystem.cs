@@ -1,3 +1,4 @@
+using Content.Server._Asbestos.Economy;
 using Content.Server._NF.Bank;
 using Content.Server._NF.SectorServices;
 using Content.Server.Cargo.Components;
@@ -49,6 +50,7 @@ public sealed partial class NFCargoSystem : SharedNFCargoSystem
     [Dependency] private SectorServiceSystem _sectorService = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private HandsSystem _hands = default!;
+    [Dependency] private SaleCurrencySystem _saleCurrency = default!; // Asbestos
 
     private EntityQuery<TransformComponent> _xformQuery;
     private EntityQuery<CargoSellBlacklistComponent> _blacklistQuery;

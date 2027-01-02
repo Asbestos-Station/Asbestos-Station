@@ -2,6 +2,8 @@ using System.Linq;
 using Content.Server._NF.Cargo.Systems;
 using Content.Server._NF.Market.Components;
 using Content.Server._NF.Market.Extensions;
+using Content.Shared._Asbestos.Economy;
+using Content.Shared.Cargo.Components;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Materials;
 using Content.Shared.Power;
@@ -72,6 +74,10 @@ public sealed partial class MarketSystem
             UpsertEntityStorage(market, entityStorageComponent);
         if (_entityManager.TryGetComponent<ItemSlotsComponent>(sold, out var itemSlotsComponent))
             UpsertItemSlots(market, itemSlotsComponent);
+
+        // Asbestos: money is no good, the market console would sell marks for nothing
+        if (HasComp<MercCashComponent>(sold) || HasComp<CashComponent>(sold))
+            return;
 
         // Get our prototype for this entity and insert it.
         if (!_entityManager.TryGetComponent<MetaDataComponent>(sold, out var metaDataComponent))
