@@ -24,7 +24,7 @@ public sealed class WizdenContentFreeze
         var protoMan = server.ProtoMan;
 
         var recipesCount = protoMan.Count<MicrowaveMealRecipePrototype>();
-        var recipesLimit = 248; // Asbestos: Goob's recipes + 147 from Frontier
+        var recipesLimit = 244; // Asbestos: Goob's recipes + 147 from Frontier
 
         if (recipesCount > recipesLimit)
         {
