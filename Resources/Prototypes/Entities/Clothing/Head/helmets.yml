@@ -59,9 +59,9 @@
   description: Standard security gear. Protects the head from impacts.
   components:
   - type: Sprite
-    sprite: _Goobstation/Clothing/Head/Helmets/SLAR.rsi # Goobstation
+    sprite: Clothing/Head/Helmets/security.rsi
   - type: Clothing
-    sprite: _Goobstation/Clothing/Head/Helmets/SLAR.rsi # Goobstation
+    sprite: Clothing/Head/Helmets/security.rsi
   - type: Tag
     tags:
     - WhitelistChameleon
