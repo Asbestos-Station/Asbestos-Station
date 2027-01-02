@@ -351,3 +351,38 @@ Entries:
       message: Thrusters can now be linked properly to turn them on and off.
   id: 25
   time: '2027-01-01T15:16:05.0000000+00:00'
+- author: BodenPflanze
+  changes:
+    - type: Add
+      message: Added boiled rice and empty soup bowls.
+    - type: Add
+      message: Omega and Packed can now be voted for with low player counts.
+    - type: Tweak
+      message: >-
+        The Guide, The Watcher and The Ghost now play like secret, calmer secret
+        and almost greenshift, no matter how many players are on. Only
+        antagonists still need enough players.
+    - type: Tweak
+      message: >-
+        Unknown shuttles with visitors only arrive if there are ghosts to play
+        them.
+    - type: Fix
+      message: Synths can no longer become Changelings.
+    - type: Fix
+      message: Fixed more broken cooking recipes.
+    - type: Fix
+      message: Instruments can no longer be used to spam the server.
+    - type: Fix
+      message: >-
+        Spesos and marks can no longer be converted into each other at the sale
+        consoles.
+    - type: Fix
+      message: >-
+        The respawn timer no longer resets when you reconnect or return to your
+        dead body.
+    - type: Fix
+      message: The surgery menu no longer shows tiny empty buttons for admin ghosts.
+    - type: Fix
+      message: Reattached IPC and Synth limbs can be healed again.
+  id: 26
+  time: '2027-01-02T14:33:46.0000000+00:00'
